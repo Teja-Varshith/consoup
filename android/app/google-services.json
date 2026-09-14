@@ -58,6 +58,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "481000363787-69rktovngd4kf4670ejv34jadk1iiv3r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tejavarshith.consoup",
+            "certificate_hash": "df2428957dbe2242bb3b8051d87ed4f4eaf8f89d"
+          }
+        },
+        {
+          "client_id": "481000363787-sm6lqiqueq3ek1pa4kv78fltob5sbfhq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tejavarshith.consoup",
+            "certificate_hash": "ab1f4337db6512c73eb8b46174fd6e8dc3b0deef"
+          }
+        },
+        {
           "client_id": "481000363787-kaorfsng6dph2uijo0liei3ilvem541d.apps.googleusercontent.com",
           "client_type": 3
         }

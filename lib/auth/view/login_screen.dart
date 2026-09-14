@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/google_sign_in_button.dart';
@@ -19,11 +18,14 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
+  /// What is actually in the app now, rather than what it aspires to. Every
+  /// line below is a claim the corpus can back: 507 articles, 86 amendments and
+  /// all twelve Schedules, cross-linked to each other.
   static const _headlines = [
-    'Master the Constitution, one article at a time.',
-    'Learn. Understand. Know your rights.',
-    'Your complete constitution prep companion.',
-    'Articles and amendments, explained simply.',
+    'The Constitution of India, made readable.',
+    'Every article. Every schedule. Every amendment.',
+    'Read an article, see what changed it.',
+    'Know your rights, in words that make sense.',
   ];
   static const _rotation = Duration(seconds: 5);
 
@@ -77,10 +79,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isSigningIn = status.isSigningIn;
     final isContinuingAsGuest = status.isContinuingAsGuest;
 
-    // A reader who already has a guest session reached this screen on purpose,
-    // to upgrade. Skipping is what got them here, so it is not offered twice.
-    final isGuest = ref.watch(currentUserProvider)?.isAnonymous ?? false;
-
     return PopScope(
       // Leaving mid-flight would strand the Google sheet, or land the router
       // between having a session and not.
@@ -98,53 +96,28 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             bottom: false,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                return Stack(
+                return Column(
                   children: [
-                    Column(
-                      children: [
-                        const _TirangaRule(),
-                        Expanded(child: WordCloudBackground()),
-                        ConstrainedBox(
-                          // The card takes what it needs and scrolls internally
-                          // on short screens, instead of overflowing the way a
-                          // percentage-of-height layout does.
-                          constraints: BoxConstraints(
-                            maxHeight: constraints.maxHeight * 0.72,
-                          ),
-                          child: _LoginCard(
-                            headline: _headlines[_activeHeadline],
-                            headlineIndex: _activeHeadline,
-                            headlineCount: _headlines.length,
-                            isSigningIn: isSigningIn,
-                            isContinuingAsGuest: isContinuingAsGuest,
-                            onContinueAsGuest: isGuest
-                                ? null
-                                : _continueAsGuest,
-                            onEmblemTap: _onEmblemTapped,
-                            onSignIn: _signIn,
-                          ),
-                        ),
-                      ],
-                    ),
-
-                    // This screen is no longer a wall: a guest reaches it
-                    // deliberately, to upgrade, and has to be able to change
-                    // their mind. Only shown when there is somewhere to go
-                    // back to — on the rare launch that lands here directly,
-                    // popping would leave a blank navigator.
-                    if (context.canPop())
-                      Positioned(
-                        top: 8,
-                        left: 4,
-                        child: IconButton(
-                          icon: const Icon(Icons.close_rounded),
-                          color: AppColors.inkMuted,
-                          tooltip: 'Not now',
-                          // Disabled mid-flight for the same reason PopScope
-                          // blocks the gesture: leaving strands the Google flow.
-                          onPressed: status.isBusy ? null : context.pop,
-                        ),
+                    const _TirangaRule(),
+                    Expanded(child: WordCloudBackground()),
+                    ConstrainedBox(
+                      // The card takes what it needs and scrolls internally
+                      // on short screens, instead of overflowing the way a
+                      // percentage-of-height layout does.
+                      constraints: BoxConstraints(
+                        maxHeight: constraints.maxHeight * 0.72,
                       ),
+                      child: _LoginCard(
+                        headline: _headlines[_activeHeadline],
+                        headlineIndex: _activeHeadline,
+                        headlineCount: _headlines.length,
+                        isSigningIn: isSigningIn,
+                        isContinuingAsGuest: isContinuingAsGuest,
+                        onContinueAsGuest: _continueAsGuest,
+                        onEmblemTap: _onEmblemTapped,
+                        onSignIn: _signIn,
+                      ),
+                    ),
                   ],
                 );
               },
@@ -163,9 +136,7 @@ class _LoginCard extends StatelessWidget {
   final bool isSigningIn;
   final bool isContinuingAsGuest;
 
-  /// Null once this reader already has a guest session — they arrived here from
-  /// the drawer to upgrade, and offering to skip again would be nonsense.
-  final Future<void> Function()? onContinueAsGuest;
+  final Future<void> Function() onContinueAsGuest;
 
   final VoidCallback onEmblemTap;
   final Future<void> Function() onSignIn;
@@ -222,16 +193,18 @@ class _LoginCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Indian Constitution',
+                        'ConSoup',
                         style: textTheme.titleLarge?.copyWith(
                           color: AppColors.chakra,
                         ),
                       ),
                       const SizedBox(height: 2),
+                      // The wordmark carries the name; this says what the name
+                      // is for, which a made-up word cannot do on its own.
                       Text(
-                        'KNOW YOUR RIGHTS',
+                        'THE CONSTITUTION OF INDIA',
                         style: textTheme.labelSmall?.copyWith(
-                          letterSpacing: 2,
+                          letterSpacing: 1.6,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -258,29 +231,26 @@ class _LoginCard extends StatelessWidget {
 
             GoogleSignInButton(isLoading: isSigningIn, onPressed: onSignIn),
 
-            if (onContinueAsGuest != null) ...[
-              const SizedBox(height: 6),
-              Center(
-                child: TextButton(
-                  // Disabled while *either* route is in flight, so a second tap
-                  // cannot start a guest session on top of a Google sign-in.
-                  onPressed: isSigningIn || isContinuingAsGuest
-                      ? null
-                      : onContinueAsGuest,
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.inkMuted,
-                  ),
-                  child: isContinuingAsGuest
-                      ? const SizedBox(
-                          height: 16,
-                          width: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text('Skip — continue as a guest'),
+            const SizedBox(height: 6),
+            Center(
+              child: TextButton(
+                // Disabled while *either* route is in flight, so a second tap
+                // cannot start a guest session on top of a Google sign-in.
+                onPressed: isSigningIn || isContinuingAsGuest
+                    ? null
+                    : onContinueAsGuest,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.inkMuted,
                 ),
+                child: isContinuingAsGuest
+                    ? const SizedBox(
+                        height: 16,
+                        width: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Skip — continue as a guest'),
               ),
-            ] else
-              const SizedBox(height: 10),
+            ),
 
             Center(
               child: Text(

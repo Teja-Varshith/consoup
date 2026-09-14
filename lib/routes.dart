@@ -154,12 +154,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         return location == AppRoute.login ? null : AppRoute.login;
       }
 
-      if (location == AppRoute.splash) return AppRoute.home;
-
-      // A guest can come back to the login screen deliberately — from the
-      // drawer, or from a prompt on something that needs an account. Someone
-      // who has already linked one has no business there.
-      if (location == AppRoute.login && !user.isAnonymous) {
+      // There is a session, so neither of the screens that exist to obtain one
+      // is still reachable. A guest counts: "continue as a guest" opens a real
+      // anonymous session, and the reader is done here either way.
+      //
+      // This deliberately has no exception for guests staying on the login
+      // screen to upgrade. It had one, and that exception caught the very
+      // reader it was written to help: tapping "continue as a guest" makes you
+      // a guest, so the rule that let a guest remain then held them on the
+      // screen they had just dismissed — the session opened, the snackbar
+      // fired, and nothing moved. Upgrading happens through `requireAccount`,
+      // which asks over whatever the reader is already looking at and never
+      // navigates here at all.
+      if (location == AppRoute.splash || location == AppRoute.login) {
         return AppRoute.home;
       }
 
