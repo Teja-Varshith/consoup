@@ -17,6 +17,7 @@ import sys
 from lib_source import PROJECT_DIR
 
 ARTICLES_PATH = PROJECT_DIR / "assets" / "constitution.json"
+SCHEDULES_PATH = PROJECT_DIR / "assets" / "schedules.json"
 PARTS_DART = PROJECT_DIR / "lib" / "articles" / "model" / "constitution_part.dart"
 
 failures: list[str] = []
@@ -50,6 +51,82 @@ def previous_articles() -> list[dict] | None:
         return json.loads(blob)
     except Exception:  # noqa: BLE001 - no git, or no such file at HEAD
         return None
+
+
+#: Counts that are matters of fact rather than of parsing, so a drift in any of
+#: them means the extraction broke rather than that the Constitution changed.
+#: Keyed by schedule number: (section heading contains, expected entry count).
+KNOWN_COUNTS = [
+    (1, "THE STATES", 28),          # 28 States
+    (1, "UNION TERRITORIES", 8),    # 8 Union territories
+    (3, "", 8),                     # 8 forms of oath or affirmation
+    (7, "List I", 100),             # Union List, including lettered entries
+    (7, "List II", 61),             # State List
+    (7, "List III", 52),            # Concurrent List
+    (8, "", 22),                    # 22 scheduled languages
+]
+
+
+def check_schedules(article_numbers: set[str]) -> None:
+    if not SCHEDULES_PATH.exists():
+        warnings.append("schedules.json not built yet")
+        return
+
+    schedules = json.loads(SCHEDULES_PATH.read_text(encoding="utf-8"))
+    by_number = {s["number"]: s for s in schedules}
+
+    check(len(schedules) == 12, f"expected 12 schedules, found {len(schedules)}")
+    check(
+        sorted(by_number) == list(range(1, 13)),
+        f"schedules are not numbered 1-12: {sorted(by_number)}",
+    )
+
+    for schedule in schedules:
+        label = schedule.get("name", schedule["number"])
+
+        check(bool(schedule.get("title")), f"{label} has no title")
+        check(bool(schedule.get("sections")), f"{label} has no sections")
+        check(
+            any(s["entries"] for s in schedule.get("sections", [])),
+            f"{label} has no entries at all",
+        )
+
+        # Every cross-reference must land on a real article, or the link the
+        # reader taps goes nowhere.
+        dangling = [a for a in schedule.get("articles", []) if a not in article_numbers]
+        check(not dangling, f"{label} references missing articles: {dangling}")
+        check(bool(schedule.get("articles")), f"{label} has no article reference")
+
+        text = " ".join(
+            entry for section in schedule.get("sections", [])
+            for entry in section["entries"]
+        )
+        for name, pattern in (("footnote ref", r"\d\["), ("stray bracket", r"[\[\]]")):
+            check(
+                not re.search(pattern, text),
+                f"{label} still contains a {name}",
+            )
+
+    for number, heading, expected in KNOWN_COUNTS:
+        schedule = by_number.get(number)
+        if not schedule:
+            continue
+        # Anchored with a word boundary, because "List I" is a prefix of both
+        # "List II" and "List III" — a plain substring test sums all three.
+        matching = [
+            s for s in schedule["sections"]
+            if not heading
+            or re.search(rf"\b{re.escape(heading)}\b", s["heading"], re.I)
+        ]
+        actual = sum(len(s["entries"]) for s in matching)
+        check(
+            actual == expected,
+            f"{schedule['name']} {heading or '(all)'}: expected {expected} "
+            f"entries, found {actual}",
+        )
+
+    print(f"schedules       : {len(schedules)}")
+    print(f"  entries       : {sum(len(s['entries']) for sc in schedules for s in sc['sections'])}")
 
 
 def main() -> None:
@@ -147,6 +224,8 @@ def main() -> None:
         print(f"regression base : {len(before)} articles at HEAD")
         print(f"  added         : {len(present - old)}")
         print(f"  removed       : {len(old - present)}")
+
+    check_schedules(present)
 
     # --- report ------------------------------------------------------------
     print(f"\narticles        : {len(articles)}")

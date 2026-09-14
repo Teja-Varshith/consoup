@@ -86,9 +86,15 @@ def strip_page_furniture(body: str) -> str:
     formula and in several schedules — and deleting every occurrence would
     quietly eat it.
 
-    The "(Part XIV.—Services under the Union and the States)" header is allowed
-    to wrap onto a second line, so it is matched on bracket balance rather than
-    by assuming it fits on one.
+    The second header line names the division being read: "(Part XIV.—Services
+    under the Union and the States)" through the articles, "(Seventh Schedule)"
+    through the schedules. It is allowed to wrap, so it is matched on bracket
+    balance rather than by assuming it fits on one line.
+
+    The bracket test alone is not enough to identify it, because a page can
+    genuinely open mid-provision with "(i) where he is a member of any political
+    party..."; so a parenthesised opener is only treated as furniture when it
+    actually reads as one of those two headers.
     """
     lines = body.split("\n")
     index = 0
@@ -108,10 +114,10 @@ def strip_page_furniture(body: str) -> str:
                 scan += 1
                 if depth <= 0:
                     break
-            # Only treat it as furniture if it really was a "(Part ...)" header;
-            # a page that opens mid-clause with "(2) ..." is body text.
             joined = " ".join(lines[index:scan])
-            if re.match(r"^\(\s*(Part|Sch)", joined, re.I):
+            if re.match(r"^\(\s*Part\b", joined, re.I) or re.search(
+                r"Schedule\s*\)\s*$", joined, re.I
+            ):
                 index = scan
                 continue
 
