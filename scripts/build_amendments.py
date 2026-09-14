@@ -36,6 +36,7 @@ import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+from build_articles import article_spans
 from lib_source import (
     PROJECT_DIR,
     load_pages,
@@ -63,7 +64,17 @@ EFFECTIVE = re.compile(r"w\.e\.f\.\s*(\d{1,2})-(\d{1,2})-(\d{4})")
 MARKER = re.compile(r"(\d{1,2})\s*(?:\*?\[|\*\*\*)")
 
 #: The start of one numbered footnote in the block beneath the rule.
-NOTE_START = re.compile(r"^[ \t]*(\d{1,2})\.[ \t]*(?=\S)", re.M)
+#:
+#: The full stop after the number is optional because the typesetting is not
+#: consistent about it — Article 21A's insertion is recorded under a note
+#: printed "2 Ins. by the Constitution (Eighty-sixth Amendment) Act, 2002".
+#: Requiring the stop merged that note into the one above it, so the 86th
+#: Amendment lost Article 21A, which is the whole of what it is known for.
+#:
+#: A capital letter is required after the number to compensate: every note opens
+#: with one ("Subs.", "Ins.", "The", "Original", "Added"), while a wrapped
+#: continuation line beginning with a digit does not.
+NOTE_START = re.compile(r"^[ \t]*(\d{1,2})[.)]?[ \t]+(?=[A-Z(\"])", re.M)
 
 UNITS = {
     "first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6,
@@ -81,27 +92,54 @@ TENS = {
 #: What a footnote says was done, in the order it is tested. "Omitted" is
 #: checked before "substituted" because a note often reads "ins. by X ... and
 #: omitted by Y", and the later fate is the one that matters.
+#: Note the abbreviations carry no trailing ``\b``. A word boundary needs a word
+#: character on one side, and "ins." is followed by a space — so ``\bins\.\b``
+#: never matches anything at all. Since "Subs." and "Ins." are the two commonest
+#: verbs in the whole document, that one character silently downgraded most
+#: changes to the catch-all "amended".
 ACTIONS = (
-    ("omitted", re.compile(r"\b(omitted|rep\.|repealed)\b", re.I)),
-    ("inserted", re.compile(r"\b(ins\.|inserted|added)\b", re.I)),
-    ("substituted", re.compile(r"\b(subs\.|substituted)\b", re.I)),
+    ("omitted", re.compile(r"\bomitted\b|\brep\.|\brepealed\b", re.I)),
+    ("inserted", re.compile(r"\bins\.|\binserted\b|\badded\b", re.I)),
+    ("substituted", re.compile(r"\bsubs\.|\bsubstituted\b", re.I)),
 )
 
 
+def _value(word: str) -> int | None:
+    if word in ("hundred", "hundredth"):
+        return 100
+    return TENS.get(word) or UNITS.get(word)
+
+
 def ordinal_to_int(text: str) -> int | None:
-    """'Eighty-sixth' -> 86, 'One Hundred and First' -> 101."""
+    """'Eighty-sixth' -> 86, 'One Hundred and First' -> 101.
+
+    Also reads 'seventythird'. The footnotes are justified text, so a citation
+    can break at the hyphen — "the Constitution (Seventy-\\nthird Amendment)
+    Act" — and rejoining the line removes the hyphen along with the break. Rather
+    than teach the shared de-hyphenator which compounds to keep, an unrecognised
+    word is split at every point and accepted if both halves are ordinals. This
+    was quietly costing whole amendments, not just their names.
+    """
     total = 0
     for word in text.lower().replace("-", " ").split():
         if word in ("and", "one"):
             continue
-        if word in ("hundred", "hundredth"):
-            total += 100
-        elif word in TENS:
-            total += TENS[word]
-        elif word in UNITS:
-            total += UNITS[word]
-        else:
+
+        value = _value(word)
+        if value is None:
+            value = next(
+                (
+                    left + right
+                    for index in range(3, len(word) - 2)
+                    if (left := _value(word[:index])) is not None
+                    and (right := _value(word[index:])) is not None
+                ),
+                None,
+            )
+        if value is None:
             return None
+        total += value
+
     return total or None
 
 
@@ -144,7 +182,7 @@ class Amendment:
             grouped[change.action].append(change.article)
 
         parts = []
-        for action in ("inserted", "substituted", "omitted"):
+        for action in ("inserted", "substituted", "omitted", "amended"):
             items = sorted(set(grouped.get(action, [])), key=article_key)
             if not items:
                 continue
@@ -192,30 +230,139 @@ def article_key(number: str) -> tuple[int, str]:
     return (int(match.group(1)), match.group(2)) if match else (10_000, number)
 
 
-def page_spans(body: str, expected: list[str], cursor: int) -> list[tuple[int, str]]:
-    """Where each article begins within one page's body, in order.
+def stitch(pages: list[str], start: int, stop: int) -> tuple[str, list[int]]:
+    """The body text of a page range, plus where each page starts within it.
 
-    ``cursor`` is the index into ``expected`` of the article already running
-    when the page opened, so text before the first heading is attributed to the
-    article it continues rather than to nothing.
+    Built exactly the way `lib_source.body_text` builds it — same cleaning, same
+    "\\n" join — so that character positions here mean the same thing as they do
+    to `article_spans`. The offsets are what turn a marker's position on a page
+    into a position in the whole document, and so into an article.
     """
-    spans: list[tuple[int, str]] = [(0, expected[cursor])] if cursor < len(expected) else []
+    chunks: list[str] = []
+    offsets: list[int] = []
+    total = 0
 
-    index = cursor
-    while index + 1 < len(expected):
-        nxt = expected[index + 1]
-        digits, letters = re.match(r"^(\d+)([A-Z]*)$", nxt).groups()
-        spelling = re.escape(digits) + "".join(r"[-‐-―]?" + ch for ch in letters)
-        match = re.search(
-            r"(?:^|\n)[ \t]*(?:\d{1,2}[ \t]*\*?\[?)?[ \t]*\[?[ \t]*" + spelling + r"[ \t]*\.[ \t]",
-            body,
-        )
-        if not match:
+    for page in pages[start:stop]:
+        body = strip_page_furniture(split_footnotes(page)[0])
+        offsets.append(total)
+        chunks.append(body)
+        total += len(body) + 1  # the "\n" the join puts between pages
+
+    return "\n".join(chunks), offsets
+
+
+#: Prose — three or more lowercase letters in a row. Its *absence* is what says
+#: the text between a marker and the article after it is structural (a marker, a
+#: Part banner, a heading number) rather than the tail of the article before it.
+PROSE = re.compile(r"[a-z]{3,}")
+
+
+def article_at(
+    position: int, ordered: list[tuple[int, int, str]], text: str
+) -> str | None:
+    """The article whose span contains ``position``.
+
+    ``ordered`` is sorted by start, so the containing span is found by binary
+    search rather than by a running cursor that can lose its place.
+
+    **The lead-in case.** An amendment that inserts something opens its bracket
+    *before* the heading of what it inserts — before a Part's banner::
+
+        1[PART IX
+        THE PANCHAYATS
+        243. Definitions.—In this Part, ...
+
+    or simply before an article's own number::
+
+        1[21A. Right to education.—The State shall provide ...
+
+    Either way the marker sits ahead of where that article's text begins, so by
+    position alone it belongs to the article before it — or, when it lands exactly
+    on the seam between two spans, to no article at all and is dropped. The first
+    is how the 73rd came out as having omitted Article 242 rather than as having
+    created the Panchayats; the second is how the 86th lost Article 21A, the
+    entire point of that amendment.
+
+    The test is therefore whether any *prose* separates the marker from the
+    article after it. Structural text — a marker, a Part banner, a heading
+    number — has no run of lowercase letters in it, and its absence means the
+    marker is introducing what follows rather than trailing what came before.
+    """
+    low, high = 0, len(ordered) - 1
+    found: str | None = None
+    following: int | None = None
+
+    while low <= high:
+        middle = (low + high) // 2
+        start, end, name = ordered[middle]
+        if position < start:
+            following = middle
+            high = middle - 1
+        elif position >= end:
+            low = middle + 1
+        else:
+            found = name
+            following = middle + 1
             break
-        spans.append((match.start(), nxt))
-        index += 1
 
-    return spans
+    if following is not None and following < len(ordered):
+        gap = text[position:ordered[following][0]]
+        if len(gap) < 200 and not PROSE.search(gap):
+            return ordered[following][2]
+
+    return found
+
+
+#: **What this dataset does and does not claim.**
+#:
+#: `articlesAffected` is *the articles whose printed text carries a footnote
+#: citing this amendment*. That is precise and checkable, and it is not quite
+#: the same as everything the amendment did.
+#:
+#: The gap is block insertions. An amendment that adds a whole Part opens one
+#: bracket before the Part banner and closes it after the Part's last article,
+#: so a single marker stands for sixteen articles. Following that bracket was
+#: tried and abandoned: the brackets do not balance in the extracted text — the
+#: Part IX marker never returns to depth zero within forty thousand characters
+#: — so matching them produces either nothing or a span that smears one
+#: amendment across half the Constitution. Guessing is worse than under-
+#: reporting here, so the link is only recorded where the document states it.
+#:
+#: The effect is that an amendment which rewrote a whole Part shows the
+#: articles inside it that were separately annotated, not all of them.
+MAX_BRACKET = 60_000
+MAX_ARTICLES_PER_MARKER = 40
+
+
+def bracket_end(text: str, opening: int) -> int | None:
+    """Where the bracket opened at ``opening`` closes, allowing for nesting.
+
+    Returns None when it does not close within [MAX_BRACKET], which happens
+    wherever the extraction dropped a bracket — including, awkwardly, the one
+    around Part IX. Callers fall back to single-article attribution there.
+    """
+    depth = 0
+    limit = min(len(text), opening + MAX_BRACKET)
+    for index in range(opening, limit):
+        character = text[index]
+        if character == "[":
+            depth += 1
+        elif character == "]":
+            depth -= 1
+            if depth == 0:
+                return index
+    return None
+
+
+def articles_in(
+    start: int, end: int, ordered: list[tuple[int, int, str]]
+) -> list[str]:
+    """Every article whose text overlaps ``[start, end)``."""
+    return [
+        name
+        for span_start, span_end, name in ordered
+        if span_start < end and span_end > start
+    ]
 
 
 def parse_notes(block: str) -> dict[int, str]:
@@ -228,29 +375,50 @@ def parse_notes(block: str) -> dict[int, str]:
     return notes
 
 
-def citations_in(note: str, fallback: tuple[int, int] | None) -> list[tuple[int, int]]:
-    """Every amendment a footnote names, as (number, year).
+def citations_in(
+    note: str, fallback: tuple[int, int, str] | None
+) -> list[tuple[int, int, str]]:
+    """Every amendment a footnote names, as (number, year, action).
 
-    A note may name two — "ins. by X ... and omitted by Y" — and both are real
-    events in that article's history. A note reading "by s. 2 *ibid.*" names
-    none and inherits the previous note's Act, which is what ``fallback`` is.
+    **The verb is read per citation, not per note.** A single footnote often
+    tells a whole history, and the verbs in it govern different Acts::
+
+        Original Part IX ... was omitted by the Constitution (Seventh
+        Amendment) Act, 1956 ... and subsequently ins. by the Constitution
+        (Seventy-third Amendment) Act, 1992.
+
+    Taking one verb for the whole note and applying it to both citations
+    recorded the 73rd Amendment — which created the Panchayats — as having
+    omitted Article 243. So each citation is governed by the last action word
+    appearing before it and after the citation before it, which is how the
+    sentence actually reads.
+
+    A note reading "by s. 2 *ibid.*" names no Act and inherits the previous
+    note's, which is what ``fallback`` is for.
     """
-    found = []
-    for ordinal_words, year in CITATION.findall(note):
-        number = ordinal_to_int(ordinal_words)
+    found: list[tuple[int, int, str]] = []
+    cursor = 0
+
+    for match in CITATION.finditer(note):
+        number = ordinal_to_int(match.group(1))
         if number:
-            found.append((number, int(year)))
+            found.append((number, int(match.group(2)), action_in(note[cursor:match.start()])))
+        cursor = match.end()
 
     if not found and fallback and re.search(r"\bibid\b", note, re.I):
-        found.append(fallback)
+        number, year, _ = fallback
+        found.append((number, year, action_in(note)))
     return found
 
 
-def action_of(note: str) -> str:
+def action_in(window: str) -> str:
+    """The action word governing a citation: the last one before it."""
+    best: tuple[int, str] | None = None
     for name, pattern in ACTIONS:
-        if pattern.search(note):
-            return name
-    return "amended"
+        for match in pattern.finditer(window):
+            if best is None or match.start() > best[0]:
+                best = (match.start(), name)
+    return best[1] if best else "amended"
 
 
 def main() -> None:
@@ -264,18 +432,25 @@ def main() -> None:
     amendments: dict[int, Amendment] = {}
     pairs: set[tuple[int, str, str]] = set()
 
-    cursor = 0
+    # One pass over the whole body establishes where every article sits, using
+    # the same slicing that produces the corpus itself. Positions are absolute,
+    # so nothing downstream has to keep track of where it has got to.
+    text, offsets = stitch(pages, BODY_FIRST_PAGE, BODY_LAST_PAGE)
+    spans = article_spans(text, expected)
+    ordered = sorted(
+        ((start, end, name) for name, (start, end) in spans.items()),
+        key=lambda item: item[0],
+    )
+    print(f"located {len(ordered)} of {len(expected)} articles in the body")
+
     for index in range(BODY_FIRST_PAGE, BODY_LAST_PAGE):
         raw_body, raw_notes = split_footnotes(pages[index])
         body = strip_page_furniture(raw_body)
         notes = parse_notes(raw_notes)
         if not notes:
-            # Still have to track where the reader is in the document.
-            cursor += max(0, len(page_spans(body, expected, cursor)) - 1)
             continue
 
-        spans = page_spans(body, expected, cursor)
-        cursor += max(0, len(spans) - 1)
+        base = offsets[index - BODY_FIRST_PAGE]
 
         previous: tuple[int, int] | None = None
         for marker in MARKER.finditer(body):
@@ -283,20 +458,32 @@ def main() -> None:
             if not note:
                 continue
 
-            # The article whose span contains this marker.
-            article = next(
-                (name for start, name in reversed(spans) if start <= marker.start()),
-                None,
-            )
-            if not article:
+            position = base + marker.start()
+
+            # Where the bracket does close, it names every article it wraps —
+            # which for an inserted Part is the whole Part. Where it does not,
+            # fall back to the single article carrying the marker rather than
+            # guessing at a span.
+            touched: list[str] = []
+            opening = text.find("[", position, position + 6)
+            if opening != -1:
+                closing = bracket_end(text, opening)
+                if closing is not None:
+                    touched = articles_in(opening, closing, ordered)
+                    if len(touched) > MAX_ARTICLES_PER_MARKER:
+                        touched = []
+
+            if not touched:
+                single = article_at(position, ordered, text)
+                touched = [single] if single else []
+            if not touched:
                 continue
 
             found = citations_in(note, previous)
             if found:
                 previous = found[-1]
 
-            action = action_of(note)
-            for number, year in found:
+            for number, year, action in found:
                 amendment = amendments.setdefault(number, Amendment(number, year))
                 # The earliest year seen is the Act's own; later mentions in a
                 # combined note belong to the other Act named in it.
@@ -307,7 +494,9 @@ def main() -> None:
                     day, month, y = effective.groups()
                     amendment.effective = f"{y}-{int(month):02d}-{int(day):02d}"
 
-                if (number, article, action) not in pairs:
+                for article in touched:
+                    if (number, article, action) in pairs:
+                        continue
                     pairs.add((number, article, action))
                     amendment.changes.append(Change(article=article, action=action))
 

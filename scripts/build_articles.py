@@ -174,13 +174,20 @@ def parse_toc(pages: list[str]) -> list[TocEntry]:
     return sorted(seen.values(), key=lambda entry: sort_key(entry.number))
 
 
-def slice_bodies(text: str, numbers: list[str]) -> dict[str, str]:
-    """Walk the body once, in contents order, collecting each article's text.
+def article_spans(text: str, numbers: list[str]) -> dict[str, tuple[int, int]]:
+    """Where each article's text begins and ends within ``text``.
 
     Searching for one expected number at a time — rather than for "anything
     that looks like a heading" — is what makes this robust against the footnote
     markers glued to the front of headings, and against line-initial numbers
     inside quoted Acts.
+
+    Returned as spans rather than as the text itself so that callers who need
+    to know *which article a given position falls in* can ask. `build_amendments`
+    does exactly that: it has the position of a footnote marker and needs the
+    article carrying it. Its first attempt walked the pages keeping its own
+    running cursor, which got stuck the first time a heading did not match and
+    then filed every later amendment against one stranded article.
     """
     found: dict[str, tuple[int, int]] = {}
     cursor = 0
@@ -213,12 +220,20 @@ def slice_bodies(text: str, numbers: list[str]) -> dict[str, str]:
 
     # Each article runs to the start of the next one that was actually located.
     ordered = sorted(found.items(), key=lambda item: item[1][0])
-    bodies: dict[str, str] = {}
+    spans: dict[str, tuple[int, int]] = {}
     for index, (number, (_, body_start)) in enumerate(ordered):
         body_end = ordered[index + 1][1][0] if index + 1 < len(ordered) else len(text)
-        bodies[number] = text[body_start:body_end].strip()
+        spans[number] = (body_start, body_end)
 
-    return bodies
+    return spans
+
+
+def slice_bodies(text: str, numbers: list[str]) -> dict[str, str]:
+    """Each article's own text, keyed by number."""
+    return {
+        number: text[start:end].strip()
+        for number, (start, end) in article_spans(text, numbers).items()
+    }
 
 
 def parse_preamble(pages: list[str]) -> Article:

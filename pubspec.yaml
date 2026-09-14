@@ -42,3 +42,4 @@ flutter:
     # the pipeline and rerun, never the JSON by hand.
     - assets/constitution.json
     - assets/schedules.json
+    - assets/amendments.json

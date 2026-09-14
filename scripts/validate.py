@@ -18,6 +18,7 @@ from lib_source import PROJECT_DIR
 
 ARTICLES_PATH = PROJECT_DIR / "assets" / "constitution.json"
 SCHEDULES_PATH = PROJECT_DIR / "assets" / "schedules.json"
+AMENDMENTS_PATH = PROJECT_DIR / "assets" / "amendments.json"
 PARTS_DART = PROJECT_DIR / "lib" / "articles" / "model" / "constitution_part.dart"
 
 failures: list[str] = []
@@ -129,6 +130,68 @@ def check_schedules(article_numbers: set[str]) -> None:
     print(f"  entries       : {sum(len(s['entries']) for sc in schedules for s in sc['sections'])}")
 
 
+#: What each amendment is actually known for, as (number, article, action).
+#: Every one is a fact any constitutional law textbook states, so a miss means
+#: the extraction drifted rather than that history changed. Each of these caught
+#: a real bug: the abbreviated verbs ("Ins.", "Subs.") never matching, one
+#: footnote's two Acts sharing a single verb, and a note printed without a full
+#: stop after its number swallowing the one below it.
+KNOWN_CHANGES = [
+    (1, "31A", "inserted"),     # saving of laws acquiring estates
+    (42, "51A", "inserted"),    # Fundamental Duties
+    (86, "21A", "inserted"),    # right to education
+    (86, "45", "substituted"),
+    (101, "246A", "inserted"),  # GST
+    (103, "15", "inserted"),    # EWS reservation
+    (106, "330A", "inserted"),  # women's reservation
+]
+
+
+def check_amendments(article_numbers: set[str]) -> None:
+    if not AMENDMENTS_PATH.exists():
+        warnings.append("amendments.json not built yet")
+        return
+
+    amendments = json.loads(AMENDMENTS_PATH.read_text(encoding="utf-8"))
+    by_number = {a["number"]: a for a in amendments}
+
+    check(len(amendments) >= 70, f"only {len(amendments)} amendments extracted")
+    check(
+        all(1 <= a["number"] <= 106 for a in amendments),
+        "amendment numbers outside 1-106",
+    )
+
+    for amendment in amendments:
+        label = f"Amendment {amendment['number']}"
+        check(
+            1950 <= amendment["year"] <= 2024,
+            f"{label} has an implausible year: {amendment['year']}",
+        )
+        dangling = [
+            a for a in amendment.get("articlesAffected", []) if a not in article_numbers
+        ]
+        check(not dangling, f"{label} references missing articles: {dangling}")
+        check(bool(amendment.get("summary")), f"{label} has an empty summary")
+
+    for number, article, action in KNOWN_CHANGES:
+        amendment = by_number.get(number)
+        if not amendment:
+            failures.append(f"Amendment {number} was not extracted at all")
+            continue
+        matched = any(
+            c["article"] == article and c["action"] == action
+            for c in amendment["changes"]
+        )
+        check(
+            matched,
+            f"Amendment {number} should show {article} {action}; "
+            f"got {[c for c in amendment['changes'] if c['article'] == article] or 'nothing'}",
+        )
+
+    links = sum(len(a["changes"]) for a in amendments)
+    print(f"amendments      : {len(amendments)} ({links} article links)")
+
+
 def main() -> None:
     articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
     numbers = [str(a["article"]) for a in articles]
@@ -226,6 +289,7 @@ def main() -> None:
         print(f"  removed       : {len(old - present)}")
 
     check_schedules(present)
+    check_amendments(present)
 
     # --- report ------------------------------------------------------------
     print(f"\narticles        : {len(articles)}")
