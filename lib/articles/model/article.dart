@@ -25,11 +25,22 @@ class Article {
   /// content. Only the story is written per-request.
   final String? simplified;
 
+  /// True for an article that has been repealed or omitted by an amendment.
+  ///
+  /// The corpus carries these rather than skipping them, because a gap in the
+  /// numbering is indistinguishable from a bug: a reader who goes looking for
+  /// Article 31 and finds nothing between 30 and 31A cannot tell whether the
+  /// app is broken or the article is gone. Most have no text left at all — the
+  /// official document prints only the heading and the words "Omitted" — so the
+  /// screen has to say what happened instead of rendering an empty page.
+  final bool repealed;
+
   const Article({
     required this.number,
     required this.title,
     required this.text,
     this.simplified,
+    this.repealed = false,
   });
 
   /// The bundled file stores the number as a JSON number where it is one and a
@@ -45,6 +56,8 @@ class Article {
       // Absent and empty mean the same thing to every reader of this, so they
       // are made to mean the same thing here.
       simplified: simplified.isEmpty ? null : simplified,
+      // Written only on the articles it applies to, so absent means in force.
+      repealed: json['repealed'] as bool? ?? false,
     );
   }
 

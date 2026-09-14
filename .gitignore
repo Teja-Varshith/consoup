@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Pipeline inputs: a 2.4 MB government PDF and its text extraction.
+# Reproducible at any time with `python scripts/fetch.py`.
+scripts/sources/
+__pycache__/
