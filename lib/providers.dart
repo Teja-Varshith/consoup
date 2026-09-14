@@ -3,6 +3,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_advanced_drawer/flutter_advanced_drawer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:indian_constitution/amendments/model/amendment.dart';
+import 'package:indian_constitution/amendments/repository/amendment_repository.dart';
 import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/articles/model/article_progress.dart';
 import 'package:indian_constitution/articles/model/constitution_part.dart';
@@ -114,6 +116,44 @@ final articlesProvider = FutureProvider<List<Article>>((ref) {
 /// buys nothing.
 final schedulesProvider = FutureProvider<List<Schedule>>((ref) {
   return ref.watch(scheduleRepositoryProvider).loadAll();
+});
+
+/// Every amendment, oldest first, read from the bundled asset.
+final amendmentsProvider = FutureProvider<List<Amendment>>((ref) {
+  return ref.watch(amendmentRepositoryProvider).loadAll();
+});
+
+/// Which amendments touched each article, keyed by article number.
+///
+/// Inverted once here rather than by each article screen scanning all
+/// eighty-six amendments as it opens. The map is small — a few hundred entries
+/// of a handful of numbers each — and it is the same for every reader, so it is
+/// built on first use and kept.
+///
+/// This is the cross-link that makes the corpus a web rather than four lists:
+/// the article screen can say what changed it, and the amendment screen already
+/// knows what it changed.
+final amendmentsByArticleProvider = Provider<Map<String, List<Amendment>>>((
+  ref,
+) {
+  final all = ref.watch(amendmentsProvider).value;
+  if (all == null) return const {};
+
+  final index = <String, List<Amendment>>{};
+  for (final amendment in all) {
+    for (final article in amendment.articlesAffected) {
+      index.putIfAbsent(article, () => []).add(amendment);
+    }
+  }
+  return index;
+});
+
+/// The amendments that changed one article, oldest first.
+final amendmentsForArticleProvider = Provider.family<List<Amendment>, String>((
+  ref,
+  number,
+) {
+  return ref.watch(amendmentsByArticleProvider)[number] ?? const [];
 });
 
 /// The articles of one Part, addressed by its roman numeral.

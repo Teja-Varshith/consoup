@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/amendments/view/amendment_screen.dart';
 import 'package:indian_constitution/articles/model/constitution_part.dart';
 import 'package:indian_constitution/articles/view/article_screen.dart';
 import 'package:indian_constitution/articles/view/part_articles_screen.dart';
@@ -32,6 +33,11 @@ class AppRoute {
   static const schedule = '/schedule/:number';
 
   static String schedulePath(int number) => '/schedule/$number';
+
+  /// One amendment, addressed by its number — `/amendment/86`.
+  static const amendment = '/amendment/:number';
+
+  static String amendmentPath(int number) => '/amendment/$number';
 
   /// Every path the router can actually serve.
   ///
@@ -114,6 +120,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         // screen shows "there is no schedule by that number" — the right answer
         // for a hand-typed link, and better than go_router's error page.
         builder: (context, state) => ScheduleScreen(
+          number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        name: 'amendment',
+        path: AppRoute.amendment,
+        builder: (context, state) => AmendmentScreen(
           number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
         ),
       ),

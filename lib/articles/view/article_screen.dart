@@ -209,7 +209,10 @@ class _ArticleViewState extends ConsumerState<_ArticleView> {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        _TextPane(text: article.text),
+                        _TextPane(
+                          text: article.text,
+                          number: article.number,
+                        ),
                         _PlainPane(article: article),
                         _StoryPane(article: article),
                       ],
@@ -309,16 +312,48 @@ class _Strip extends StatelessWidget {
 }
 
 /// The article as enacted.
-class _TextPane extends StatelessWidget {
+class _TextPane extends ConsumerWidget {
   final String text;
+  final String number;
 
-  const _TextPane({required this.text});
+  const _TextPane({required this.text, required this.number});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final reading = Theme.of(context).reading;
+    final amendments = ref.watch(amendmentsForArticleProvider(number));
+
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 36),
-      child: Text(text, style: Theme.of(context).reading.articleBody),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(text, style: reading.articleBody),
+
+          // What this article has been through. The article text alone reads as
+          // though it has always said this; the list is what shows it was
+          // argued over — and it is the way back out into the amendments.
+          if (amendments.isNotEmpty) ...[
+            const SizedBox(height: 30),
+            const Divider(height: 1, color: AppColors.rule),
+            const SizedBox(height: 18),
+            Text('Amended by', style: reading.meta),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final amendment in amendments)
+                  ActionChip(
+                    label: Text('${amendment.ordinal} · ${amendment.year}'),
+                    onPressed: () =>
+                        context.push(AppRoute.amendmentPath(amendment.number)),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
