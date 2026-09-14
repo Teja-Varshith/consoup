@@ -191,6 +191,12 @@ def tidy(text: str) -> str:
     if len(text) > 2 and text[0] in "\"“" and text[-1] in "\"”":
         text = text[1:-1].strip()
 
+    # Removing "In simple terms, " leaves the sentence starting mid-flow on a
+    # lowercase word. Only the first letter is touched, so "the State" becomes
+    # "The State" while "habeas corpus" further along keeps its case.
+    if text[:1].islower():
+        text = text[0].upper() + text[1:]
+
     return text
 
 
