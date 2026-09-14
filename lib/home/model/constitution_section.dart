@@ -13,6 +13,13 @@ import 'package:indian_constitution/shared/app_colors.dart';
 /// Deliberately scoped to the home feature. When the bottom nav arrives it owns
 /// top-level destinations; this owns which part of the Constitution you are
 /// reading inside Home. The two must not end up competing for the same places.
+///
+/// **Judgements is deliberately not here.** It was a tab over eight hardcoded
+/// cases, which is a worse thing to ship than an absence: a reader who taps
+/// "Judgements" and finds eight of them concludes the app is thin, where one
+/// who never sees the tab concludes nothing at all. It returns when there is a
+/// dataset behind it, alongside the bills section it belongs with — both are
+/// case-and-legislation tracking rather than the text of the Constitution.
 enum ConstitutionSection {
   preamble(
     'Preamble',
@@ -32,13 +39,6 @@ enum ConstitutionSection {
     Color(0xFFE07B1E),
     AppColors.saffron,
   ),
-  judgements(
-    'Judgements',
-    'assets/images/banner/gavel.svg',
-    Color(0xFF0E8C86),
-    Color(0xFF0F5B57),
-  ),
-
   /// Placed last because that is where the document puts them — after Article
   /// 395 — and the dial reads in document order.
   ///

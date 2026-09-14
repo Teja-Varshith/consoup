@@ -58,8 +58,9 @@ class Analytics {
       _log('article_bookmarked', {'article': number});
 
   /// Which of the home sections people actually use. This is what decides
-  /// whether Amendments and Judgements are worth the dataset work, and later
-  /// whether the daily feed deserves to become the landing surface.
+  /// whether the Schedules and Amendments earned the dataset work, whether
+  /// Judgements is worth bringing back, and later whether the daily feed
+  /// deserves to become the landing surface.
   Future<void> sectionOpened(String section) =>
       _log('section_opened', {'section': section});
 

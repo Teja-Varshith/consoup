@@ -19,7 +19,9 @@ enum TileMotif {
   /// a text written over, and over. For amendments.
   strata,
 
-  /// Columns under an architrave. For judgements.
+  /// Columns under an architrave. Drawn for judgements, which are not a section
+  /// at present — kept because that is the one they will come back with, and a
+  /// motif is cheaper to leave than to redraw.
   colonnade,
 
   /// Ruled rows crossed by a column rule — a page of a register. For the

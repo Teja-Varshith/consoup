@@ -15,8 +15,7 @@ import 'package:indian_constitution/shared/section_tile.dart';
 /// height. So this has to be intrinsically sized — a [Column], never a
 /// scrollable of its own, which would throw on the unbounded height.
 ///
-/// Unlike the amendments and judgements panels beside it, this one is real:
-/// every one of the twelve is here, with its text, generated from the official
+/// Every one of the twelve is here, with its text, generated from the official
 /// 2024 edition by `scripts/build_schedules.py`.
 class SchedulesScreen extends ConsumerWidget {
   const SchedulesScreen({super.key});

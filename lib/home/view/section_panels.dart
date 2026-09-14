@@ -4,7 +4,6 @@ import 'package:indian_constitution/amendments/view/amendments_screen.dart';
 import 'package:indian_constitution/articles/view/articles_screen.dart';
 import 'package:indian_constitution/home/model/constitution_section.dart';
 import 'package:indian_constitution/home/view/section_dial.dart';
-import 'package:indian_constitution/judgements/view/judgements_screen.dart';
 import 'package:indian_constitution/preamble/view/preamble_screen.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/schedules/view/schedules_screen.dart';
@@ -48,7 +47,6 @@ class SectionPanels extends ConsumerWidget {
       ConstitutionSection.preamble => const PreambleScreen(),
       ConstitutionSection.articles => const ArticlesScreen(),
       ConstitutionSection.amendments => const AmendmentsScreen(),
-      ConstitutionSection.judgements => const JudgementsScreen(),
       ConstitutionSection.schedules => const SchedulesScreen(),
     };
   }
