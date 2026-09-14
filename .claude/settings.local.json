@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/varsh/AppData/Local/Pub/Cache/hosted/pub.dev/**)",
+      "Read(//d//**)",
+      "PowerShell(flutter analyze lib/home lib/home_screen.dart)",
+      "PowerShell(flutter analyze lib/home)",
+      "PowerShell(flutter analyze lib)",
+      "PowerShell(flutter analyze lib/preamble)",
+      "PowerShell(dart format lib/preamble lib/articles lib/amendments lib/judgements lib/home/view/section_panels.dart)"
+    ]
+  }
+}

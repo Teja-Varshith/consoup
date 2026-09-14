@@ -1,0 +1,41 @@
+name: indian_constitution
+description: "CONSOUP — the Constitution of India, made readable."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_riverpod:
+  go_router: ^18.0.1
+
+  firebase_auth: ^5.5.2
+  google_sign_in: ^7.2.0
+  
+  firebase_core: ^3.13.0
+  cloud_firestore: ^5.6.6
+  awesome_snackbar_content: ^0.1.8
+  neopop: ^1.0.2
+  google_fonts: ^8.0.2
+  flutter_svg: ^2.0.17
+  flutter_advanced_drawer: ^1.5.0
+  iconsax_flutter: ^1.0.1
+  share_plus: ^13.3.0
+  path_provider: ^2.1.6
+  firebase_analytics: ^11.6.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/images/banner/
+    # The text of the Constitution, in document order. See ArticleRepository.
+    - assets/constitution.json

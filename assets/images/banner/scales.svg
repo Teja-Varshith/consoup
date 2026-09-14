@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Scales of justice: base, post, beam and two hanging pans. -->
+  <g fill="#FFFFFF">
+    <!-- Base and post -->
+    <rect x="62" y="168" width="76" height="10" rx="5"/>
+    <path d="M78 168 q22 -14 22 -42 q0 28 22 42z" fill-opacity="0.85"/>
+    <rect x="95" y="38" width="10" height="92" rx="5"/>
+    <circle cx="100" cy="34" r="10"/>
+
+    <!-- Beam -->
+    <rect x="26" y="50" width="148" height="8" rx="4"/>
+
+    <!-- Chains -->
+    <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+      <path d="M40 58 L26 96"/>
+      <path d="M40 58 L54 96"/>
+      <path d="M160 58 L146 96"/>
+      <path d="M160 58 L174 96"/>
+    </g>
+
+    <!-- Pans -->
+    <path d="M18 96 h44 a22 22 0 0 1 -44 0z" fill-opacity="0.92"/>
+    <path d="M138 96 h44 a22 22 0 0 1 -44 0z" fill-opacity="0.92"/>
+    <rect x="16" y="93" width="48" height="6" rx="3"/>
+    <rect x="136" y="93" width="48" height="6" rx="3"/>
+  </g>
+</svg>

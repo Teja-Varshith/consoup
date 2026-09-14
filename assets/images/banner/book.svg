@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- An open bound volume: two leaves, a spine, ruled text and a bookmark. -->
+  <g>
+    <!-- Leaves -->
+    <path d="M100 48 C82 34 54 30 26 34 V158 c28 -4 56 0 74 14z" fill="#FFFFFF"/>
+    <path d="M100 48 C118 34 146 30 174 34 V158 c-28 -4 -56 0 -74 14z" fill="#FFFFFF" fill-opacity="0.9"/>
+
+    <!-- Spine -->
+    <rect x="95" y="46" width="10" height="128" rx="5" fill="#FFFFFF"/>
+    <rect x="95" y="46" width="10" height="128" rx="5" fill="#1A1A1A" fill-opacity="0.16"/>
+
+    <!-- Ruled text on both leaves -->
+    <g fill="#1A1A1A" fill-opacity="0.24">
+      <rect x="40" y="60" width="44" height="5" rx="2.5"/>
+      <rect x="40" y="76" width="44" height="5" rx="2.5"/>
+      <rect x="40" y="92" width="44" height="5" rx="2.5"/>
+      <rect x="40" y="108" width="30" height="5" rx="2.5"/>
+      <rect x="116" y="60" width="44" height="5" rx="2.5"/>
+      <rect x="116" y="76" width="44" height="5" rx="2.5"/>
+      <rect x="116" y="92" width="44" height="5" rx="2.5"/>
+      <rect x="116" y="108" width="30" height="5" rx="2.5"/>
+    </g>
+
+    <!-- Bookmark ribbon -->
+    <path d="M130 46 h20 v52 l-10 -10 -10 10z" fill="#FFFFFF"/>
+    <path d="M130 46 h20 v52 l-10 -10 -10 10z" fill="#1A1A1A" fill-opacity="0.18"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A signed-in user owns exactly one profile document, keyed by their uid.
+    // `_syncProfile` in lib/auth/repository/auth_repository.dart reads this doc
+    // (to decide whether to stamp createdAt) and then merges into it, so both
+    // read and write are required here.
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // Per-user subcollections for reading progress, bookmarks and notes.
+      // Scoped to the same owner so this keeps working as those land.
+      match /{subcollection=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Home carousel content, authored in the console. Marketing copy rather
+    // than user data, so it is world-readable; writes stay admin-only.
+    // Read by BannerRepository in lib/home/repository/banner_repository.dart.
+    match /home_banners/{bannerId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Everything else is denied until it is explicitly modelled. Article and
+    // bill content should be readable but never client-writable — add a rule
+    // like the following when that collection exists:
+    //
+    //   match /articles/{articleId} {
+    //     allow read: if true;
+    //     allow write: if false;
+    //   }
+  }
+}

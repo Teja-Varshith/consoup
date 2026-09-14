@@ -1,0 +1,140 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/articles/model/constitution_part.dart';
+import 'package:indian_constitution/articles/view/article_screen.dart';
+import 'package:indian_constitution/articles/view/part_articles_screen.dart';
+import 'package:indian_constitution/auth/view/login_screen.dart';
+import 'package:indian_constitution/auth/view/splash_screen.dart';
+import 'package:indian_constitution/home_screen.dart';
+import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/shared/analytics.dart';
+
+class AppRoute {
+  AppRoute._();
+
+  static const splash = '/splash';
+  static const login = '/login';
+  static const home = '/';
+
+  /// The articles of one Part, addressed by its roman numeral — `/part/IVA`.
+  static const part = '/part/:numeral';
+
+  static String partPath(String numeral) => '/part/$numeral';
+
+  /// One article, addressed by its number — `/article/21A`.
+  static const article = '/article/:number';
+
+  static String articlePath(String number) => '/article/$number';
+
+  /// Every path the router can actually serve.
+  ///
+  /// Home banners carry their destination as a string authored in the
+  /// Firebase console, so the carousel checks against this before navigating
+  /// rather than dropping the user on go_router's error page. Add new routes
+  /// here as they land.
+  ///
+  /// Exact matches only, so [part] is deliberately absent: it takes a numeral,
+  /// and a banner cannot be linked to "some Part". Give banners a concrete
+  /// entry here if they ever need to open one.
+  static const known = <String>{splash, login, home};
+}
+
+/// One router for the whole app lifetime.
+///
+/// The previous setup swapped between two separate [GoRouter] instances when
+/// auth changed, which rebuilt the entire [MaterialApp] — destroying the
+/// navigator and the ScaffoldMessenger mid-transition, so any snackbar raised
+/// on sign-in was thrown away. A single router with a redirect guard keeps the
+/// app shell alive and makes the auth gate declarative.
+final routerProvider = Provider<GoRouter>((ref) {
+  // GoRouter re-runs `redirect` whenever this notifies.
+  final refreshSignal = ValueNotifier<int>(0);
+  ref.onDispose(refreshSignal.dispose);
+
+  ref.listen(authStateProvider, (previous, next) => refreshSignal.value++);
+
+  // Not for its value — listening is simply what starts it and holds it open.
+  // The per-session housekeeping it does (analytics properties, the one-time
+  // progress migration) has to run whoever the reader turns out to be, and the
+  // splash screen cannot be trusted to trigger it: when Firebase restores a
+  // session quickly the redirect below leaves the splash before it ever builds.
+  ref.listen(sessionProvider, (previous, next) {});
+
+  return GoRouter(
+    initialLocation: AppRoute.splash,
+    refreshListenable: refreshSignal,
+    debugLogDiagnostics: kDebugMode,
+    // Screen views for every route, without a line in any screen.
+    observers: [Analytics.observer()],
+    routes: [
+      GoRoute(
+        name: 'splash',
+        path: AppRoute.splash,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        name: 'login',
+        path: AppRoute.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        name: 'home',
+        path: AppRoute.home,
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        name: 'part',
+        path: AppRoute.part,
+        // Resolved here rather than passed as an object, so the path is a real
+        // address: it survives a deep link and a process death, where an extra
+        // would not.
+        builder: (context, state) => PartArticlesScreen(
+          part: ConstitutionPart.byNumeral(
+            state.pathParameters['numeral'] ?? '',
+          ),
+        ),
+      ),
+      GoRoute(
+        name: 'article',
+        path: AppRoute.article,
+        builder: (context, state) =>
+            ArticleScreen(number: state.pathParameters['number'] ?? ''),
+      ),
+    ],
+    redirect: (context, state) {
+      final auth = ref.read(authStateProvider);
+      final location = state.matchedLocation;
+
+      // Firebase has not reported yet — hold on the splash rather than
+      // assuming signed out and flashing the login screen at someone who
+      // already has a session.
+      if (auth.isLoading && !auth.hasValue) {
+        return location == AppRoute.splash ? null : AppRoute.splash;
+      }
+
+      // A stream error is treated as no session; main.dart surfaces the error.
+      final user = auth.value;
+
+      // No session at all — a genuine first launch. The login screen is where
+      // the reader chooses between an account and carrying on as a guest, and
+      // it is the only time they are asked: choosing "guest" opens a real
+      // anonymous session that persists, so on every later launch there *is* a
+      // user here and this branch is not taken again.
+      if (user == null) {
+        return location == AppRoute.login ? null : AppRoute.login;
+      }
+
+      if (location == AppRoute.splash) return AppRoute.home;
+
+      // A guest can come back to the login screen deliberately — from the
+      // drawer, or from a prompt on something that needs an account. Someone
+      // who has already linked one has no business there.
+      if (location == AppRoute.login && !user.isAnonymous) {
+        return AppRoute.home;
+      }
+
+      return null;
+    },
+  );
+});

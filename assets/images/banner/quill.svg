@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Quill standing in an inkwell — the drafting motif. -->
+  <g>
+    <!-- Feather: vane, then shaft and nib over it -->
+    <path d="M168 20 C112 26 74 58 58 104 c-6 17 -6 30 -3 40 l16 -10 C86 96 118 56 168 20z"
+          fill="#FFFFFF"/>
+    <path d="M168 20 C130 46 100 82 84 122 l-12 22 c-4 -12 -3 -26 2 -40 C90 58 122 28 168 20z"
+          fill="#1A1A1A" fill-opacity="0.14"/>
+    <path d="M168 20 C126 52 96 96 76 148" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M78 142 l-14 24 24 -12z" fill="#FFFFFF"/>
+
+    <!-- Inkwell -->
+    <path d="M56 150 h60 l-7 32 a10 10 0 0 1 -10 8 H73 a10 10 0 0 1 -10 -8z" fill="#FFFFFF"/>
+    <rect x="48" y="142" width="76" height="14" rx="7" fill="#FFFFFF"/>
+    <path d="M56 150 h60 l-2 10 H58z" fill="#1A1A1A" fill-opacity="0.18"/>
+  </g>
+</svg>

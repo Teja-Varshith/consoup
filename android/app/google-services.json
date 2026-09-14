@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481000363787",
+    "project_id": "indian-constitution-xt",
+    "storage_bucket": "indian-constitution-xt.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481000363787:android:97015c2536dd09df3af40e",
+        "android_client_info": {
+          "package_name": "com.example.indian_constitution"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALYm9se4y_7zg1bXqwCaMnhwcHOi9I8B8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
