@@ -1,8 +1,7 @@
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:indian_constitution/auth/view/sign_in_gate.dart';
-import 'package:indian_constitution/main.dart';
+import 'package:indian_constitution/home/model/constitution_section.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/user_avatar.dart';
@@ -50,13 +49,10 @@ class AppDrawer extends ConsumerWidget {
 
   static const _foreground = AppColors.surface;
 
-  void _comingSoon(WidgetRef ref, String title) {
+  /// Turns the home dial to a section and closes the menu.
+  void _show(WidgetRef ref, ConstitutionSection section) {
+    ref.read(selectedSectionProvider.notifier).select(section);
     ref.read(drawerControllerProvider).hideDrawer();
-    showSnackbar(
-      title,
-      'This section is still being built. It will open here soon.',
-      ContentType.help,
-    );
   }
 
   @override
@@ -104,22 +100,23 @@ class AppDrawer extends ConsumerWidget {
               // Already here — closing the drawer is the whole action.
               onTap: () => ref.read(drawerControllerProvider).hideDrawer(),
             ),
-            // No routes exist for these yet, and AppRoute.known gates
-            // navigation for a reason — so they say so instead.
+            // These are sections of the home screen rather than destinations
+            // of their own, so the menu turns the dial to them and closes —
+            // which is why none of them needs a route.
             _DrawerItem(
               icon: Icons.menu_book_outlined,
               label: 'Articles',
-              onTap: () => _comingSoon(ref, 'Articles'),
+              onTap: () => _show(ref, ConstitutionSection.articles),
             ),
             _DrawerItem(
               icon: Icons.history_edu_outlined,
               label: 'Amendments',
-              onTap: () => _comingSoon(ref, 'Amendments'),
+              onTap: () => _show(ref, ConstitutionSection.amendments),
             ),
             _DrawerItem(
               icon: Icons.list_alt_outlined,
               label: 'Schedules',
-              onTap: () => _comingSoon(ref, 'Schedules'),
+              onTap: () => _show(ref, ConstitutionSection.schedules),
             ),
 
             const Spacer(),

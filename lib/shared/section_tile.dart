@@ -21,6 +21,11 @@ enum TileMotif {
 
   /// Columns under an architrave. For judgements.
   colonnade,
+
+  /// Ruled rows crossed by a column rule — a page of a register. For the
+  /// Schedules, which are lists and tables rather than prose: the States and
+  /// their territories, the three Lists, the twenty-two languages.
+  ledger,
 }
 
 /// One row in a section's list: a numbered thing with a name and a span.
@@ -304,7 +309,32 @@ class _MotifPainter extends CustomPainter {
         _strata(canvas, size, line);
       case TileMotif.colonnade:
         _colonnade(canvas, size, line);
+      case TileMotif.ledger:
+        _ledger(canvas, size, line);
     }
+  }
+
+  /// Evenly ruled rows with one column rule down them, running off the right
+  /// edge — a register page seen at its corner.
+  ///
+  /// Even spacing is the point, and what tells it apart from [_strata]: the
+  /// strata stack up unevenly because an amended text accretes, whereas a
+  /// Schedule is a table that was ruled before anything was written in it.
+  void _ledger(Canvas canvas, Size size, Paint line) {
+    const inset = 8.0;
+    const rows = 6;
+    final step = (size.height - inset * 2) / rows;
+
+    for (var i = 0; i <= rows; i++) {
+      final y = inset + i * step;
+      canvas.drawLine(Offset(size.width - 96, y), Offset(size.width - 6, y), line);
+    }
+
+    canvas.drawLine(
+      Offset(size.width - 34, inset),
+      Offset(size.width - 34, size.height - inset),
+      line,
+    );
   }
 
   /// Centred just off the right edge, so the rings are read as arcs.

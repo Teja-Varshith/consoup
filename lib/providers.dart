@@ -15,6 +15,8 @@ import 'package:indian_constitution/home/model/constitution_section.dart';
 import 'package:indian_constitution/home/model/home_banner.dart';
 import 'package:indian_constitution/home/repository/banner_repository.dart';
 import 'package:indian_constitution/main.dart';
+import 'package:indian_constitution/schedules/model/schedule.dart';
+import 'package:indian_constitution/schedules/repository/schedule_repository.dart';
 import 'package:indian_constitution/shared/analytics.dart';
 import 'package:indian_constitution/user_model.dart';
 
@@ -103,6 +105,15 @@ final homeBannersStreamProvider = StreamProvider<List<HomeBanner>>((ref) {
 /// app. Deliberately not `autoDispose` for that reason.
 final articlesProvider = FutureProvider<List<Article>>((ref) {
   return ref.watch(articleRepositoryProvider).loadAll();
+});
+
+/// The twelve Schedules, read from the bundled asset.
+///
+/// Kept for the life of the app for the same reason [articlesProvider] is: it
+/// is the same text every time, and re-parsing it on every visit to the section
+/// buys nothing.
+final schedulesProvider = FutureProvider<List<Schedule>>((ref) {
+  return ref.watch(scheduleRepositoryProvider).loadAll();
 });
 
 /// The articles of one Part, addressed by its roman numeral.

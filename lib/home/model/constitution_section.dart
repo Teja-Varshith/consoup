@@ -37,6 +37,20 @@ enum ConstitutionSection {
     'assets/images/banner/gavel.svg',
     Color(0xFF0E8C86),
     Color(0xFF0F5B57),
+  ),
+
+  /// Placed last because that is where the document puts them — after Article
+  /// 395 — and the dial reads in document order.
+  ///
+  /// Plum rather than another blue or green: it has to stay apart from the
+  /// preamble's blue and the articles' green at the low opacities the tabs wash
+  /// it through, and the four existing hues had already taken the cool half of
+  /// the wheel.
+  schedules(
+    'Schedules',
+    'assets/images/banner/pillars.svg',
+    Color(0xFF8E3B70),
+    Color(0xFF5E2449),
   );
 
   /// Shown on the tab. Kept short — the bar scrolls, but long labels push the

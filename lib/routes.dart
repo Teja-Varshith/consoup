@@ -8,6 +8,7 @@ import 'package:indian_constitution/auth/view/login_screen.dart';
 import 'package:indian_constitution/auth/view/splash_screen.dart';
 import 'package:indian_constitution/home_screen.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/schedules/view/schedule_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
 
 class AppRoute {
@@ -26,6 +27,11 @@ class AppRoute {
   static const article = '/article/:number';
 
   static String articlePath(String number) => '/article/$number';
+
+  /// One Schedule, addressed by its number — `/schedule/7`.
+  static const schedule = '/schedule/:number';
+
+  static String schedulePath(int number) => '/schedule/$number';
 
   /// Every path the router can actually serve.
   ///
@@ -100,6 +106,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoute.article,
         builder: (context, state) =>
             ArticleScreen(number: state.pathParameters['number'] ?? ''),
+      ),
+      GoRoute(
+        name: 'schedule',
+        path: AppRoute.schedule,
+        // A number that is not one resolves to 0, which no Schedule has, so the
+        // screen shows "there is no schedule by that number" — the right answer
+        // for a hand-typed link, and better than go_router's error page.
+        builder: (context, state) => ScheduleScreen(
+          number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
+        ),
       ),
     ],
     redirect: (context, state) {

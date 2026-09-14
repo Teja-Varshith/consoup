@@ -7,6 +7,7 @@ import 'package:indian_constitution/home/view/section_dial.dart';
 import 'package:indian_constitution/judgements/view/judgements_screen.dart';
 import 'package:indian_constitution/preamble/view/preamble_screen.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/schedules/view/schedules_screen.dart';
 
 /// The body below the section bar.
 ///
@@ -48,6 +49,7 @@ class SectionPanels extends ConsumerWidget {
       ConstitutionSection.articles => const ArticlesScreen(),
       ConstitutionSection.amendments => const AmendmentsScreen(),
       ConstitutionSection.judgements => const JudgementsScreen(),
+      ConstitutionSection.schedules => const SchedulesScreen(),
     };
   }
 
