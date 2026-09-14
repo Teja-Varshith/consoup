@@ -30,7 +30,14 @@ import re
 import sys
 from dataclasses import dataclass
 
-from lib_source import PROJECT_DIR, body_text, load_pages, unwrap
+from lib_source import (
+    PROJECT_DIR,
+    body_text,
+    load_pages,
+    split_footnotes,
+    strip_page_furniture,
+    unwrap,
+)
 
 OUTPUT_PATH = PROJECT_DIR / "assets" / "constitution.json"
 
@@ -60,6 +67,14 @@ TITLE_END = re.compile(r"\.\s*\]?[ \t]*(?=\n|$)")
 
 #: An article the source prints only to record that it is no longer in force.
 REPEALED = re.compile(r"\b(Omitted|Rep\.|Repealed)\b", re.I)
+
+#: The banner opening a new Part, alone on its line.
+#:
+#: These sit *between* the last article of one Part and the first of the next,
+#: so slicing from one heading to the next sweeps them onto the tail of the
+#: article above — Article 11 ended "...matters relating to citizenship. PART
+#: III FUNDAMENTAL RIGHTS General". One per Part boundary, twenty-four in all.
+PART_BANNER = re.compile(r"^[ \t]*(?:\d{1,2}[ \t]*\*?\[)?[ \t]*PART\s+[IVXLC]+[A-Z]?[ \t]*$")
 
 
 @dataclass
@@ -236,6 +251,23 @@ def slice_bodies(text: str, numbers: list[str]) -> dict[str, str]:
     }
 
 
+def drop_trailing_banner(raw: str) -> str:
+    """Cut the next Part's heading off the end of this article's text.
+
+    Done on the raw slice, before the line breaks are reflowed away, because
+    the banner is identifiable as a line of its own ("PART III") and stops being
+    so once it has been unwrapped into the sentence before it. Everything from
+    that line to the end goes: what follows it is the Part's title, sometimes a
+    chapter banner, and sometimes a group heading — all of it structure, none of
+    it the article's text.
+    """
+    lines = raw.split("\n")
+    for index, line in enumerate(lines):
+        if PART_BANNER.match(line):
+            return "\n".join(lines[:index])
+    return raw
+
+
 def parse_preamble(pages: list[str]) -> Article:
     """The Preamble, filed as article ``0``.
 
@@ -243,8 +275,15 @@ def parse_preamble(pages: list[str]) -> Article:
     always carried it at position zero and the app leans on that: Parts are
     resolved by slicing the flat list between each Part's first article, so
     dropping the entry would shift every boundary by one.
+
+    Its page goes through the same footnote split as every other. Reading the
+    page raw left the rule and both of its footnotes — "Subs. by the
+    Constitution (Forty-second Amendment) Act, 1976 ... for SOVEREIGN
+    DEMOCRATIC REPUBLIC" — pasted onto the end of the Preamble itself, which is
+    the one passage in the book most likely to be read closely.
     """
-    text = clean(unwrap(pages[PREAMBLE_PAGE]))
+    body, _ = split_footnotes(pages[PREAMBLE_PAGE])
+    text = clean(unwrap(strip_page_furniture(body)))
     start = text.find("WE, THE PEOPLE OF INDIA")
     if start < 0:
         sys.exit("Preamble not found on its expected page.")
@@ -263,7 +302,7 @@ def build() -> list[Article]:
 
     articles: list[Article] = [parse_preamble(pages)]
     for entry in index:
-        block = clean(unwrap(bodies.get(entry.number, "")))
+        block = clean(unwrap(drop_trailing_banner(bodies.get(entry.number, ""))))
 
         # The body heading repeats the title before the text; drop it back off.
         split = re.match(r"^(.{2,320}?)\s*[—–]\s*", block, re.S)

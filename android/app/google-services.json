@@ -12,7 +12,20 @@
           "package_name": "com.example.indian_constitution"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "481000363787-fblo31bv54hu3pq9lqncfbbjg8ic800s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.indian_constitution",
+            "certificate_hash": "ab1f4337db6512c73eb8b46174fd6e8dc3b0deef"
+          }
+        },
+        {
+          "client_id": "481000363787-kaorfsng6dph2uijo0liei3ilvem541d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyALYm9se4y_7zg1bXqwCaMnhwcHOi9I8B8"
@@ -20,7 +33,55 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "481000363787-kaorfsng6dph2uijo0liei3ilvem541d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "481000363787-cn6r7np3dher3uk33ghnsii778334ara.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.indianConstitution"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481000363787:android:bcb0aa16c1a3bed23af40e",
+        "android_client_info": {
+          "package_name": "com.tejavarshith.consoup"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "481000363787-kaorfsng6dph2uijo0liei3ilvem541d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALYm9se4y_7zg1bXqwCaMnhwcHOi9I8B8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "481000363787-kaorfsng6dph2uijo0liei3ilvem541d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "481000363787-cn6r7np3dher3uk33ghnsii778334ara.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.indianConstitution"
+              }
+            }
+          ]
         }
       }
     }

@@ -4,7 +4,7 @@
          this they are silently dropped. -->
     <uses-permission android:name="android.permission.VIBRATE"/>
     <application
-        android:label="CONSOUP"
+        android:label="ConSoup"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

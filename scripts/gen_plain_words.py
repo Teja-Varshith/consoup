@@ -54,10 +54,20 @@ MODEL = "openai/gpt-oss-120b"
 #: read without a network call, which also means it can go stale.
 PRICE_IN, PRICE_OUT = 0.15, 0.60
 
-#: 250K TPM / 1K RPM on this model. Eight workers keeps well inside both while
-#: still finishing five hundred short requests in a couple of minutes.
-WORKERS = 8
-MAX_OUTPUT_TOKENS = 700
+#: Free-tier keys sit well under the 250K TPM / 1K RPM the docs quote for this
+#: model, and eight workers walked straight into 429s. Three is slower and
+#: finishes; the backoff in `generate` covers the rest.
+WORKERS = 3
+
+#: This is a reasoning model: the token budget is spent on reasoning *first*,
+#: and only what is left becomes the answer. At 700 the longer articles used the
+#: lot thinking and returned empty content — which looked like a failure and was
+#: really a budget. Roomy enough that reasoning can never crowd out the answer.
+MAX_OUTPUT_TOKENS = 2500
+
+#: Rewording a provision is not a problem that repays deep reasoning, and every
+#: token spent on it is a token not spent on the answer.
+REASONING_EFFORT = "low"
 
 SYSTEM = """You rewrite provisions of the Constitution of India into plain English.
 
@@ -72,16 +82,23 @@ in yours. If the original says "may", do not write "must".
 2. Do not add anything. No examples, no history, no consequences, no opinion \
 about whether the provision is good. If the original does not say it, it does \
 not appear.
-3. Explain terms of art inline, in a few words, rather than leaving them bare \
-or dropping them: "writ of habeas corpus (an order to produce a detained \
-person before the court)".
-4. Short sentences. Active voice. Say "the government must" rather than "it \
+3. Explain general legal vocabulary inline, in a few words: "writ of habeas \
+corpus (an order to produce a detained person before the court)", "domicile \
+(permanent home)".
+4. NEVER describe what a named thing contains. If the text says "the Fourth \
+Schedule", "article 368", "Part III" or "the Council of States", write exactly \
+that and nothing more. Do not add "(list of union territories)" or "(procedure \
+for amending the Constitution)" or any other gloss of your own. You will \
+sometimes be wrong, and a confident wrong description of a Schedule is worse \
+than no description at all. This rule outranks rule 3.
+5. Short sentences. Active voice. Say "the government must" rather than "it \
 shall be the duty of the State to".
-5. Where the provision has numbered clauses, keep them as separate sentences \
-or short numbered lines in the same order. Do not merge them.
-6. Be shorter than the original. One or two sentences for a short article; \
+6. Where the provision has numbered or lettered clauses, keep them in the same \
+order and keep their original labels — (a), (b), (1), (2). Do not renumber \
+them, do not merge them, and do not turn one clause into several.
+7. Be shorter than the original. One or two sentences for a short article; \
 proportionately more for a long one, but never longer than what you were given.
-7. If the provision was repealed or omitted, say only that, in one sentence.
+8. If the provision was repealed or omitted, say only that, in one sentence.
 
 Output the plain-English rendering and nothing else. No heading, no title, no \
 quotation marks, no preamble such as "This article says" or "In simple terms", \
@@ -174,8 +191,23 @@ PREAMBLE = re.compile(
 )
 
 
+#: Spaces that are not a space. A model reaches for these around numbers and
+#: units — "6 to 14 years" with a narrow no-break space — and they survive into
+#: the asset invisibly, where they break naive search and render inconsistently
+#: across Android versions. Folded to an ordinary space on the way in.
+EXOTIC_SPACE = re.compile(r"[       ﻿]")
+
+
+#: Hyphens that are not a hyphen — the model writes "law‑making" with a
+#: non-breaking hyphen. Same problem as the spaces: invisible, and it breaks
+#: a search for the word someone actually typed.
+EXOTIC_HYPHEN = re.compile("[‐‑‒−]")
+
+
 def tidy(text: str) -> str:
     """Strip the wrappers a model adds despite being told not to."""
+    text = EXOTIC_SPACE.sub(" ", text)
+    text = EXOTIC_HYPHEN.sub("-", text)
     text = text.strip()
     text = re.sub(r"^```[a-z]*\s*|\s*```$", "", text).strip()
 
@@ -245,7 +277,11 @@ def command_estimate(args: argparse.Namespace) -> None:
     print("model. Confirm both before relying on the figure.")
 
 
-def generate(client, article: Article, retries: int = 5) -> str:
+class EmptyAnswer(RuntimeError):
+    """The model spent its budget reasoning and returned no answer."""
+
+
+def generate(client, article: Article, retries: int = 6) -> str:
     """One article, with backoff on rate limits and transient failures."""
     for attempt in range(retries):
         try:
@@ -253,15 +289,23 @@ def generate(client, article: Article, retries: int = 5) -> str:
                 model=MODEL,
                 max_tokens=MAX_OUTPUT_TOKENS,
                 temperature=0.2,
+                reasoning_effort=REASONING_EFFORT,
                 messages=[
                     {"role": "system", "content": SYSTEM},
                     {"role": "user", "content": prompt_for(article)},
                 ],
             )
-            return tidy(response.choices[0].message.content or "")
+            answer = tidy(response.choices[0].message.content or "")
+            if answer:
+                return answer
+            raise EmptyAnswer(f"no content (finish={response.choices[0].finish_reason})")
         except Exception as error:  # noqa: BLE001 - one article must not stop the run
             status = getattr(error, "status_code", None)
-            retryable = status in (408, 409, 429, 500, 502, 503, 504) or status is None
+            retryable = (
+                isinstance(error, EmptyAnswer)
+                or status in (408, 409, 429, 500, 502, 503, 504)
+                or status is None
+            )
             if not retryable or attempt == retries - 1:
                 raise
 
@@ -378,6 +422,13 @@ def command_review(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    # The Windows console defaults to cp1252, which cannot encode the dashes and
+    # quotes the corpus is full of — `review` died on a narrow no-break space
+    # rather than printing the article it was asked for.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
 
