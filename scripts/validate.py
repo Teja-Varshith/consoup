@@ -192,6 +192,68 @@ def check_amendments(article_numbers: set[str]) -> None:
     print(f"amendments      : {len(amendments)} ({links} article links)")
 
 
+#: Openers `gen_plain_words.tidy` strips. If one reaches the corpus, either the
+#: stripping missed a variant or someone pasted a rendering in by hand.
+PREAMBLE = re.compile(
+    r"^\s*(?:in\s+(?:simple|plain)\s+(?:terms|words|english)\b"
+    r"|(?:this|the)\s+article\s+(?:says|states|means|provides)\b"
+    r"|plain\s+english\s*[:,-]"
+    r"|here(?:'s| is)\b)",
+    re.I,
+)
+
+
+def check_plain_words(articles: list[dict]) -> None:
+    """Sanity checks on the generated plain-language renderings.
+
+    Silent while none exist, so the pipeline can be run in stages. What it looks
+    for is a rendering that has stopped being one: an unstripped preamble, a
+    rewording longer than the text it rewords (rule 6 of the prompt, and a sign
+    the model started explaining rather than rewording), or one attached to a
+    repealed article that has no text to reword.
+    """
+    with_plain = [a for a in articles if a.get("simplified")]
+    if not with_plain:
+        warnings.append("no plain-language renderings yet (run gen_plain_words.py)")
+        return
+
+    leaked = [a["article"] for a in with_plain if PREAMBLE.match(a["simplified"])]
+    check(not leaked, f"plain words still carry a preamble: {leaked[:10]}")
+
+    quoted = [
+        a["article"] for a in with_plain
+        if a["simplified"].startswith(('"', "“"))
+    ]
+    check(not quoted, f"plain words wrapped in quotes: {quoted[:10]}")
+
+    # A little slack over the original is fine — spelling out a term of art
+    # costs words — but half again as long means it is no longer a rewording.
+    bloated = [
+        a["article"] for a in with_plain
+        if len(a["simplified"]) > max(400, len(a["description"]) * 1.5)
+    ]
+    check(not bloated, f"plain words longer than the article: {bloated[:10]}")
+
+    stubs = [a["article"] for a in with_plain if len(a["simplified"]) < 25]
+    check(not stubs, f"plain words too short to say anything: {stubs[:10]}")
+
+    on_repealed = [
+        a["article"] for a in with_plain
+        if a.get("repealed") and not a["description"].strip()
+    ]
+    check(
+        not on_repealed,
+        f"plain words on repealed articles with no text: {on_repealed[:10]}",
+    )
+
+    missing = [
+        a["article"] for a in articles
+        if a["description"].strip() and not a.get("repealed") and not a.get("simplified")
+    ]
+    warn(not missing, f"{len(missing)} articles still have no plain words")
+    print(f"plain words     : {len(with_plain)} of {len(articles)} articles")
+
+
 def main() -> None:
     articles = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
     numbers = [str(a["article"]) for a in articles]
@@ -290,6 +352,7 @@ def main() -> None:
 
     check_schedules(present)
     check_amendments(present)
+    check_plain_words(articles)
 
     # --- report ------------------------------------------------------------
     print(f"\narticles        : {len(articles)}")

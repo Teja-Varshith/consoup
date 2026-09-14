@@ -1,4 +1,4 @@
-package com.example.indian_constitution
+package com.tejavarshith.consoup
 
 import io.flutter.embedding.android.FlutterActivity
 

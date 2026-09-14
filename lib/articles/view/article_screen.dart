@@ -397,7 +397,39 @@ class _PlainPane extends StatelessWidget {
                 ),
               ],
             )
-          : Text(simplified, style: reading.articleBody),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(simplified, style: reading.articleBody),
+                const SizedBox(height: 28),
+                const Divider(height: 1, color: AppColors.rule),
+                const SizedBox(height: 14),
+                // Not a legal disclaimer bolted on at the end — a reader has to
+                // be able to tell which of these two tabs is the law. This one
+                // is a rewording written to be understood; the other is the
+                // text that actually governs, and only one of them can be
+                // quoted at anybody.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Iconsax.info_circle,
+                      size: 15,
+                      color: reading.meta.color,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'A plain-language rewording, not the enacted text. '
+                        'It is written to be understood, not relied on — the '
+                        'article itself is on the first tab.',
+                        style: reading.meta,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 }

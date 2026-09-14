@@ -12,7 +12,7 @@ import 'package:indian_constitution/shared/app_colors.dart';
 /// would give one place two controls that could disagree.
 enum AppDestination {
   home('Home', Iconsax.home_2_copy, Iconsax.home_2),
-  search('Search', Iconsax.search_normal_1_copy, Iconsax.search_normal_1),
+  search('Play', Iconsax.search_normal_1_copy, Iconsax.search_normal_1),
   saved('Saved', Iconsax.bookmark_copy, Iconsax.bookmark),
   profile('You', Iconsax.user_copy, Iconsax.user);
 

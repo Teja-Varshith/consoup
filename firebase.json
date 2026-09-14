@@ -1,1 +1,23 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"indian-constitution-xt","appId":"1:481000363787:android:97015c2536dd09df3af40e","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"indian-constitution-xt","configurations":{"android":"1:481000363787:android:97015c2536dd09df3af40e","ios":"1:481000363787:ios:923e1ccb0cf3c2653af40e","web":"1:481000363787:web:2bd08ca846dee9f43af40e"}}}}}}
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "indian-constitution-xt",
+                    "appId": "1:481000363787:android:97015c2536dd09df3af40e",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "indian-constitution-xt",
+                    "configurations": {
+                        "android": "1:481000363787:android:97015c2536dd09df3af40e",
+                        "ios": "1:481000363787:ios:923e1ccb0cf3c2653af40e",
+                        "web": "1:481000363787:web:2bd08ca846dee9f43af40e"
+                    }
+                }
+            }
+        }
+    }
+}

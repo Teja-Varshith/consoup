@@ -48,3 +48,6 @@ app.*.map.json
 # Reproducible at any time with `python scripts/fetch.py`.
 scripts/sources/
 __pycache__/
+
+# Generated plain-language renderings, before they are applied to the corpus.
+scripts/sources/plain_words.jsonl
