@@ -200,9 +200,11 @@ class _LoginCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       // The wordmark carries the name; this says what the name
-                      // is for, which a made-up word cannot do on its own.
+                      // is for. Deliberately not "THE CONSTITUTION OF INDIA" in
+                      // capitals, which is the document's own title and made
+                      // the app look like the government's edition of it.
                       Text(
-                        'THE CONSTITUTION OF INDIA',
+                        'AN INDEPENDENT CONSTITUTION READER',
                         style: textTheme.labelSmall?.copyWith(
                           letterSpacing: 1.6,
                           fontWeight: FontWeight.w600,

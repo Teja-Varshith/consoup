@@ -1,7 +1,7 @@
 name: indian_constitution
 description: "CONSOUP — the Constitution of India, made readable."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.10.4
@@ -27,6 +27,7 @@ dependencies:
   share_plus: ^13.3.0
   path_provider: ^2.1.6
   firebase_analytics: ^11.6.0
+  url_launcher: ^6.3.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

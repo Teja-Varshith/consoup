@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/about/view/about_screen.dart';
 import 'package:indian_constitution/amendments/view/amendment_screen.dart';
 import 'package:indian_constitution/articles/model/constitution_part.dart';
 import 'package:indian_constitution/articles/view/article_screen.dart';
@@ -38,6 +39,9 @@ class AppRoute {
   static const amendment = '/amendment/:number';
 
   static String amendmentPath(int number) => '/amendment/$number';
+
+  /// What the app is, what it is not, and the official sources for its text.
+  static const about = '/about';
 
   /// Every path the router can actually serve.
   ///
@@ -122,6 +126,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ScheduleScreen(
           number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
         ),
+      ),
+      GoRoute(
+        name: 'about',
+        path: AppRoute.about,
+        builder: (context, state) => const AboutScreen(),
       ),
       GoRoute(
         name: 'amendment',

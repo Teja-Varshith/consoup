@@ -30,8 +30,11 @@ class SplashScreen extends StatelessWidget {
             children: [
               const AshokaChakra(size: 76),
               const SizedBox(height: 24),
+              // The app's own name, not the document's. "Indian Constitution"
+              // over a chakra in flag colours reads as an official title, and
+              // Play rejected the first submission for looking government-made.
               Text(
-                'Indian Constitution',
+                'ConSoup',
                 style: textTheme.titleLarge?.copyWith(color: AppColors.chakra),
               ),
               const SizedBox(height: 6),

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:indian_constitution/auth/view/sign_in_gate.dart';
 import 'package:indian_constitution/home/model/constitution_section.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
+import 'package:indian_constitution/shared/official_source.dart';
 import 'package:indian_constitution/shared/user_avatar.dart';
 
 /// Confirms, then signs out.
@@ -119,7 +122,38 @@ class AppDrawer extends ConsumerWidget {
               onTap: () => _show(ref, ConstitutionSection.schedules),
             ),
 
+            _DrawerItem(
+              icon: Icons.verified_outlined,
+              label: 'About & sources',
+              onTap: () {
+                ref.read(drawerControllerProvider).hideDrawer();
+                context.push(AppRoute.about);
+              },
+            ),
+
             const Spacer(),
+
+            // The statement Play requires, kept in the menu rather than over
+            // the reading screens. Tapping it opens the full account and the
+            // official source links.
+            InkWell(
+              onTap: () {
+                ref.read(drawerControllerProvider).hideDrawer();
+                context.push(AppRoute.about);
+              },
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+                child: Text(
+                  '${OfficialSource.disclaimerShort}. Text from '
+                  '${OfficialSource.edition}, Legislative Department, '
+                  'Government of India. Tap for official sources.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: _foreground.withValues(alpha: 0.6),
+                    height: 1.4,
+                  ),
+                ),
+              ),
+            ),
 
             // A guest is never offered a sign-out. There is no way back into an
             // anonymous account once it is left, so the row that looks like
