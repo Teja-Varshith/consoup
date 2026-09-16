@@ -1,7 +1,9 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/main.dart';
+import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
 /// Where you are in the app.
@@ -58,8 +60,16 @@ class AppBottomNav extends StatelessWidget {
 
   static const _destinations = AppDestination.values;
 
-  void _open(AppDestination destination) {
+  void _open(BuildContext context, AppDestination destination) {
     if (destination == current) return;
+
+    // Saved is built, as its own screen over the shell rather than a tab
+    // inside it — back returns to Home where the reader left off.
+    if (destination == AppDestination.saved) {
+      context.push(AppRoute.saved);
+      return;
+    }
+
     showSnackbar(
       destination.label,
       'This section is still being built. It will open here soon.',
@@ -79,7 +89,7 @@ class AppBottomNav extends StatelessWidget {
         height: 64,
         child: BottomNavigationBar(
           currentIndex: _destinations.indexOf(current),
-          onTap: (index) => _open(_destinations[index]),
+          onTap: (index) => _open(context, _destinations[index]),
           // Fixed, not shifting: every tab keeps its name and its place. Shifting
           // hides the labels of the tabs you are not on, which is the one thing
           // this bar exists to show.

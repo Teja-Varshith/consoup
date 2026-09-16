@@ -44,11 +44,7 @@ class UserModel {
   }
 
   Map<String, dynamic> toMap() {
-    return {
-      'name': name,
-      'email': email,
-      'photoUrl': photoUrl,
-    };
+    return {'name': name, 'email': email, 'photoUrl': photoUrl};
   }
 
   /// First name if there is one, otherwise the part of the email before the @.

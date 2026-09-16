@@ -17,6 +17,7 @@ import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/analytics.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/step_bar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -209,10 +210,7 @@ class _ArticleViewState extends ConsumerState<_ArticleView> {
                   Expanded(
                     child: TabBarView(
                       children: [
-                        _TextPane(
-                          text: article.text,
-                          number: article.number,
-                        ),
+                        _TextPane(text: article.text, number: article.number),
                         _PlainPane(article: article),
                         _StoryPane(article: article),
                       ],
@@ -352,7 +350,6 @@ class _TextPane extends ConsumerWidget {
               ],
             ),
           ],
-
         ],
       ),
     );
@@ -657,92 +654,18 @@ class _ReadBar extends ConsumerWidget {
     );
     final neighbours = ref.watch(articleNeighboursProvider(article.number));
 
-    void toggle() =>
-        ref.read(articleProgressControllerProvider).toggleRead(article.number);
+    StepTarget? target(Article? to) => to == null
+        ? null
+        : StepTarget(path: AppRoute.articlePath(to.number), label: to.label);
 
-    return Material(
-      color: AppColors.surface,
-      shape: const Border(top: BorderSide(color: AppColors.rule)),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-          child: Row(
-            children: [
-              _Step(icon: Icons.chevron_left_rounded, to: neighbours.previous),
-              const SizedBox(width: 10),
-              Expanded(
-                child: read
-                    ? OutlinedButton.icon(
-                        onPressed: toggle,
-                        // Filled, because this is the done state.
-                        icon: const Icon(Iconsax.tick_circle, size: 18),
-                        label: const Text('Read'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.seal,
-                          side: const BorderSide(color: AppColors.seal),
-                        ),
-                      )
-                    : FilledButton.icon(
-                        onPressed: toggle,
-                        icon: const Icon(Iconsax.tick_circle_copy, size: 18),
-                        label: const Text('Mark as read'),
-                      ),
-              ),
-              const SizedBox(width: 10),
-              _Step(icon: Icons.chevron_right_rounded, to: neighbours.next),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One step along the Part, or nothing to step to.
-class _Step extends StatelessWidget {
-  final IconData icon;
-
-  /// Null at the ends of a Part, which leaves the arrow there but dead — a
-  /// button that vanishes at the edges moves the two beside it every time.
-  final Article? to;
-
-  const _Step({required this.icon, required this.to});
-
-  @override
-  Widget build(BuildContext context) {
-    final to = this.to;
-    final enabled = to != null;
-
-    return Tooltip(
-      message: enabled ? to.label : '',
-      child: Material(
-        color: AppColors.surface,
-        clipBehavior: Clip.antiAlias,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-          side: BorderSide(
-            color: enabled ? AppColors.ruleStrong : AppColors.rule,
-          ),
-        ),
-        child: InkWell(
-          // Replaced, not pushed: reading a Part through should not leave forty
-          // articles stacked under the back button, all of them the same screen.
-          onTap: enabled
-              ? () => context.pushReplacement(AppRoute.articlePath(to.number))
-              : null,
-          child: SizedBox(
-            height: 52,
-            width: 46,
-            child: Icon(
-              icon,
-              size: 26,
-              color: enabled
-                  ? AppColors.chakra
-                  : AppColors.inkMuted.withValues(alpha: 0.35),
-            ),
-          ),
-        ),
+    return StepBar(
+      previous: target(neighbours.previous),
+      next: target(neighbours.next),
+      center: ReadToggle(
+        read: read,
+        onPressed: () => ref
+            .read(articleProgressControllerProvider)
+            .toggleRead(article.number),
       ),
     );
   }

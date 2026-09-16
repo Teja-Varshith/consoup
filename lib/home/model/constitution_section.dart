@@ -39,6 +39,7 @@ enum ConstitutionSection {
     Color(0xFFE07B1E),
     AppColors.saffron,
   ),
+
   /// Placed last because that is where the document puts them — after Article
   /// 395 — and the dial reads in document order.
   ///

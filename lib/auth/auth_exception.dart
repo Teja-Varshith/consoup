@@ -8,7 +8,11 @@ class AuthException implements Exception {
   const AuthException({required this.code, required this.message, this.cause});
 
   const AuthException.cancelled({Object? cause})
-    : this(code: cancelledCode, message: 'Sign-in was cancelled.', cause: cause);
+    : this(
+        code: cancelledCode,
+        message: 'Sign-in was cancelled.',
+        cause: cause,
+      );
 
   const AuthException.unknown({Object? cause})
     : this(

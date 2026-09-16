@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:indian_constitution/amendments/model/amendment.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 import 'package:indian_constitution/shared/section_tile.dart';
+import 'package:indian_constitution/shared/status_badges.dart';
 
 /// The amendments, in the order they were passed.
 ///
@@ -31,6 +33,7 @@ class AmendmentsScreen extends ConsumerWidget {
     final reading = Theme.of(context).reading;
     final amendments = ref.watch(amendmentsProvider);
     final all = amendments.value ?? const <Amendment>[];
+    final progress = ref.watch(articleProgressProvider);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
@@ -68,6 +71,10 @@ class AmendmentsScreen extends ConsumerWidget {
                 motif: TileMotif.strata,
                 onTap: () =>
                     context.push(AppRoute.amendmentPath(amendment.number)),
+                footer: StatusBadges.forItem(
+                  progress,
+                  LibraryRef.amendment(amendment.number),
+                ),
               ),
             ),
 

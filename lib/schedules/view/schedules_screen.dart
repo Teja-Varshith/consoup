@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/schedules/model/schedule.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 import 'package:indian_constitution/shared/section_tile.dart';
+import 'package:indian_constitution/shared/status_badges.dart';
 
 /// The twelve Schedules.
 ///
@@ -27,6 +29,7 @@ class SchedulesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final reading = Theme.of(context).reading;
     final schedules = ref.watch(schedulesProvider);
+    final progress = ref.watch(articleProgressProvider);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
@@ -63,6 +66,10 @@ class SchedulesScreen extends ConsumerWidget {
                 motif: TileMotif.ledger,
                 onTap: () =>
                     context.push(AppRoute.schedulePath(schedule.number)),
+                footer: StatusBadges.forItem(
+                  progress,
+                  LibraryRef.schedule(schedule.number),
+                ),
               ),
             ),
 

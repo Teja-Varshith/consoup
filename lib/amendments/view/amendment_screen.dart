@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/amendments/model/amendment.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/step_bar.dart';
 
 /// One amendment: what it did, article by article.
 class AmendmentScreen extends ConsumerWidget {
@@ -15,21 +18,55 @@ class AmendmentScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final amendment = ref
-        .watch(amendmentsProvider)
-        .value
-        ?.where((a) => a.number == number)
-        .firstOrNull;
+    final all = ref.watch(amendmentsProvider).value ?? const <Amendment>[];
+    final index = all.indexWhere((a) => a.number == number);
+    final amendment = index < 0 ? null : all[index];
+
+    final item = LibraryRef.amendment(number);
+    final progress = ref.watch(articleProgressProvider);
+    final controller = ref.read(articleProgressControllerProvider);
+
+    // Neighbours in the list rather than number ± 1: twenty amendments are not
+    // in the dataset, and stepping should never land on a missing one.
+    StepTarget? step(int at) => at < 0 || at >= all.length
+        ? null
+        : StepTarget(
+            path: AppRoute.amendmentPath(all[at].number),
+            label: '${all[at].ordinal} Amendment',
+          );
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
           amendment == null ? 'Amendment' : '${amendment.ordinal} Amendment',
         ),
+        actions: [
+          if (amendment != null)
+            IconButton(
+              onPressed: () => controller.toggleBookmarkOf(item),
+              icon: Icon(
+                progress.isBookmarked(item.key)
+                    ? Iconsax.bookmark
+                    : Iconsax.bookmark_copy,
+              ),
+              color: progress.isBookmarked(item.key) ? AppColors.chakra : null,
+              tooltip: progress.isBookmarked(item.key)
+                  ? 'Remove bookmark'
+                  : 'Bookmark',
+            ),
+        ],
       ),
-      body: amendment == null
-          ? const _Missing()
-          : _Body(amendment: amendment),
+      body: amendment == null ? const _Missing() : _Body(amendment: amendment),
+      bottomNavigationBar: amendment == null
+          ? null
+          : StepBar(
+              previous: step(index - 1),
+              next: step(index + 1),
+              center: ReadToggle(
+                read: progress.isRead(item.key),
+                onPressed: () => controller.toggleReadOf(item),
+              ),
+            ),
     );
   }
 }
@@ -68,7 +105,10 @@ class _Body extends StatelessWidget {
         Container(height: 2, width: 34, color: _accent.withValues(alpha: 0.45)),
         const SizedBox(height: 14),
 
-        Text(amendment.summary, style: reading.articleLead.copyWith(fontSize: 16)),
+        Text(
+          amendment.summary,
+          style: reading.articleLead.copyWith(fontSize: 16),
+        ),
 
         if (amendment.commencement case final commenced?) ...[
           const SizedBox(height: 10),
@@ -106,7 +146,6 @@ class _Body extends StatelessWidget {
           'above may be shorter than everything it changed.',
           style: reading.meta,
         ),
-
       ],
     );
   }
@@ -123,9 +162,9 @@ class _Missing extends StatelessWidget {
         child: Text(
           'There is no amendment by that number in this copy of the text.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.inkMuted,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: AppColors.inkMuted),
         ),
       ),
     );

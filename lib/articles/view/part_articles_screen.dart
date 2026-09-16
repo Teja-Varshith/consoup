@@ -4,12 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/articles/model/constitution_part.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
+import 'package:indian_constitution/shared/status_badges.dart';
+import 'package:indian_constitution/shared/step_bar.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 
 /// The articles inside one Part.
@@ -299,47 +300,23 @@ class _ArticleTile extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Uncapped, however many lines that takes. A marginal
-                        // heading is the whole of what an article is called —
-                        // some run to thirty words — and half of one is no use
-                        // for telling it from the article above it.
-                        Expanded(
-                          child: Text(
-                            article.title,
-                            style: textTheme.titleMedium?.copyWith(
-                              fontSize: 15.5,
-                              height: 1.28,
-                            ),
-                          ),
-                        ),
-                        // Alongside the name, not under the card: these say
-                        // something about *this* article, so they belong on the
-                        // line that names it. Held to the first line however
-                        // far the heading runs.
-                        if (read || saved) ...[
-                          const SizedBox(width: 10),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 1),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (read) const _ReadChip(),
-                                if (read && saved) const SizedBox(width: 8),
-                                if (saved)
-                                  const Icon(
-                                    Iconsax.bookmark,
-                                    size: 15,
-                                    color: AppColors.chakra,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ],
+                    // Uncapped, however many lines that takes. A marginal
+                    // heading is the whole of what an article is called — some
+                    // run to thirty words — and half of one is no use for
+                    // telling it from the article above it.
+                    Text(
+                      article.title,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontSize: 15.5,
+                        height: 1.28,
+                      ),
                     ),
+                    // On a line of their own rather than beside the heading,
+                    // which they used to squeeze.
+                    if (read || saved) ...[
+                      const SizedBox(height: 7),
+                      StatusBadges(read: read, saved: saved),
+                    ],
                     if (article.text.isNotEmpty) ...[
                       const SizedBox(height: 5),
                       Text(
@@ -392,43 +369,6 @@ class _ArticleTile extends ConsumerWidget {
   }
 }
 
-/// That this one has been read.
-///
-/// Deliberately colourless — a hairline, a tick and the word, in the same muted
-/// ink as everything else that is not the text. It is a note in the margin, not
-/// an award: colouring and filling it made every finished article shout down the
-/// article next to it.
-class _ReadChip extends StatelessWidget {
-  const _ReadChip();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(7, 3, 9, 3),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: AppColors.rule),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.check_rounded, size: 12, color: AppColors.inkSoft),
-          const SizedBox(width: 4),
-          Text(
-            'Read',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              fontSize: 10.5,
-              height: 1,
-              fontWeight: FontWeight.w600,
-              color: AppColors.inkSoft,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Moves to the Part either side of this one, and names the one you are in.
 ///
 /// The Parts are a sequence and are read as one, so the way on should not be a
@@ -455,52 +395,31 @@ class _PartStepper extends StatelessWidget {
     final previous = _step(-1);
     final next = _step(1);
 
-    return Material(
-      color: AppColors.surface,
-      shape: const Border(top: BorderSide(color: AppColors.rule)),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 52,
-          child: Row(
-            children: [
-              _arrow(context, Icons.chevron_left_rounded, previous),
-              Expanded(
-                child: Center(
-                  child: Text(
-                    'Part ${current.numeral} · ${current.name}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontSize: 13,
-                      color: AppColors.inkSoft,
-                    ),
-                  ),
-                ),
-              ),
-              _arrow(context, Icons.chevron_right_rounded, next),
-            ],
+    return StepBar(
+      previous: previous == null
+          ? null
+          : StepTarget(
+              path: AppRoute.partPath(previous.numeral),
+              label: 'Part ${previous.numeral}',
+            ),
+      next: next == null
+          ? null
+          : StepTarget(
+              path: AppRoute.partPath(next.numeral),
+              label: 'Part ${next.numeral}',
+            ),
+      center: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Text(
+          'Part ${current.numeral} · ${current.name}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+            fontSize: 13,
+            color: AppColors.inkSoft,
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _arrow(BuildContext context, IconData icon, ConstitutionPart? to) {
-    return SizedBox(
-      width: 52,
-      child: IconButton(
-        // Replaced, not pushed: stepping through twenty-six Parts should not
-        // leave twenty-six of them stacked under the back button.
-        onPressed: to == null
-            ? null
-            : () => context.pushReplacement(AppRoute.partPath(to.numeral)),
-        icon: Icon(icon),
-        iconSize: 26,
-        color: AppColors.chakra,
-        disabledColor: AppColors.inkMuted.withValues(alpha: 0.35),
-        tooltip: to == null ? null : 'Part ${to.numeral}',
       ),
     );
   }

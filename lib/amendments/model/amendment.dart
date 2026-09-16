@@ -96,8 +96,18 @@ class Amendment {
     if (parsed == null) return null;
 
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     return 'Came into force '
         '${parsed.day} ${months[parsed.month - 1]} ${parsed.year}';

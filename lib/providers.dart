@@ -16,6 +16,7 @@ import 'package:indian_constitution/auth/repository/auth_repository.dart';
 import 'package:indian_constitution/home/model/constitution_section.dart';
 import 'package:indian_constitution/home/model/home_banner.dart';
 import 'package:indian_constitution/home/repository/banner_repository.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/main.dart';
 import 'package:indian_constitution/schedules/model/schedule.dart';
 import 'package:indian_constitution/schedules/repository/schedule_repository.dart';
@@ -248,20 +249,31 @@ class ArticleProgressController {
 
   const ArticleProgressController(this._ref);
 
-  Future<void> toggleBookmark(String number) {
-    final on = !_ref.read(articleProgressProvider).isBookmarked(number);
+  Future<void> toggleBookmark(String number) =>
+      toggleBookmarkOf(LibraryRef.article(number));
+
+  Future<void> toggleRead(String number) =>
+      toggleReadOf(LibraryRef.article(number));
+
+  /// Bookmarks or un-bookmarks anything in the library — an article, an
+  /// amendment or a schedule — by its stored key. See [LibraryRef] for why
+  /// articles are stored bare and the others prefixed.
+  Future<void> toggleBookmarkOf(LibraryRef item) {
+    final key = item.key;
+    final on = !_ref.read(articleProgressProvider).isBookmarked(key);
     // Only the turning-on is measured: unmarking is a correction, and counting
     // it would drift the rate downward in a way nobody could act on.
-    if (on) _ref.read(analyticsProvider).articleBookmarked(number);
+    if (on) _ref.read(analyticsProvider).bookmarked(item);
     return _write(
-      (uid, repository) => repository.setBookmarked(uid, number, on: on),
+      (uid, repository) => repository.setBookmarked(uid, key, on: on),
     );
   }
 
-  Future<void> toggleRead(String number) {
-    final on = !_ref.read(articleProgressProvider).isRead(number);
-    if (on) _ref.read(analyticsProvider).articleRead(number);
-    return _write((uid, repository) => repository.setRead(uid, number, on: on));
+  Future<void> toggleReadOf(LibraryRef item) {
+    final key = item.key;
+    final on = !_ref.read(articleProgressProvider).isRead(key);
+    if (on) _ref.read(analyticsProvider).markedRead(item);
+    return _write((uid, repository) => repository.setRead(uid, key, on: on));
   }
 
   Future<void> _write(

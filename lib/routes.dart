@@ -9,6 +9,7 @@ import 'package:indian_constitution/articles/view/part_articles_screen.dart';
 import 'package:indian_constitution/auth/view/login_screen.dart';
 import 'package:indian_constitution/auth/view/splash_screen.dart';
 import 'package:indian_constitution/home_screen.dart';
+import 'package:indian_constitution/library/view/saved_screen.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/schedules/view/schedule_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
@@ -42,6 +43,9 @@ class AppRoute {
 
   /// What the app is, what it is not, and the official sources for its text.
   static const about = '/about';
+
+  /// Everything bookmarked or read, across articles, amendments and schedules.
+  static const saved = '/saved';
 
   /// Every path the router can actually serve.
   ///
@@ -126,6 +130,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ScheduleScreen(
           number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
         ),
+      ),
+      GoRoute(
+        name: 'saved',
+        path: AppRoute.saved,
+        builder: (context, state) => const SavedScreen(),
       ),
       GoRoute(
         name: 'about',

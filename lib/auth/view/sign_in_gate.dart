@@ -125,7 +125,9 @@ class _SignInSheet extends ConsumerWidget {
             Center(
               child: TextButton(
                 onPressed: isSigningIn ? null : () => Navigator.pop(context),
-                style: TextButton.styleFrom(foregroundColor: AppColors.inkMuted),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.inkMuted,
+                ),
                 child: const Text('Not now'),
               ),
             ),

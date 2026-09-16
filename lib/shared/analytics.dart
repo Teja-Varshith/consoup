@@ -1,6 +1,7 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 
 /// What people actually do in the app.
 ///
@@ -56,6 +57,18 @@ class Analytics {
 
   Future<void> articleBookmarked(String number) =>
       _log('article_bookmarked', {'article': number});
+
+  /// A bookmark on anything in the library. Articles keep the event name they
+  /// have always had, so the funnel reads continuously across this change;
+  /// amendments and schedules get their own, named the same way.
+  Future<void> bookmarked(LibraryRef item) => item.kind == LibraryKind.article
+      ? articleBookmarked(item.id)
+      : _log('${item.kind.name}_bookmarked', {item.kind.name: item.id});
+
+  /// A read-mark on anything in the library, on the same terms as [bookmarked].
+  Future<void> markedRead(LibraryRef item) => item.kind == LibraryKind.article
+      ? articleRead(item.id)
+      : _log('${item.kind.name}_read', {item.kind.name: item.id});
 
   /// Which of the home sections people actually use. This is what decides
   /// whether the Schedules and Amendments earned the dataset work, whether

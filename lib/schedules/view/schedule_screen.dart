@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/schedules/model/schedule.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/step_bar.dart';
 
 /// One Schedule, read end to end.
 ///
@@ -27,11 +30,38 @@ class ScheduleScreen extends ConsumerWidget {
         ?.where((s) => s.number == number)
         .firstOrNull;
 
+    final item = LibraryRef.schedule(number);
+    final progress = ref.watch(articleProgressProvider);
+    final controller = ref.read(articleProgressControllerProvider);
+
+    StepTarget? step(int to) => to < 1 || to > 12
+        ? null
+        : StepTarget(path: AppRoute.schedulePath(to), label: 'Schedule $to');
+
     return Scaffold(
-      appBar: AppBar(title: Text(schedule?.name ?? 'Schedule')),
+      appBar: AppBar(
+        title: Text(schedule?.name ?? 'Schedule'),
+        actions: [
+          if (schedule != null)
+            _BookmarkButton(
+              saved: progress.isBookmarked(item.key),
+              onPressed: () => controller.toggleBookmarkOf(item),
+            ),
+        ],
+      ),
       body: schedule == null
           ? const _Missing()
           : _Body(schedule: schedule, accent: _accent),
+      bottomNavigationBar: schedule == null
+          ? null
+          : StepBar(
+              previous: step(number - 1),
+              next: step(number + 1),
+              center: ReadToggle(
+                read: progress.isRead(item.key),
+                onPressed: () => controller.toggleReadOf(item),
+              ),
+            ),
     );
   }
 }
@@ -67,8 +97,7 @@ class _Body extends StatelessWidget {
               for (final article in schedule.articles)
                 ActionChip(
                   label: Text('Article $article'),
-                  onPressed: () =>
-                      context.push(AppRoute.articlePath(article)),
+                  onPressed: () => context.push(AppRoute.articlePath(article)),
                 ),
             ],
           ),
@@ -87,7 +116,6 @@ class _Body extends StatelessWidget {
             ),
           const SizedBox(height: 10),
         ],
-
       ],
     );
   }
@@ -104,11 +132,29 @@ class _Missing extends StatelessWidget {
         child: Text(
           'There is no schedule by that number. The Constitution has twelve.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.inkMuted,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: AppColors.inkMuted),
         ),
       ),
+    );
+  }
+}
+
+/// Bookmark in the app bar, the same control the article screen has.
+class _BookmarkButton extends StatelessWidget {
+  final bool saved;
+  final VoidCallback onPressed;
+
+  const _BookmarkButton({required this.saved, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onPressed,
+      icon: Icon(saved ? Iconsax.bookmark : Iconsax.bookmark_copy),
+      color: saved ? AppColors.chakra : null,
+      tooltip: saved ? 'Remove bookmark' : 'Bookmark',
     );
   }
 }

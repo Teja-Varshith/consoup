@@ -70,6 +70,10 @@ class SectionTile extends StatelessWidget {
 
   final VoidCallback? onTap;
 
+  /// Shown under the subtitle — the Read and Saved badges, where a row has
+  /// either. Null for nothing.
+  final Widget? footer;
+
   const SectionTile({
     super.key,
     required this.badge,
@@ -80,6 +84,7 @@ class SectionTile extends StatelessWidget {
     this.flag,
     this.progress,
     this.onTap,
+    this.footer,
   });
 
   /// Fixed, so the titles line up down the list however long the numeral is.
@@ -144,6 +149,10 @@ class SectionTile extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
+                        if (footer case final footer?) ...[
+                          const SizedBox(height: 8),
+                          footer,
+                        ],
                       ],
                     ),
                   ),
@@ -329,7 +338,11 @@ class _MotifPainter extends CustomPainter {
 
     for (var i = 0; i <= rows; i++) {
       final y = inset + i * step;
-      canvas.drawLine(Offset(size.width - 96, y), Offset(size.width - 6, y), line);
+      canvas.drawLine(
+        Offset(size.width - 96, y),
+        Offset(size.width - 6, y),
+        line,
+      );
     }
 
     canvas.drawLine(
