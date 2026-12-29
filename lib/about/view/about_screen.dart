@@ -66,7 +66,8 @@ class AboutScreen extends StatelessWidget {
           Text(
             'Every article, schedule and amendment in this app is taken from '
             '${OfficialSource.edition}, published by the '
-            '${OfficialSource.publisher}.',
+            '${OfficialSource.publisher}. It is updated with '
+            '${OfficialSource.updatedBy}, in force from 12 December 2026.',
             style: reading.articleBody,
           ),
           const SizedBox(height: 16),
@@ -75,6 +76,16 @@ class AboutScreen extends StatelessWidget {
             title: 'The Constitution of India (PDF)',
             subtitle: "The official document this app's text is taken from",
             uri: OfficialSource.documentPdf,
+          ),
+          _SourceLink(
+            title: '107th Amendment Act (PDF)',
+            subtitle: 'The Act as published in the Gazette of India',
+            uri: OfficialSource.updateGazette,
+          ),
+          _SourceLink(
+            title: 'Bills in Parliament',
+            subtitle: 'The register behind the Bills section',
+            uri: OfficialSource.billRegister,
           ),
           _SourceLink(
             title: 'Legislative Department',
@@ -106,9 +117,10 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Anything described as a plain-language rewording is written to '
-            'help understanding. It is not the enacted text and should not be '
-            'relied on as such.',
+            'The short titles and one-line descriptions of amendments are '
+            'written by ConSoup. Anything marked as a summary or explanation '
+            'is written by AI from the official text. It can be wrong, it is '
+            'not the enacted text, and it should not be relied on as such.',
             style: reading.articleBody,
           ),
 

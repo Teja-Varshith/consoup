@@ -30,7 +30,7 @@ class AppColors {
   static const inkSoft = Color(0xFF4A5566);
 
   /// Captions and meta — "3 min read", timestamps, labels.
-  static const inkMuted = Color(0xFF8A9199);
+  static const inkMuted = Color(0xFF676E77);
 
   // ── Brand: the Ashoka Chakra blue, deepened for text-grade contrast.
   static const chakra = Color(0xFF12395C);

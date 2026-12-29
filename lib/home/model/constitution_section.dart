@@ -96,13 +96,6 @@ extension SectionSurfaces on ConstitutionSection {
   Color get restingTabColor =>
       Color.alphaBlend(tint.withValues(alpha: 0.20), AppColors.paper);
 
-  /// The selected tab *and* the sheet below it. They share a colour on
-  /// purpose: that is what makes the tab read as a notch cut out of the sheet
-  /// rather than a control sitting on one.
-  ///
-  /// Built over [AppColors.surface] rather than paper so it lands *lighter*
-  /// than the bar around it — over paper it would come out the same cream as
-  /// the bar and the selected tab would vanish into it.
-  Color get sheetColor =>
-      Color.alphaBlend(tint.withValues(alpha: 0.11), AppColors.surface);
+  /// The page under the dial: the same paper as every other screen.
+  Color get sheetColor => AppColors.paper;
 }

@@ -157,14 +157,14 @@ def check_amendments(article_numbers: set[str]) -> None:
 
     check(len(amendments) >= 70, f"only {len(amendments)} amendments extracted")
     check(
-        all(1 <= a["number"] <= 106 for a in amendments),
-        "amendment numbers outside 1-106",
+        [a["number"] for a in amendments] == list(range(1, 108)),
+        "amendments are not exactly 1 to 107",
     )
 
     for amendment in amendments:
         label = f"Amendment {amendment['number']}"
         check(
-            1950 <= amendment["year"] <= 2024,
+            1950 <= amendment["year"] <= 2026,
             f"{label} has an implausible year: {amendment['year']}",
         )
         dangling = [

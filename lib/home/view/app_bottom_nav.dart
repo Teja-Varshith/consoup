@@ -1,8 +1,6 @@
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:indian_constitution/main.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
@@ -14,9 +12,10 @@ import 'package:indian_constitution/shared/app_colors.dart';
 /// would give one place two controls that could disagree.
 enum AppDestination {
   home('Home', Iconsax.home_2_copy, Iconsax.home_2),
-  search('Play', Iconsax.search_normal_1_copy, Iconsax.search_normal_1),
-  saved('Saved', Iconsax.bookmark_copy, Iconsax.bookmark),
-  profile('You', Iconsax.user_copy, Iconsax.user);
+  today('Today', Iconsax.calendar_1_copy, Iconsax.calendar_1),
+  search('Search', Iconsax.search_normal_1_copy, Iconsax.search_normal_1),
+  bills('Bills', Iconsax.document_text_copy, Iconsax.document_text),
+  saved('Saved', Iconsax.bookmark_copy, Iconsax.bookmark);
 
   final String label;
 
@@ -49,11 +48,6 @@ enum AppDestination {
 /// app's ink and parchment, and Iconsax in place of Material's icons.
 class AppBottomNav extends StatelessWidget {
   /// The destination showing.
-  ///
-  /// Only [AppDestination.home] is built. The rest answer the way the drawer's
-  /// unbuilt rows do: they say so, and leave the selection where it is rather
-  /// than lighting a tab for a screen you are not on. Once they exist this
-  /// becomes the one thing to drive, and the bar animates between them itself.
   final AppDestination current;
 
   const AppBottomNav({super.key, this.current = AppDestination.home});
@@ -62,19 +56,22 @@ class AppBottomNav extends StatelessWidget {
 
   void _open(BuildContext context, AppDestination destination) {
     if (destination == current) return;
-
-    // Saved is built, as its own screen over the shell rather than a tab
-    // inside it — back returns to Home where the reader left off.
-    if (destination == AppDestination.saved) {
-      context.push(AppRoute.saved);
-      return;
+    // Home stays underneath with its place kept; the others sit over it one at
+    // a time, so back always returns there.
+    final path = switch (destination) {
+      AppDestination.home => null,
+      AppDestination.today => AppRoute.today,
+      AppDestination.search => AppRoute.search,
+      AppDestination.bills => AppRoute.bills,
+      AppDestination.saved => AppRoute.saved,
+    };
+    if (path == null) {
+      context.canPop() ? context.pop() : context.go(AppRoute.home);
+    } else if (current == AppDestination.home) {
+      context.push(path);
+    } else {
+      context.pushReplacement(path);
     }
-
-    showSnackbar(
-      destination.label,
-      'This section is still being built. It will open here soon.',
-      ContentType.help,
-    );
   }
 
   @override

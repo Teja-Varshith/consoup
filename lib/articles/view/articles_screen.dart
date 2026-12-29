@@ -6,7 +6,6 @@ import 'package:indian_constitution/articles/model/constitution_part.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
-import 'package:indian_constitution/shared/app_theme.dart';
 import 'package:indian_constitution/shared/section_tile.dart';
 
 /// The Parts of the Constitution, as the way into its articles.
@@ -38,45 +37,27 @@ class ArticlesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final reading = Theme.of(context).reading;
     final parts = ConstitutionPart.all;
     final progress = ref.watch(partProgressProvider);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Read by Part', style: reading.articleTitle),
-          const SizedBox(height: 9),
-          Container(
-            height: 2,
-            width: 34,
-            color: _accent.withValues(alpha: 0.45),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'All 395 articles, in the ${parts.length} Parts the Constitution '
-            'divides them into. Open a Part to read the articles inside it.',
-            style: reading.articleLead.copyWith(fontSize: 16),
-          ),
-          const SizedBox(height: 18),
           const _Overall(accent: _accent),
-          const SizedBox(height: 20),
-
+          const ListHeading('Articles by Part'),
           for (final part in parts)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: SectionTile(
-                badge: part.numeral,
-                title: part.name,
-                subtitle: _subtitle(part, progress[part.numeral]),
-                accent: _accent,
-                motif: TileMotif.rings,
-                flag: part.repealed ? 'Repealed' : null,
-                progress: progress[part.numeral]?.fraction,
-                onTap: () => context.push(AppRoute.partPath(part.numeral)),
-              ),
+            SectionTile(
+              badge: part.numeral,
+              title: part.name,
+              subtitle: _subtitle(part, progress[part.numeral]),
+              accent: _accent,
+              flag: part.repealed ? 'Repealed' : null,
+              progress: progress[part.numeral]?.fraction,
+              onTap: part.repealed
+                  ? null
+                  : () => context.push(AppRoute.partPath(part.numeral)),
             ),
         ],
       ),
@@ -108,41 +89,22 @@ class _Overall extends ConsumerWidget {
 
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(15, 13, 15, 14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: AppColors.rule),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                '${overall.read} of ${overall.total} read',
-                style: textTheme.titleMedium?.copyWith(fontSize: 15),
-              ),
-              const Spacer(),
-              if (saved > 0)
-                Text(
-                  '$saved saved',
-                  style: textTheme.labelSmall?.copyWith(fontSize: 11.5),
-                ),
-            ],
+          Text(
+            '${overall.read} of ${overall.total} articles read'
+            '${saved > 0 ? ', $saved saved' : ''}',
+            style: textTheme.bodyMedium,
           ),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(3),
-            child: LinearProgressIndicator(
-              value: overall.fraction,
-              minHeight: 5,
-              backgroundColor: AppColors.surfaceSunken,
-              color: accent,
-            ),
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: overall.fraction,
+            minHeight: 3,
+            backgroundColor: AppColors.rule,
+            color: accent,
           ),
         ],
       ),

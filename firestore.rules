@@ -25,6 +25,23 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Explanations of articles, Bills and debates. Written only by backend/,
+    // whose service account is not subject to these rules, and the same for
+    // every reader. Single documents only: nobody needs to list them.
+    match /summaries/{summaryId} {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Current affairs cards an editor has approved. Written only by backend/.
+    // The drafts, with the text they came from, are in `desk`, which no rule
+    // here opens to anyone.
+    match /cards/{cardId} {
+      allow get: if true;
+      allow list: if request.query.limit <= 60;
+      allow write: if false;
+    }
+
     // Everything else is denied until it is explicitly modelled. Article and
     // bill content should be readable but never client-writable — add a rule
     // like the following when that collection exists:

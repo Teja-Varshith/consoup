@@ -1,7 +1,7 @@
 name: indian_constitution
 description: "CONSOUP — the Constitution of India, made readable."
 publish_to: 'none'
-version: 0.1.1+2
+version: 1.1.0+19
 
 environment:
   sdk: ^3.10.4
@@ -15,12 +15,12 @@ dependencies:
 
   firebase_auth: ^5.5.2
   google_sign_in: ^7.2.0
+
   
   firebase_core: ^3.13.0
   cloud_firestore: ^5.6.6
   awesome_snackbar_content: ^0.1.8
   neopop: ^1.0.2
-  google_fonts: ^8.0.2
   flutter_svg: ^2.0.17
   flutter_advanced_drawer: ^1.5.0
   iconsax_flutter: ^1.0.1
@@ -28,6 +28,7 @@ dependencies:
   path_provider: ^2.1.6
   firebase_analytics: ^11.6.0
   url_launcher: ^6.3.2
+  http: ^1.6.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -44,3 +45,25 @@ flutter:
     - assets/constitution.json
     - assets/schedules.json
     - assets/amendments.json
+    - assets/bills_explained.json
+  # Bundled, not downloaded: the first launch may be offline. Latin subset of
+  # the originals; licences (OFL) sit beside the files.
+  fonts:
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora-Regular.ttf
+        - asset: assets/fonts/Lora-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Lora-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Lora-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

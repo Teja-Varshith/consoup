@@ -183,7 +183,7 @@ class HomeBanner {
       id: '_default_amendments',
       title: 'Every Amendment, In Order',
       subtitle:
-          'All 106 amendments with what changed, when, and why it '
+          'All 107 amendments with what changed, when, and why it '
           'mattered.',
       ctaLabel: 'Browse amendments',
       palette: BannerPalette.saffron,

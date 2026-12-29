@@ -23,7 +23,7 @@ class AmendmentChange {
 /// One amendment to the Constitution.
 @immutable
 class Amendment {
-  /// 1 to 106.
+  /// 1 to 107.
   final int number;
 
   final int year;
@@ -44,6 +44,13 @@ class Amendment {
   /// phrasing can be authored later without this having to be unpicked first.
   final String summary;
 
+  /// What it is known for, in a few words: 'Right to education'. Written by
+  /// ConSoup, not taken from the Act; see `scripts/amendment_titles.json`.
+  final String title;
+
+  /// One plain sentence on what it did, also ours.
+  final String gist;
+
   final List<String> articlesAffected;
   final List<AmendmentChange> changes;
 
@@ -53,6 +60,8 @@ class Amendment {
     required this.name,
     required this.effective,
     required this.summary,
+    required this.title,
+    required this.gist,
     required this.articlesAffected,
     required this.changes,
   });
@@ -64,6 +73,8 @@ class Amendment {
       name: (json['name'] as String? ?? '').trim(),
       effective: (json['effective'] as String?)?.trim(),
       summary: (json['summary'] as String? ?? '').trim(),
+      title: (json['title'] as String? ?? '').trim(),
+      gist: (json['gist'] as String? ?? '').trim(),
       articlesAffected: (json['articlesAffected'] as List<dynamic>? ?? const [])
           .map((a) => '$a'.trim())
           .where((a) => a.isNotEmpty)

@@ -29,6 +29,19 @@ class OfficialSource {
   /// which version, and the text changes every time it is amended.
   static const edition = 'The Constitution of India (as on 1st May, 2024)';
 
+  /// Law made since that edition, already worked into the text.
+  static const updatedBy =
+      'the Constitution (One Hundred and Seventh Amendment) Act, 2026';
+
+  static final updateGazette = Uri.parse(
+    'https://egazette.gov.in/WriteReadData/2026/278682.pdf',
+  );
+
+  /// The register the Bills section reads.
+  static final billRegister = Uri.parse(
+    'https://sansad.in/ls/legislation/bills',
+  );
+
   static const publisher =
       'Legislative Department, Ministry of Law and Justice, Government of India';
 

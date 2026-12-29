@@ -1,0 +1,18 @@
+{
+  "name": "consoup-api",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node -e \"const f=require('fs');f.mkdirSync('data',{recursive:true});f.copyFileSync('../assets/constitution.json','data/constitution.json')\"",
+    "test": "npm run sync && node --test",
+    "deploy": "npm run sync && vercel deploy --prod",
+    "desk": "npm run sync && node desk.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "unpdf": "^1.0.0"
+  }
+}

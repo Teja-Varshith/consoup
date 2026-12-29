@@ -1,28 +1,18 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/articles/model/constitution_part.dart';
+import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
+import 'package:indian_constitution/shared/section_tile.dart';
 import 'package:indian_constitution/shared/status_badges.dart';
 import 'package:indian_constitution/shared/step_bar.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 
 /// The articles inside one Part.
-///
-/// A route of its own, unlike the four home sections, so it may have a
-/// [Scaffold] and a scroll view of its own — and needs both: Part V runs to a
-/// hundred articles.
-///
-/// Opens on a plate the height of the home banner, carrying the Part's name over
-/// a dark ground, and collapses to a plain bar as the articles come up past it.
-/// The plate is [_Backdrop], which paints a chakra for now and is the one place
-/// to hang artwork per Part when there is any.
 class PartArticlesScreen extends ConsumerWidget {
   /// Null when the path names a Part that does not exist — a hand-typed or a
   /// stale link. Handled here rather than by the router so the back button
@@ -43,9 +33,12 @@ class PartArticlesScreen extends ConsumerWidget {
       bottomNavigationBar: _PartStepper(current: part),
       body: CustomScrollView(
         slivers: [
-          _PartPlate(part: part),
+          const SliverAppBar(pinned: true, shape: Border()),
+          SliverToBoxAdapter(
+            child: _PartHeading(part: part, count: articles.value?.length),
+          ),
           articles.when(
-            data: (list) => _ArticleList(part: part, articles: list),
+            data: (list) => _ArticleList(articles: list),
             loading: () => const _Filler(child: CircularProgressIndicator()),
             error: (error, _) => _Filler(
               child: Text(
@@ -60,310 +53,71 @@ class PartArticlesScreen extends ConsumerWidget {
   }
 }
 
-/// The collapsing plate at the top.
-class _PartPlate extends StatelessWidget {
+class _PartHeading extends StatelessWidget {
   final ConstitutionPart part;
 
-  const _PartPlate({required this.part});
+  /// Null while the text is being read.
+  final int? count;
 
-  /// Deeper than [AppColors.seal], which is a reading colour and too light to
-  /// carry white type across a whole plate.
-  static const _ground = Color(0xFF103A21);
+  const _PartHeading({required this.part, required this.count});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    // Just short of the home banner, which is `width * 0.58` clamped to
-    // 196–230. Near enough to rhyme with it, not so near it reads as a copy.
-    final height = (width * 0.55).clamp(186.0, 218.0);
-
-    return SliverAppBar(
-      pinned: true,
-      // Excludes the status bar — Flutter adds that on top of this itself.
-      expandedHeight: height,
-      backgroundColor: _ground,
-      foregroundColor: AppColors.surface,
-      elevation: 0,
-      scrolledUnderElevation: 0,
-      // The theme hangs a parchment hairline under every app bar, which over a
-      // dark plate reads as a stray pale line. Nothing, here.
-      shape: const Border(),
-      // White status-bar icons for as long as this dark plate is under them.
-      systemOverlayStyle: SystemUiOverlayStyle.light,
-      // The number rides in the toolbar row — beside the back arrow at the top
-      // of the open plate, and all that is left once it shuts. The *name* is
-      // not up here on purpose: a FlexibleSpaceBar title has to shrink into a
-      // 56-pixel toolbar, which is one line, and half of "Special Provisions
-      // relating to Certain Classes" names nothing. It goes in the plate below
-      // instead, where there is room to set it whole.
-      title: Text(
-        'Part ${part.numeral}',
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontSize: 16,
-          color: AppColors.surface,
-        ),
-      ),
-      flexibleSpace: FlexibleSpaceBar(background: _Backdrop(part: part)),
-    );
-  }
-}
-
-/// What sits behind the Part's name.
-///
-/// A chakra drawn large and cut off by the plate's edges, over a ground that
-/// deepens as it falls. Artwork for a Part — an image of the Panchayat, of a
-/// court — goes here when there is any: drop an [Image] in under the scrim and
-/// the type above it keeps working, which is what the scrim is for.
-class _Backdrop extends StatelessWidget {
-  final ConstitutionPart part;
-
-  const _Backdrop({required this.part});
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF164A28), Color(0xFF0C2A17)],
-            ),
-          ),
-        ),
-        CustomPaint(painter: const _ChakraPlatePainter()),
-        // Darkens only where the type is, so the drawing keeps its top half.
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.bottomCenter,
-              end: Alignment.center,
-              colors: [Color(0x8C000000), Color(0x00000000)],
-            ),
-          ),
-        ),
-        // Anchored to the foot of the plate and left to grow upward, so a long
-        // name takes the lines it needs instead of being cut to fit. Every
-        // Part's name runs to two lines at most at this size, and there is the
-        // better part of a banner's height above it either way.
-        Positioned(
-          left: 20,
-          right: 20,
-          bottom: 18,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                part.articleLabel.toUpperCase(),
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.5,
-                  color: AppColors.surface.withValues(alpha: 0.7),
-                ),
-              ),
-              const SizedBox(height: 9),
-              Text(
-                part.name,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontSize: 22,
-                  height: 1.2,
-                  color: AppColors.surface,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// The chakra, drawn far too large to fit and let run off two edges — so it
-/// reads as a detail of something rather than a logo dropped in the corner.
-class _ChakraPlatePainter extends CustomPainter {
-  const _ChakraPlatePainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centre = Offset(size.width * 0.84, size.height * 0.34);
-    final radius = size.height * 0.62;
-
-    final line = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.1
-      ..strokeCap = StrokeCap.round
-      ..color = AppColors.surface.withValues(alpha: 0.11);
-
-    canvas.drawCircle(centre, radius, line);
-    canvas.drawCircle(centre, radius * 0.72, line);
-    canvas.drawCircle(centre, radius * 0.2, line);
-
-    // The 24 spokes, kept to the band between the inner and outer rings where
-    // they read as spokes rather than as a starburst.
-    for (var i = 0; i < 24; i++) {
-      final angle = i * math.pi / 12;
-      final direction = Offset(math.cos(angle), math.sin(angle));
-      canvas.drawLine(
-        centre + direction * (radius * 0.2),
-        centre + direction * (radius * 0.72),
-        line,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ChakraPlatePainter oldDelegate) => false;
-}
-
-/// The articles, under a count of them.
-class _ArticleList extends StatelessWidget {
-  final ConstitutionPart part;
-  final List<Article> articles;
-
-  const _ArticleList({required this.part, required this.articles});
-
-  @override
-  Widget build(BuildContext context) {
-    final reading = Theme.of(context).reading;
-
-    if (articles.isEmpty) {
-      return _Filler(
-        child: Text(
-          'The text of this Part is not in the bundled copy.',
-          style: reading.articleLead,
-          textAlign: TextAlign.center,
-        ),
-      );
-    }
-
-    return SliverList.list(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 22, 20, 14),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                '${articles.length} Articles',
-                style: reading.articleTitle.copyWith(fontSize: 19),
-              ),
-              const Spacer(),
-              Text(part.range, style: reading.meta),
-            ],
-          ),
-        ),
-        for (final article in articles)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 9),
-            child: _ArticleTile(article),
-          ),
-        const SizedBox(height: 28),
-      ],
-    );
-  }
-}
-
-class _ArticleTile extends ConsumerWidget {
-  final Article article;
-
-  const _ArticleTile(this.article);
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textTheme = Theme.of(context).textTheme;
-    final progress = ref.watch(articleProgressProvider);
-    final read = progress.isRead(article.number);
-    final saved = progress.isBookmarked(article.number);
-
-    return Material(
-      color: AppColors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.rule),
-      ),
-      child: InkWell(
-        onTap: () => context.push(AppRoute.articlePath(article.number)),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 11, 14, 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _number(context),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Uncapped, however many lines that takes. A marginal
-                    // heading is the whole of what an article is called — some
-                    // run to thirty words — and half of one is no use for
-                    // telling it from the article above it.
-                    Text(
-                      article.title,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontSize: 15.5,
-                        height: 1.28,
-                      ),
-                    ),
-                    // On a line of their own rather than beside the heading,
-                    // which they used to squeeze.
-                    if (read || saved) ...[
-                      const SizedBox(height: 7),
-                      StatusBadges(read: read, saved: saved),
-                    ],
-                    if (article.text.isNotEmpty) ...[
-                      const SizedBox(height: 5),
-                      Text(
-                        article.text,
-                        style: textTheme.bodySmall?.copyWith(
-                          fontSize: 12.5,
-                          height: 1.45,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// Fixed width, so every title down the list starts in the same column —
-  /// '243ZG' shrinks to fit rather than pushing the column across.
-  Widget _number(BuildContext context) {
-    return Container(
-      width: 48,
-      height: 40,
-      padding: const EdgeInsets.symmetric(horizontal: 5),
-      decoration: BoxDecoration(
-        color: AppColors.seal.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: AppColors.seal.withValues(alpha: 0.2)),
-      ),
-      child: Center(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            article.number,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontSize: 15,
-              height: 1,
-              fontWeight: FontWeight.w700,
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            part.numeral,
+            style: theme.textTheme.displayLarge?.copyWith(
+              fontSize: 60,
+              height: 1.05,
+              letterSpacing: -1,
               color: AppColors.seal,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Text(part.name, style: theme.textTheme.headlineMedium),
+          ListHeading(switch (count) {
+            null => 'Articles',
+            1 => '1 article',
+            final n => '$n articles',
+          }, trailing: Text(part.range, style: theme.reading.meta)),
+        ],
+      ),
+    );
+  }
+}
+
+class _ArticleList extends ConsumerWidget {
+  final List<Article> articles;
+
+  const _ArticleList({required this.articles});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final progress = ref.watch(articleProgressProvider);
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 36),
+      sliver: SliverList.builder(
+        itemCount: articles.length,
+        itemBuilder: (context, i) {
+          final article = articles[i];
+          return SectionTile(
+            badge: article.number,
+            title: article.title,
+            titleLines: 6,
+            accent: AppColors.seal,
+            flag: article.repealed ? 'Omitted' : null,
+            onTap: () => context.push(AppRoute.articlePath(article.number)),
+            footer: StatusBadges.forItem(
+              progress,
+              LibraryRef.article(article.number),
+            ),
+          );
+        },
       ),
     );
   }

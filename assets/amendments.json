@@ -78,7 +78,38 @@
     "article": "376",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Limits on free speech; land reform protected",
+  "gist": "Allowed reasonable restrictions on free speech, let the State make special provision for backward classes, and created the Ninth Schedule to shield land reform laws."
+ },
+ {
+  "number": 2,
+  "year": 1952,
+  "name": "The Constitution (Second Amendment) Act, 1952",
+  "effective": null,
+  "summary": "Removed the upper population limit for a Lok Sabha constituency.",
+  "articlesAffected": [
+   "81"
+  ],
+  "changes": [
+   {
+    "article": "81",
+    "action": "amended"
+   }
+  ],
+  "title": "Lok Sabha constituency size",
+  "gist": "Removed the upper population limit for a Lok Sabha constituency."
+ },
+ {
+  "number": 3,
+  "year": 1954,
+  "name": "The Constitution (Third Amendment) Act, 1954",
+  "effective": null,
+  "summary": "Widened entry 33 of the Concurrent List to cover foodstuffs, cattle fodder, raw cotton and raw jute.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Food and raw materials in the Concurrent List",
+  "gist": "Widened entry 33 of the Concurrent List to cover foodstuffs, cattle fodder, raw cotton and raw jute."
  },
  {
   "number": 4,
@@ -103,7 +134,9 @@
     "article": "305",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Compensation for acquired property",
+  "gist": "Limited court review of how much compensation the State pays when it acquires property."
  },
  {
   "number": 5,
@@ -119,7 +152,9 @@
     "article": "3",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Time limit for States on reorganisation",
+  "gist": "Let the President set a deadline for States to give their views on changes to their boundaries."
  },
  {
   "number": 6,
@@ -144,7 +179,9 @@
     "article": "286",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Tax on inter-State sales",
+  "gist": "Gave the Union the power to tax sales of goods in the course of inter-State trade."
  },
  {
   "number": 7,
@@ -565,7 +602,38 @@
     "article": "378A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "States reorganised",
+  "gist": "Replaced the old classes of States with States and Union territories, largely along language lines."
+ },
+ {
+  "number": 8,
+  "year": 1959,
+  "name": "The Constitution (Eighth Amendment) Act, 1959",
+  "effective": null,
+  "summary": "Extended reserved seats for Scheduled Castes and Scheduled Tribes, and Anglo-Indian nomination, by ten years.",
+  "articlesAffected": [
+   "334"
+  ],
+  "changes": [
+   {
+    "article": "334",
+    "action": "amended"
+   }
+  ],
+  "title": "Reserved seats extended to 1970",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes, and Anglo-Indian nomination, by ten years."
+ },
+ {
+  "number": 9,
+  "year": 1960,
+  "name": "The Constitution (Ninth Amendment) Act, 1960",
+  "effective": null,
+  "summary": "Changed the First Schedule to carry out the agreements with Pakistan on transfer of territory.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Berubari Union",
+  "gist": "Changed the First Schedule to carry out the agreements with Pakistan on transfer of territory."
  },
  {
   "number": 10,
@@ -581,7 +649,9 @@
     "article": "240",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Dadra and Nagar Haveli",
+  "gist": "Added Dadra and Nagar Haveli to India as a Union territory."
  },
  {
   "number": 11,
@@ -597,7 +667,27 @@
     "article": "66",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Vice-President's election",
+  "gist": "Changed how the Vice-President is elected, and barred challenges based on vacancies in the electoral college."
+ },
+ {
+  "number": 12,
+  "year": 1962,
+  "name": "The Constitution (Twelfth Amendment) Act, 1962",
+  "effective": null,
+  "summary": "Added Goa, Daman and Diu to India as a Union territory.",
+  "articlesAffected": [
+   "240"
+  ],
+  "changes": [
+   {
+    "article": "240",
+    "action": "amended"
+   }
+  ],
+  "title": "Goa, Daman and Diu",
+  "gist": "Added Goa, Daman and Diu to India as a Union territory."
  },
  {
   "number": 13,
@@ -618,7 +708,9 @@
     "article": "371A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Nagaland",
+  "gist": "Made special provisions for the new State of Nagaland."
  },
  {
   "number": 14,
@@ -639,7 +731,9 @@
     "article": "240",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Puducherry and Union territory legislatures",
+  "gist": "Added Pondicherry as a Union territory and allowed legislatures for certain Union territories."
  },
  {
   "number": 15,
@@ -694,7 +788,9 @@
     "article": "316",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "High Court judges retire at 62",
+  "gist": "Raised the retirement age of High Court judges from 60 to 62."
  },
  {
   "number": 16,
@@ -720,7 +816,9 @@
     "article": "173",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Sovereignty and integrity of India",
+  "gist": "Allowed limits on certain freedoms to protect sovereignty and integrity, and added this to oaths of office."
  },
  {
   "number": 17,
@@ -740,7 +838,9 @@
     "article": "31A",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Land reform laws protected",
+  "gist": "Widened the meaning of \"estate\" and added more land reform laws to the Ninth Schedule."
  },
  {
   "number": 18,
@@ -756,7 +856,9 @@
     "article": "3",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "\"State\" includes Union territories in article 3",
+  "gist": "Clarified Parliament's power to form new States and Union territories."
  },
  {
   "number": 19,
@@ -772,7 +874,9 @@
     "article": "324",
     "action": "omitted"
    }
-  ]
+  ],
+  "title": "Election tribunals ended",
+  "gist": "Ended election tribunals, so High Courts hear election petitions."
  },
  {
   "number": 20,
@@ -788,7 +892,20 @@
     "article": "233A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "District judges' appointments validated",
+  "gist": "Validated certain past appointments and judgments of district judges."
+ },
+ {
+  "number": 21,
+  "year": 1967,
+  "name": "The Constitution (Twenty-first Amendment) Act, 1967",
+  "effective": null,
+  "summary": "Added Sindhi to the languages in the Eighth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Sindhi",
+  "gist": "Added Sindhi to the languages in the Eighth Schedule."
  },
  {
   "number": 22,
@@ -814,7 +931,9 @@
     "article": "371B",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Autonomous State within Assam",
+  "gist": "Allowed an autonomous State, later Meghalaya, to be formed within Assam."
  },
  {
   "number": 23,
@@ -830,7 +949,9 @@
     "article": "333",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 1980",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes by ten years."
  },
  {
   "number": 24,
@@ -859,7 +980,9 @@
     "article": "368",
     "action": "amended"
    }
-  ]
+  ],
+  "title": "Parliament may amend any part",
+  "gist": "Stated that Parliament can amend any part of the Constitution, including Fundamental Rights."
  },
  {
   "number": 25,
@@ -875,7 +998,9 @@
     "article": "31C",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Property and Directive Principles",
+  "gist": "Restricted the right to property and gave certain Directive Principles priority over some Fundamental Rights."
  },
  {
   "number": 26,
@@ -896,7 +1021,9 @@
     "article": "366",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Privy purses abolished",
+  "gist": "Ended the privy purses and privileges of former rulers of princely States."
  },
  {
   "number": 27,
@@ -926,7 +1053,9 @@
     "article": "371C",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "North-East reorganisation",
+  "gist": "Provided for Manipur and for legislatures and administrators in Union territories of the North-East."
  },
  {
   "number": 28,
@@ -942,7 +1071,20 @@
     "article": "312A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Civil servants' special privileges ended",
+  "gist": "Ended the special service conditions kept for former Indian Civil Service officers."
+ },
+ {
+  "number": 29,
+  "year": 1972,
+  "name": "The Constitution (Twenty-ninth Amendment) Act, 1972",
+  "effective": null,
+  "summary": "Added two Kerala land reform laws to the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Kerala land reform laws",
+  "gist": "Added two Kerala land reform laws to the Ninth Schedule."
  },
  {
   "number": 30,
@@ -958,7 +1100,9 @@
     "article": "133",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Supreme Court civil appeals",
+  "gist": "Replaced the money-value test for civil appeals with whether the case raises a substantial question of law."
  },
  {
   "number": 31,
@@ -983,7 +1127,9 @@
     "article": "330",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Lok Sabha raised to 545",
+  "gist": "Raised the maximum elected strength of the Lok Sabha from 525 to 545."
  },
  {
   "number": 32,
@@ -1017,7 +1163,9 @@
     "article": "371D",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Andhra Pradesh",
+  "gist": "Made special provisions for fairness between regions of Andhra Pradesh."
  },
  {
   "number": 33,
@@ -1046,7 +1194,20 @@
     "article": "190",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Resignations must be voluntary",
+  "gist": "Let the Speaker or Chairman refuse a member's resignation if it is not voluntary or genuine."
+ },
+ {
+  "number": 34,
+  "year": 1974,
+  "name": "The Constitution (Thirty-fourth Amendment) Act, 1974",
+  "effective": null,
+  "summary": "Added land ceiling and tenancy laws of several States to the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "More land reform laws",
+  "gist": "Added land ceiling and tenancy laws of several States to the Ninth Schedule."
  },
  {
   "number": 35,
@@ -1072,7 +1233,9 @@
     "article": "81",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Sikkim as an associate State",
+  "gist": "Gave Sikkim the status of an associate State."
  },
  {
   "number": 36,
@@ -1098,7 +1261,32 @@
     "article": "371F",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Sikkim becomes a State",
+  "gist": "Made Sikkim a full State of India."
+ },
+ {
+  "number": 37,
+  "year": 1975,
+  "name": "The Constitution (Thirty-seventh Amendment) Act, 1975",
+  "effective": null,
+  "summary": "Provided a legislature and Council of Ministers for the Union territory of Arunachal Pradesh.",
+  "articlesAffected": [
+   "239A",
+   "240"
+  ],
+  "changes": [
+   {
+    "article": "239A",
+    "action": "amended"
+   },
+   {
+    "article": "240",
+    "action": "amended"
+   }
+  ],
+  "title": "Arunachal Pradesh legislature",
+  "gist": "Provided a legislature and Council of Ministers for the Union territory of Arunachal Pradesh."
  },
  {
   "number": 38,
@@ -1129,7 +1317,9 @@
     "article": "360",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Emergency and ordinances beyond court review",
+  "gist": "Put the President's satisfaction in declaring an Emergency, and in issuing ordinances, beyond court review."
  },
  {
   "number": 39,
@@ -1150,7 +1340,9 @@
     "article": "329",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Election disputes of high offices",
+  "gist": "Took disputes over the election of the President, Prime Minister and others out of the ordinary courts."
  },
  {
   "number": 40,
@@ -1166,7 +1358,9 @@
     "article": "297",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Maritime zones",
+  "gist": "Vested resources of the sea and seabed in the Union, and let Parliament define maritime zones."
  },
  {
   "number": 41,
@@ -1182,7 +1376,9 @@
     "article": "316",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "State commission members retire at 62",
+  "gist": "Raised the retirement age of State Public Service Commission members from 60 to 62."
  },
  {
   "number": 42,
@@ -1472,7 +1668,9 @@
     "article": "371F",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "The \"mini-Constitution\"",
+  "gist": "Added \"socialist\", \"secular\" and \"integrity\" to the Preamble, created Fundamental Duties, and strengthened the Union and Parliament."
  },
  {
   "number": 43,
@@ -1507,7 +1705,9 @@
     "article": "366",
     "action": "omitted"
    }
-  ]
+  ],
+  "title": "Court powers restored",
+  "gist": "Reversed several limits the 42nd Amendment had placed on the courts."
  },
  {
   "number": 44,
@@ -1759,7 +1959,9 @@
     "article": "371F",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Emergency safeguards",
+  "gist": "Made an Emergency harder to declare, protected articles 20 and 21 during it, and made property a legal right instead of a Fundamental Right."
  },
  {
   "number": 45,
@@ -1775,7 +1977,9 @@
     "article": "334",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 1990",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes by ten years."
  },
  {
   "number": 46,
@@ -1796,7 +2000,38 @@
     "article": "366",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Sales tax on works contracts",
+  "gist": "Let States tax goods supplied in works contracts, hire purchase, leases and similar deals."
+ },
+ {
+  "number": 47,
+  "year": 1984,
+  "name": "The Constitution (Forty-seventh Amendment) Act, 1984",
+  "effective": null,
+  "summary": "Added further land reform laws to the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "More land reform laws",
+  "gist": "Added further land reform laws to the Ninth Schedule."
+ },
+ {
+  "number": 48,
+  "year": 1984,
+  "name": "The Constitution (Forty-eighth Amendment) Act, 1984",
+  "effective": null,
+  "summary": "Allowed President's Rule in Punjab to go beyond one year.",
+  "articlesAffected": [
+   "356"
+  ],
+  "changes": [
+   {
+    "article": "356",
+    "action": "amended"
+   }
+  ],
+  "title": "President's Rule in Punjab",
+  "gist": "Allowed President's Rule in Punjab to go beyond one year."
  },
  {
   "number": 49,
@@ -1812,7 +2047,9 @@
     "article": "244",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Tribal areas of Tripura",
+  "gist": "Applied the Sixth Schedule to tribal areas of Tripura."
  },
  {
   "number": 50,
@@ -1828,7 +2065,9 @@
     "article": "33",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Limits on rights of security forces",
+  "gist": "Let Parliament restrict Fundamental Rights for intelligence and other security-related forces."
  },
  {
   "number": 51,
@@ -1849,7 +2088,9 @@
     "article": "332",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats in the North-East",
+  "gist": "Provided reserved seats for Scheduled Tribes in certain north-eastern States."
  },
  {
   "number": 52,
@@ -1888,7 +2129,9 @@
     "article": "191",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Anti-defection law",
+  "gist": "Created the Tenth Schedule, which disqualifies legislators who defect from their party."
  },
  {
   "number": 53,
@@ -1904,7 +2147,9 @@
     "article": "371G",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Mizoram",
+  "gist": "Made special provisions for the State of Mizoram."
  },
  {
   "number": 54,
@@ -1925,7 +2170,9 @@
     "article": "221",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Judges' salaries raised",
+  "gist": "Raised judges' salaries and let Parliament set them by law in future."
  },
  {
   "number": 55,
@@ -1941,7 +2188,9 @@
     "article": "371H",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Arunachal Pradesh",
+  "gist": "Made special provisions for the State of Arunachal Pradesh."
  },
  {
   "number": 56,
@@ -1957,7 +2206,9 @@
     "article": "371I",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Goa",
+  "gist": "Made special provisions for the new State of Goa."
  },
  {
   "number": 57,
@@ -1973,7 +2224,9 @@
     "article": "332",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Tribal seats in the North-East",
+  "gist": "Set how Assembly seats are reserved for Scheduled Tribes in four north-eastern States."
  },
  {
   "number": 58,
@@ -1994,7 +2247,37 @@
     "article": "394A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Constitution in Hindi",
+  "gist": "Provided for an authoritative Hindi text of the Constitution."
+ },
+ {
+  "number": 59,
+  "year": 1988,
+  "name": "The Constitution (Fifty-ninth Amendment) Act, 1988",
+  "effective": null,
+  "summary": "Allowed a longer President's Rule and a special Emergency in Punjab.",
+  "articlesAffected": [
+   "356",
+   "358",
+   "359"
+  ],
+  "changes": [
+   {
+    "article": "356",
+    "action": "amended"
+   },
+   {
+    "article": "358",
+    "action": "amended"
+   },
+   {
+    "article": "359",
+    "action": "amended"
+   }
+  ],
+  "title": "Emergency powers for Punjab",
+  "gist": "Allowed a longer President's Rule and a special Emergency in Punjab."
  },
  {
   "number": 60,
@@ -2010,7 +2293,9 @@
     "article": "276",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Profession tax cap raised",
+  "gist": "Raised the cap on profession tax from 250 to 2,500 rupees a year."
  },
  {
   "number": 61,
@@ -2026,7 +2311,9 @@
     "article": "326",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Voting age lowered to 18",
+  "gist": "Lowered the voting age for Lok Sabha and Assembly elections from 21 to 18."
  },
  {
   "number": 62,
@@ -2042,7 +2329,9 @@
     "article": "334",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 2000",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes by ten years."
  },
  {
   "number": 63,
@@ -2058,7 +2347,9 @@
     "article": "356",
     "action": "omitted"
    }
-  ]
+  ],
+  "title": "Punjab Emergency powers withdrawn",
+  "gist": "Removed the special Emergency provisions for Punjab made by the 59th Amendment."
  },
  {
   "number": 64,
@@ -2074,7 +2365,9 @@
     "article": "356",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "President's Rule in Punjab extended",
+  "gist": "Allowed President's Rule in Punjab for up to three years and six months."
  },
  {
   "number": 65,
@@ -2094,7 +2387,20 @@
     "article": "338",
     "action": "amended"
    }
-  ]
+  ],
+  "title": "National Commission for SCs and STs",
+  "gist": "Replaced the Special Officer with a National Commission for Scheduled Castes and Scheduled Tribes."
+ },
+ {
+  "number": 66,
+  "year": 1990,
+  "name": "The Constitution (Sixty-sixth Amendment) Act, 1990",
+  "effective": null,
+  "summary": "Added more State land reform laws to the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "More land reform laws",
+  "gist": "Added more State land reform laws to the Ninth Schedule."
  },
  {
   "number": 67,
@@ -2110,7 +2416,9 @@
     "article": "356",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "President's Rule in Punjab to four years",
+  "gist": "Allowed President's Rule in Punjab for up to four years."
  },
  {
   "number": 68,
@@ -2126,7 +2434,9 @@
     "article": "356",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "President's Rule in Punjab to five years",
+  "gist": "Allowed President's Rule in Punjab for up to five years."
  },
  {
   "number": 69,
@@ -2147,7 +2457,9 @@
     "article": "239AB",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Delhi gets an Assembly",
+  "gist": "Named Delhi the National Capital Territory and gave it an Assembly and Council of Ministers."
  },
  {
   "number": 70,
@@ -2172,7 +2484,38 @@
     "article": "239AA",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Delhi and Puducherry vote for President",
+  "gist": "Included elected members of the Delhi and Puducherry Assemblies in the election of the President."
+ },
+ {
+  "number": 71,
+  "year": 1992,
+  "name": "The Constitution (Seventy-first Amendment) Act, 1992",
+  "effective": null,
+  "summary": "Added Konkani, Manipuri and Nepali to the Eighth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Konkani, Manipuri and Nepali",
+  "gist": "Added Konkani, Manipuri and Nepali to the Eighth Schedule."
+ },
+ {
+  "number": 72,
+  "year": 1992,
+  "name": "The Constitution (Seventy-second Amendment) Act, 1992",
+  "effective": null,
+  "summary": "Set how Assembly seats are reserved for Scheduled Tribes in Tripura.",
+  "articlesAffected": [
+   "332"
+  ],
+  "changes": [
+   {
+    "article": "332",
+    "action": "amended"
+   }
+  ],
+  "title": "Tribal seats in Tripura",
+  "gist": "Set how Assembly seats are reserved for Scheduled Tribes in Tripura."
  },
  {
   "number": 73,
@@ -2193,7 +2536,9 @@
     "article": "280",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Panchayati Raj",
+  "gist": "Gave panchayats constitutional status, with regular elections and reserved seats."
  },
  {
   "number": 74,
@@ -2308,7 +2653,9 @@
     "article": "280",
     "action": "amended"
    }
-  ]
+  ],
+  "title": "Municipalities",
+  "gist": "Gave municipalities constitutional status, with regular elections and reserved seats."
  },
  {
   "number": 75,
@@ -2332,7 +2679,20 @@
     "article": "323B",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Rent tribunals",
+  "gist": "Allowed tribunals to decide rent and tenancy disputes."
+ },
+ {
+  "number": 76,
+  "year": 1994,
+  "name": "The Constitution (Seventy-sixth Amendment) Act, 1994",
+  "effective": null,
+  "summary": "Placed Tamil Nadu's reservation law in the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Tamil Nadu's 69% reservation",
+  "gist": "Placed Tamil Nadu's reservation law in the Ninth Schedule."
  },
  {
   "number": 77,
@@ -2348,7 +2708,20 @@
     "article": "16",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Reservation in promotions",
+  "gist": "Allowed reservation in promotions for Scheduled Castes and Scheduled Tribes."
+ },
+ {
+  "number": 78,
+  "year": 1995,
+  "name": "The Constitution (Seventy-eighth Amendment) Act, 1995",
+  "effective": null,
+  "summary": "Added more State land reform laws to the Ninth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "More land reform laws",
+  "gist": "Added more State land reform laws to the Ninth Schedule."
  },
  {
   "number": 79,
@@ -2364,7 +2737,9 @@
     "article": "334",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 2010",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes by ten years."
  },
  {
   "number": 80,
@@ -2385,7 +2760,9 @@
     "article": "270",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Sharing of central taxes",
+  "gist": "Created a single pool of central taxes to be shared with the States."
  },
  {
   "number": 81,
@@ -2401,7 +2778,9 @@
     "article": "16",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Carry-forward of reserved vacancies",
+  "gist": "Let unfilled reserved posts be carried forward outside the 50 per cent limit."
  },
  {
   "number": 82,
@@ -2417,7 +2796,9 @@
     "article": "335",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Relaxed marks for SCs and STs",
+  "gist": "Allowed relaxed qualifying marks for Scheduled Castes and Scheduled Tribes in jobs and promotions."
  },
  {
   "number": 83,
@@ -2433,7 +2814,9 @@
     "article": "243M",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Panchayats in Arunachal Pradesh",
+  "gist": "Exempted Arunachal Pradesh from reserving panchayat seats for Scheduled Castes."
  },
  {
   "number": 84,
@@ -2474,7 +2857,9 @@
     "article": "332",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Seat freeze until 2026",
+  "gist": "Kept each State's share of Lok Sabha seats frozen until the first census after 2026."
  },
  {
   "number": 85,
@@ -2490,7 +2875,9 @@
     "article": "16",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Seniority after reserved promotion",
+  "gist": "Gave Scheduled Caste and Scheduled Tribe employees seniority along with reserved promotions."
  },
  {
   "number": 86,
@@ -2516,7 +2903,9 @@
     "article": "51A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Right to education",
+  "gist": "Made free and compulsory education from age 6 to 14 a Fundamental Right."
  },
  {
   "number": 87,
@@ -2547,7 +2936,9 @@
     "article": "330",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Constituencies based on 2001 census",
+  "gist": "Shifted the basis for redrawing constituencies from the 1991 to the 2001 census."
  },
  {
   "number": 88,
@@ -2563,7 +2954,9 @@
     "article": "270",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Service tax",
+  "gist": "Provided for a tax on services."
  },
  {
   "number": 89,
@@ -2588,7 +2981,9 @@
     "article": "338A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Separate commissions for SCs and STs",
+  "gist": "Split the joint commission into two, one for Scheduled Castes and one for Scheduled Tribes."
  },
  {
   "number": 90,
@@ -2604,7 +2999,9 @@
     "article": "332",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Bodoland representation",
+  "gist": "Protected existing representation in the Assam Assembly from the Bodoland area."
  },
  {
   "number": 91,
@@ -2630,7 +3027,20 @@
     "article": "361B",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Size of ministries capped",
+  "gist": "Capped ministries at 15 per cent of the House and tightened the anti-defection law."
+ },
+ {
+  "number": 92,
+  "year": 2003,
+  "name": "The Constitution (Ninety-second Amendment) Act, 2003",
+  "effective": null,
+  "summary": "Added Bodo, Dogri, Maithili and Santhali to the Eighth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Bodo, Dogri, Maithili and Santhali",
+  "gist": "Added Bodo, Dogri, Maithili and Santhali to the Eighth Schedule."
  },
  {
   "number": 93,
@@ -2646,7 +3056,9 @@
     "article": "15",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Reservation in private colleges",
+  "gist": "Allowed reservation in admission to educational institutions, including private ones, except minority institutions."
  },
  {
   "number": 94,
@@ -2662,7 +3074,9 @@
     "article": "164",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Tribal welfare ministers",
+  "gist": "Moved the requirement of a tribal welfare minister from Bihar to Jharkhand and Chhattisgarh."
  },
  {
   "number": 95,
@@ -2678,7 +3092,20 @@
     "article": "334",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 2020",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes by ten years."
+ },
+ {
+  "number": 96,
+  "year": 2011,
+  "name": "The Constitution (Ninety-sixth Amendment) Act, 2011",
+  "effective": null,
+  "summary": "Changed \"Oriya\" to \"Odia\" in the Eighth Schedule.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Oriya becomes Odia",
+  "gist": "Changed \"Oriya\" to \"Odia\" in the Eighth Schedule."
  },
  {
   "number": 97,
@@ -2769,7 +3196,9 @@
     "article": "243ZT",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Co-operative societies",
+  "gist": "Made forming co-operative societies a Fundamental Right and set rules for running them."
  },
  {
   "number": 98,
@@ -2785,7 +3214,9 @@
     "article": "371J",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Hyderabad-Karnataka region",
+  "gist": "Made special provisions for the Hyderabad-Karnataka region."
  },
  {
   "number": 99,
@@ -2850,7 +3281,20 @@
     "article": "224A",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Judicial appointments commission",
+  "gist": "Set up a commission to appoint judges. The Supreme Court struck it down in 2015."
+ },
+ {
+  "number": 100,
+  "year": 2015,
+  "name": "The Constitution (One Hundredth Amendment) Act, 2015",
+  "effective": null,
+  "summary": "Carried out the exchange of enclaves and border land with Bangladesh.",
+  "articlesAffected": [],
+  "changes": [],
+  "title": "Land boundary with Bangladesh",
+  "gist": "Carried out the exchange of enclaves and border land with Bangladesh."
  },
  {
   "number": 101,
@@ -2934,7 +3378,9 @@
     "article": "368",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Goods and Services Tax",
+  "gist": "Introduced GST and created the GST Council."
  },
  {
   "number": 102,
@@ -2960,7 +3406,9 @@
     "article": "366",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Backward classes commission",
+  "gist": "Gave the National Commission for Backward Classes constitutional status."
  },
  {
   "number": 103,
@@ -2981,7 +3429,9 @@
     "article": "16",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "10% reservation for economically weaker sections",
+  "gist": "Allowed up to 10 per cent reservation for economically weaker sections in education and jobs."
  },
  {
   "number": 104,
@@ -2997,7 +3447,9 @@
     "article": "334",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "Reserved seats extended to 2030",
+  "gist": "Extended reserved seats for Scheduled Castes and Scheduled Tribes, and let Anglo-Indian nomination lapse."
  },
  {
   "number": 105,
@@ -3027,7 +3479,9 @@
     "article": "366",
     "action": "substituted"
    }
-  ]
+  ],
+  "title": "States' own backward class lists",
+  "gist": "Restored States' power to identify their own backward classes."
  },
  {
   "number": 106,
@@ -3058,6 +3512,61 @@
     "article": "334A",
     "action": "inserted"
    }
-  ]
+  ],
+  "title": "Women's reservation",
+  "gist": "Reserved one-third of seats for women in the Lok Sabha, State Assemblies and the Delhi Assembly."
+ },
+ {
+  "number": 107,
+  "year": 2026,
+  "name": "The Constitution (One Hundred and Seventh Amendment) Act, 2026",
+  "effective": "2026-12-12",
+  "summary": "Substituted article 334A. Amended articles 54, 55, 81, 82, 170, 330, 332.",
+  "articlesAffected": [
+   "54",
+   "55",
+   "81",
+   "82",
+   "170",
+   "330",
+   "332",
+   "334A"
+  ],
+  "changes": [
+   {
+    "article": "54",
+    "action": "amended"
+   },
+   {
+    "article": "55",
+    "action": "amended"
+   },
+   {
+    "article": "81",
+    "action": "amended"
+   },
+   {
+    "article": "82",
+    "action": "amended"
+   },
+   {
+    "article": "170",
+    "action": "amended"
+   },
+   {
+    "article": "330",
+    "action": "amended"
+   },
+   {
+    "article": "332",
+    "action": "amended"
+   },
+   {
+    "article": "334A",
+    "action": "substituted"
+   }
+  ],
+  "title": "Lok Sabha expansion and women's reservation",
+  "gist": "Raised the limit on elected Lok Sabha seats from 550 to 850, set a fresh delimitation, and tied women's reservation to it."
  }
 ]

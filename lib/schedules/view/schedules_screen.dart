@@ -32,47 +32,23 @@ class SchedulesScreen extends ConsumerWidget {
     final progress = ref.watch(articleProgressProvider);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('The lists behind the text', style: reading.articleTitle),
-          const SizedBox(height: 9),
-          Container(
-            height: 2,
-            width: 34,
-            color: _accent.withValues(alpha: 0.45),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            'Twelve schedules hold what the articles refer to but do not '
-            'spell out — which States exist, who may legislate on what, and '
-            'in which languages.',
-            style: reading.articleLead.copyWith(fontSize: 16),
-          ),
-          const SizedBox(height: 22),
-
-          // No loading state. The file is a bundled asset, so the wait is a
-          // frame or two of disk read, and a spinner that flashes is worse
-          // than a list that simply appears.
+          const ListHeading('The twelve Schedules'),
           for (final schedule in schedules.value ?? const <Schedule>[])
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: SectionTile(
-                badge: '${schedule.number}',
-                title: schedule.title,
-                subtitle: '${schedule.name} · ${schedule.blurb}',
-                accent: _accent,
-                motif: TileMotif.ledger,
-                onTap: () =>
-                    context.push(AppRoute.schedulePath(schedule.number)),
-                footer: StatusBadges.forItem(
-                  progress,
-                  LibraryRef.schedule(schedule.number),
-                ),
+            SectionTile(
+              badge: '${schedule.number}',
+              title: schedule.title,
+              subtitle: schedule.blurb,
+              accent: _accent,
+              onTap: () => context.push(AppRoute.schedulePath(schedule.number)),
+              footer: StatusBadges.forItem(
+                progress,
+                LibraryRef.schedule(schedule.number),
               ),
             ),
-
           if (schedules.hasError)
             Text(
               'The schedules could not be read from this copy of the app.',

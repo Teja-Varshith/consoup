@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/amendments/model/amendment.dart';
 import 'package:indian_constitution/articles/model/article.dart';
+import 'package:indian_constitution/home/view/app_bottom_nav.dart';
 import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/schedules/model/schedule.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/section_tile.dart';
 import 'package:indian_constitution/shared/status_badges.dart';
 
 /// Which list the page is showing.
@@ -60,6 +62,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     return Scaffold(
       backgroundColor: AppColors.paper,
       appBar: AppBar(title: const Text('Saved')),
+      bottomNavigationBar: const AppBottomNav(current: AppDestination.saved),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -110,10 +113,9 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           Expanded(
             child: shown.isEmpty
                 ? _Empty(collection: _collection, kind: _kind)
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
                     itemCount: shown.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final entry = shown[index];
                       return _SavedTile(
@@ -175,8 +177,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
         _Entry(
           ref: item,
           badge: '${amendment.number}',
-          title: '${amendment.ordinal} Amendment, ${amendment.year}',
-          subtitle: amendment.summary,
+          title: amendment.title,
+          subtitle: '${amendment.ordinal} Amendment, ${amendment.year}',
           path: AppRoute.amendmentPath(amendment.number),
         ),
       );
@@ -227,101 +229,15 @@ class _SavedTile extends StatelessWidget {
     required this.saved,
   });
 
-  /// Each kind in the colour its section wears on the home dial, so a mixed
-  /// list still reads at a glance.
-  Color get _accent => switch (entry.ref.kind) {
-    LibraryKind.article => AppColors.seal,
-    LibraryKind.amendment => AppColors.saffron,
-    LibraryKind.schedule => const Color(0xFF5E2449),
-  };
-
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final accent = _accent;
-
-    return Material(
-      color: AppColors.surface,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.rule),
-      ),
-      child: InkWell(
-        onTap: () => context.push(entry.path),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 48,
-                height: 40,
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(9),
-                  border: Border.all(color: accent.withValues(alpha: 0.22)),
-                ),
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      entry.badge,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontSize: 15,
-                        height: 1,
-                        fontWeight: FontWeight.w700,
-                        color: accent,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      entry.ref.kind.label.toUpperCase(),
-                      style: textTheme.labelSmall?.copyWith(
-                        fontSize: 10,
-                        letterSpacing: 1,
-                        fontWeight: FontWeight.w700,
-                        color: accent,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      entry.title,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontSize: 15.5,
-                        height: 1.28,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      entry.subtitle,
-                      style: textTheme.bodySmall?.copyWith(fontSize: 12.5),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 8),
-                    StatusBadges(read: read, saved: saved),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.inkMuted,
-              ),
-            ],
-          ),
-        ),
-      ),
+    return SectionTile(
+      badge: entry.badge,
+      title: entry.title,
+      subtitle: entry.subtitle,
+      accent: accentOf(entry.ref.kind),
+      onTap: () => context.push(entry.path),
+      footer: StatusBadges(read: read, saved: saved),
     );
   }
 }
@@ -340,7 +256,7 @@ class _Empty extends StatelessWidget {
     final bookmarked = collection == _Collection.bookmarked;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,

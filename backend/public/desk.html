@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>ConSoup news desk</title>
+<style>
+:root{--paper:#f6f2e9;--surface:#fffcf6;--sunk:#efe9dc;--rule:#ded5c4;--ink:#17212e;--soft:#4a5566;--navy:#12395c;--deep:#0b2540;--saffron:#b2571a;--green:#1f6b3a;--red:#a8321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,textarea.head{font-family:Lora,Georgia,serif}
+header{background:var(--deep);color:var(--surface);padding:20px 24px}
+h1{margin:0;font-size:24px}
+main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:28px 24px 80px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.feed{position:static!important}}
+.feed{position:sticky;top:20px;align-self:start}
+h2{font-size:20px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+textarea{resize:vertical;min-height:84px;field-sizing:content}
+textarea.head{font-size:20px;font-weight:700;min-height:62px;line-height:1.3}
+:is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #c6b99f;background:none;color:var(--navy);cursor:pointer}
+button.go{background:var(--navy);border-color:var(--navy);color:var(--surface)}
+button.bad{color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+.kinds,.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.kinds button,.tabs button{border-color:transparent;padding:6px 12px;color:var(--soft)}
+.kinds button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--sunk);color:var(--navy)}
+.say{margin:14px 0 0;min-height:24px;font-size:14px;color:var(--soft)}
+.say.bad,.stop{color:var(--red)}
+.card{border-top:2px solid var(--ink);padding:18px 0 34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.notes{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.notes li{padding:3px 0}
+.look{color:var(--saffron)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.src{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-top:6px}
+.small{font-size:14px;color:var(--soft);margin:4px 0 0}
+#lock{max-width:420px;margin:60px auto;padding:0 24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>News desk</h1></header>
+<section id="lock" hidden>
+  <h2>Enter the desk key</h2>
+  <form id="unlock"><label for="key">Key</label><input id="key" type="password" autocomplete="current-password" required>
+  <div class="row"><button class="go">Open</button></div></form>
+  <p class="say" id="locksay" role="status"></p>
+</section>
+<main id="desk" hidden>
+  <section class="feed">
+    <h2>Add news</h2>
+    <div class="kinds" id="kinds"></div>
+    <form id="feed">
+      <div id="f-image"><label for="image">Newspaper photos or screenshots</label><input id="image" type="file" accept="image/*" multiple><p class="small">You can also paste a picture with Ctrl+V.</p></div>
+      <div id="f-text"><label for="text" id="textlabel"></label><textarea id="text" rows="9"></textarea></div>
+      <div id="f-url"><label for="url" id="urllabel"></label><input id="url" type="text" inputmode="url" placeholder="https://"></div>
+      <div id="f-name"><label for="name">Source name</label><input id="name" maxlength="80" placeholder="The Hindu, PIB, a channel…"></div>
+      <div class="row"><button class="go" id="make">Make cards</button></div>
+    </form>
+    <p class="say" id="say" role="status"></p>
+  </section>
+  <section>
+    <div class="tabs" id="tabs"></div>
+    <div id="cards" style="margin-top:14px"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
+if (location.hash.length > 20) { sessionStorage.desk = location.hash.slice(1); history.replaceState(null, '', location.pathname); }
+let kind = 'image', tab = 'draft', data = { items: [], categories: {} };
+const KINDS = { image: 'Photo', link: 'Link', transcript: 'Transcript', text: 'Text', blank: 'Write it' };
+
+async function api(action, body = {}) {
+  let res;
+  try {
+    res = await fetch('/api/desk', { method: 'POST', headers: { 'content-type': 'application/json', 'x-desk-key': sessionStorage.desk ?? '' }, body: JSON.stringify({ action, ...body }) });
+  } catch { throw new Error('The desk is not answering. Check your connection, or that it is still running.'); }
+  const out = await res.json().catch(() => ({}));
+  if (res.status === 401) { delete sessionStorage.desk; $('desk').hidden = true; $('lock').hidden = false; }
+  if (!res.ok) throw Object.assign(new Error(out.error ?? 'That did not work.'), { wait: out.wait });
+  return out;
+}
+function say(text, bad) { $('say').textContent = text; $('say').className = bad ? 'say bad' : 'say'; }
+
+function drawKinds() {
+  $('kinds').replaceChildren(...Object.entries(KINDS).map(([k, label]) => {
+    const b = el('button', { type: 'button', textContent: label, onclick: () => { kind = k; drawKinds(); } });
+    b.setAttribute('aria-pressed', k === kind);
+    return b;
+  }));
+  $('f-image').hidden = kind !== 'image';
+  $('f-text').hidden = !['text', 'transcript'].includes(kind);
+  $('f-url').hidden = ['image', 'blank'].includes(kind);
+  $('textlabel').textContent = kind === 'transcript' ? 'Paste the video transcript' : 'Paste the article text';
+  $('urllabel').textContent = kind === 'link' ? 'Links, one after another with a space' : 'Link to it, for credit';
+  $('make').textContent = kind === 'blank' ? 'Start a blank card' : 'Make cards';
+}
+
+async function shrink(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error(`${file.name || 'That picture'} could not be opened.`); });
+  const scale = Math.min(1, 2200 / Math.max(bmp.width, bmp.height));
+  const c = el('canvas', { width: Math.round(bmp.width * scale), height: Math.round(bmp.height * scale) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  for (const q of [0.88, 0.75, 0.6, 0.45]) { const u = c.toDataURL('image/jpeg', q); if (u.length < 3_800_000) return u; }
+  throw new Error('That picture is too large.');
+}
+/** Long transcripts go in pieces, cut at a sentence or a space. */
+function pieces(text, max = 9000) {
+  const out = [];
+  for (let t = text.trim(); t; ) {
+    if (t.length <= max) { out.push(t); break; }
+    let cut = Math.max(t.lastIndexOf('. ', max), t.lastIndexOf('\n', max));
+    if (cut < max / 2) cut = t.lastIndexOf(' ', max);
+    if (cut < 1) cut = max;
+    out.push(t.slice(0, cut + 1)); t = t.slice(cut + 1).trim();
+  }
+  return out;
+}
+
+/** Feeds one thing in, sitting out the AI service's limit for the minute. */
+async function feedOne(body, label) {
+  for (let tries = 0; ; tries++) {
+    try { return await api('feed', body); }
+    catch (e) {
+      if (!e.wait || tries === 4) throw e;
+      for (let s = e.wait + 1; s > 0; s--) { say(`${label} The free AI limit is reached, going on in ${s}s…`); await new Promise((r) => setTimeout(r, 1000)); }
+      say(label);
+    }
+  }
+}
+
+async function feed(files) {
+  const name = $('name').value, url = $('url').value.trim();
+  let jobs;
+  if (kind === 'image') jobs = [...(files ?? $('image').files)].map((f) => async () => ({ type: kind, name, image: await shrink(f) }));
+  else if (kind === 'link') jobs = url.split(/\s+/).filter(Boolean).map((u) => async () => ({ type: kind, name, url: u }));
+  else if (kind === 'blank') jobs = [async () => ({ type: kind, name, url })];
+  else jobs = pieces($('text').value).map((text) => async () => ({ type: kind, name, url, text }));
+  if (!jobs.length) return say('Add something first.', true);
+  if (['text', 'transcript'].includes(kind) && !name.trim()) return say('Say where it is from, so the card can credit it.', true);
+  $('make').disabled = true;
+  let added = 0, opinions = 0; const failed = [], left = [];
+  for (const [i, job] of jobs.entries()) {
+    const label = kind === 'blank' ? '' : `Reading ${i + 1} of ${jobs.length}…`;
+    say(label);
+    try { const r = await feedOne(await job(), label); added += r.added; opinions += r.opinions; await refresh(); }
+    catch (e) { left.push(url.split(/\s+/)[i]); failed.push(jobs.length > 1 ? `${i + 1}: ${e.message}` : e.message); }
+  }
+  $('make').disabled = false;
+  tab = 'draft'; draw();
+  const parts = [];
+  if (added || !failed.length) parts.push(added ? `${added} ${added === 1 ? 'draft' : 'drafts'} ready to check.` : 'Nothing in it was worth a card.');
+  if (opinions) parts.push(`${opinions} opinion ${opinions === 1 ? 'piece' : 'pieces'} left out.`);
+  say([...parts, ...failed].join(' '), failed.length > 0);
+  if (failed.length && kind === 'link') $('url').value = left.join(' ');
+  if (!failed.length) { $('text').value = ''; $('image').value = ''; $('url').value = ''; }
+}
+
+const drafts = new Map(); // What has been typed and not saved, kept across redraws.
+function draw() {
+  const count = (s) => data.items.filter((i) => i.status === s).length;
+  $('tabs').replaceChildren(...[['draft', 'To check'], ['published', 'In the app']].map(([k, label]) => {
+    const b = el('button', { textContent: `${label} (${count(k)})`, onclick: () => { tab = k; draw(); } });
+    b.setAttribute('aria-pressed', k === tab);
+    return b;
+  }));
+  const items = data.items.filter((i) => i.status === tab);
+  $('cards').replaceChildren(...(items.length ? items.map(drawCard) : [el('p', { className: 'small', textContent: tab === 'draft' ? 'No drafts waiting. Add some news to make cards.' : 'Nothing published yet.' })]));
+}
+
+function drawCard(item) {
+  const card = drafts.get(item.id) ?? structuredClone(item.card);
+  const keep = () => drafts.set(item.id, card);
+  let n = 0;
+  const field = (label, node) => { node.id = `${item.id}-${n++}`; return el('div', {}, el('label', { textContent: label, htmlFor: node.id }), node); };
+  const area = (k, cls, rows) => el('textarea', { value: card[k], className: cls, rows, oninput: (e) => { card[k] = e.target.value; keep(); } });
+  const cat = el('select', { onchange: (e) => { card.category = e.target.value; keep(); } },
+    ...Object.entries(data.categories).map(([k, v]) => el('option', { value: k, textContent: v, selected: k === card.category })));
+  const arts = el('input', { value: card.articles.join(', '), placeholder: '14, 21A', oninput: (e) => { card.articles = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); keep(); } });
+  const sources = el('div');
+  while (card.sources.length < 2) card.sources.push({ name: '', url: '' });
+  card.sources.forEach((s, i) => sources.append(el('div', { className: 'src' },
+    Object.assign(el('input', { value: s.name, placeholder: 'Name', oninput: (e) => { s.name = e.target.value; keep(); } }), { ariaLabel: `Source ${i + 1} name` }),
+    Object.assign(el('input', { value: s.url, placeholder: 'https://', oninput: (e) => { s.url = e.target.value; keep(); } }), { ariaLabel: `Source ${i + 1} link` }))));
+  const note = el('p', { className: 'say' }); note.setAttribute('role', 'status');
+  const row = el('div', { className: 'row' });
+  const act = (label, cls, fn) => el('button', { textContent: label, className: cls, onclick: async () => {
+    [...row.children].forEach((b) => (b.disabled = true));
+    try { await fn(); drafts.delete(item.id); await refresh(); draw(); }
+    catch (e) { note.textContent = e.message; note.className = 'say bad'; [...row.children].forEach((b) => (b.disabled = false)); }
+  } });
+  const live = item.status === 'published';
+  row.append(
+    act(live ? 'Save changes' : 'Approve and publish', 'go', () => api(live ? 'save' : 'publish', { id: item.id, card })),
+    ...(live ? [] : [act('Save and recheck', '', () => api('save', { id: item.id, card }))]),
+    act(live ? 'Take it down' : 'Throw away', 'bad', async () => {
+      if (live && !confirm('Remove this card from the app?')) throw new Error('Left as it is.');
+      await api('remove', { id: item.id });
+    }));
+  const titles = item.card.articles.map((a) => `Article ${a}: ${item.articleTitles[a]}`).join('. ');
+  return el('article', { className: 'card' },
+    field('Headline', area('headline', 'head', 2)), field('What happened', area('what', '', 4)), field('Why it matters', area('why', '', 3)),
+    el('div', { className: 'two' }, field('Category', cat), field('Linked articles', arts)),
+    titles ? el('p', { className: 'small', textContent: titles }) : null,
+    el('label', { textContent: 'Sources' }), sources,
+    el('ul', { className: 'notes' }, ...item.stop.map((t) => el('li', { className: 'stop', textContent: t })), ...item.look.map((t) => el('li', { className: 'look', textContent: t }))),
+    row, note);
+}
+
+async function refresh() { data = await api('list'); }
+async function open() {
+  try { await refresh(); $('lock').hidden = true; $('desk').hidden = false; drawKinds(); draw();
+    if (!data.hasAi) say('The AI key is not set yet, so only “Write it” works.', true); }
+  catch (e) { $('lock').hidden = false; $('locksay').textContent = e.message; $('locksay').className = 'say bad'; }
+}
+$('feed').onsubmit = (e) => { e.preventDefault(); feed(); };
+$('unlock').onsubmit = (e) => { e.preventDefault(); sessionStorage.desk = $('key').value; open(); };
+addEventListener('paste', (e) => { const f = [...e.clipboardData.files].filter((x) => x.type.startsWith('image/')); if (f.length && !$('desk').hidden && !$('make').disabled) { e.preventDefault(); kind = 'image'; drawKinds(); feed(f); } });
+sessionStorage.desk ? open() : ($('lock').hidden = false);
+</script>
+</body>
+</html>

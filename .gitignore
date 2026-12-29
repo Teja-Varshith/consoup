@@ -57,3 +57,6 @@ scripts/sources/plain_words.jsonl
 # never be updated again.
 android/key.properties
 android/keystore/
+
+# Practice cards from the news desk.
+web/dev/cards.json

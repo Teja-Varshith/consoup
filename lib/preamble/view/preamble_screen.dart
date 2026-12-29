@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/reading/reading_scale.dart';
+import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 
-/// The Preamble, in both of the versions it has had.
+/// The Preamble: what it means first, the words themselves one tap away.
+///
+/// It is a single 1949 sentence, and readers told us they could not follow it.
+/// So the screen opens on the meaning, phrase by phrase.
 ///
 /// A panel rather than a route: `SectionPanels` keeps all four sections alive
-/// inside one `IndexedStack` under the home scroll view, and that hands its
-/// children unbounded height. So this has to be intrinsically sized — a
-/// [Column], or a shrink-wrapped list. Give it a scrollable of its own and the
-/// unbounded height it inherits will throw.
-///
-/// It has been amended exactly once, by the 42nd Amendment in 1976, which put
-/// SOCIALIST and SECULAR into the description of the republic and "and
-/// integrity" into the promise of fraternity. Three words, and they are the
-/// reason this screen has a switch on it.
+/// under the home scroll view, which hands its children unbounded height. So
+/// this has to be intrinsically sized, with no scrollable of its own.
 class PreambleScreen extends StatefulWidget {
   const PreambleScreen({super.key});
 
@@ -23,84 +22,58 @@ class PreambleScreen extends StatefulWidget {
 }
 
 class _PreambleScreenState extends State<PreambleScreen> {
-  /// Opens on the text in force, not the historical one — the 1949 version is
-  /// the thing you go and look at, not the thing you land on.
-  bool _amended = true;
-
-  void _select(bool amended) {
-    if (amended == _amended) return;
-    HapticFeedback.lightImpact();
-    setState(() => _amended = amended);
-  }
+  bool _original = false;
 
   @override
   Widget build(BuildContext context) {
     final reading = Theme.of(context).reading;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('We, the people', style: reading.articleTitle),
-          const SizedBox(height: 9),
-          // The same short rule the dial's placard carries under a section
-          // name, so the page below reads as a continuation of it.
-          Container(
-            height: 2,
-            width: 34,
-            color: AppColors.chakra.withValues(alpha: 0.45),
-          ),
-          const SizedBox(height: 20),
-
-          _VersionSwitch(amended: _amended, onChanged: _select),
-          const SizedBox(height: 12),
-          Text(
-            _amended
-                ? 'The text in force. Amended once in its life, by the 42nd '
-                      'Amendment of 1976 — the words it added are marked.'
-                : 'The text as the Constituent Assembly adopted it, on the '
-                      'twenty-sixth of November 1949.',
-            style: reading.meta.copyWith(height: 1.5),
-          ),
-          const SizedBox(height: 24),
-
-          // Switching versions reflows the opening clause, so the height moves.
-          // Animating it keeps the change legible as an edit to one passage
-          // rather than the whole page jumping.
-          ClipRect(
-            child: AnimatedSize(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: _PreambleText(amended: _amended),
+    return Scaled(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('The Preamble', style: reading.articleTitle),
+            const SizedBox(height: 8),
+            Text(
+              'The opening promise of the Constitution, in one sentence.',
+              style: reading.articleLead.copyWith(fontSize: 17),
             ),
-          ),
-
-          const SizedBox(height: 30),
-          const _SummaryCard(),
-        ],
+            const SizedBox(height: 18),
+            _Switch(
+              left: 'Simple meaning',
+              right: 'Original text',
+              rightSelected: _original,
+              onChanged: (value) => setState(() => _original = value),
+            ),
+            const SizedBox(height: 28),
+            if (_original) const _Original() else const _Meaning(),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// Which version of the text is showing: two words, a sliding thumb.
-///
-/// A segmented control rather than a [Switch], because neither version is the
-/// "on" one — 1949 is not the Preamble turned off.
-class _VersionSwitch extends StatelessWidget {
-  final bool amended;
+/// Two views of one text, side by side.
+class _Switch extends StatelessWidget {
+  final String left;
+  final String right;
+  final bool rightSelected;
   final ValueChanged<bool> onChanged;
 
-  const _VersionSwitch({required this.amended, required this.onChanged});
-
-  static const _height = 42.0;
+  const _Switch({
+    required this.left,
+    required this.right,
+    required this.rightSelected,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: _height,
+      height: 48,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: AppColors.surfaceSunken,
@@ -109,11 +82,11 @@ class _VersionSwitch extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // The thumb, behind the labels: a card sliding under the one you
-          // picked rather than a highlight painted over it.
           Positioned.fill(
             child: AnimatedAlign(
-              alignment: amended ? Alignment.centerRight : Alignment.centerLeft,
+              alignment: rightSelected
+                  ? Alignment.centerRight
+                  : Alignment.centerLeft,
               duration: const Duration(milliseconds: 220),
               curve: Curves.easeOutCubic,
               child: FractionallySizedBox(
@@ -124,13 +97,6 @@ class _VersionSwitch extends StatelessWidget {
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: AppColors.ruleStrong),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x1A5A4B32),
-                        blurRadius: 4,
-                        offset: Offset(0, 1),
-                      ),
-                    ],
                   ),
                 ),
               ),
@@ -139,18 +105,8 @@ class _VersionSwitch extends StatelessWidget {
           Positioned.fill(
             child: Row(
               children: [
-                _segment(
-                  context,
-                  label: '1949',
-                  selected: !amended,
-                  value: false,
-                ),
-                _segment(
-                  context,
-                  label: '1976',
-                  selected: amended,
-                  value: true,
-                ),
+                _segment(context, left, value: false),
+                _segment(context, right, value: true),
               ],
             ),
           ),
@@ -159,28 +115,340 @@ class _VersionSwitch extends StatelessWidget {
     );
   }
 
-  Widget _segment(
-    BuildContext context, {
-    required String label,
-    required bool selected,
-    required bool value,
-  }) {
+  Widget _segment(BuildContext context, String label, {required bool value}) {
+    final selected = value == rightSelected;
     return Expanded(
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () => onChanged(value),
-        child: Center(
-          child: Text(
-            label,
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              fontSize: 14,
-              color: selected ? AppColors.chakra : AppColors.inkMuted,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              letterSpacing: 0.3,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (selected) return;
+            HapticFeedback.lightImpact();
+            onChanged(value);
+          },
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    fontSize: 14,
+                    color: selected ? AppColors.chakra : AppColors.inkMuted,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                ),
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// One word or phrase of the Preamble and what it means.
+///
+/// The meanings are ours, not official. [article] is where the Constitution
+/// goes on to act on the idea.
+typedef _Idea = ({
+  String word,
+  String? quote,
+  String meaning,
+  String? article,
+  bool added,
+});
+
+const _country = <_Idea>[
+  (
+    word: 'Sovereign',
+    quote: null,
+    meaning: 'India makes its own decisions. No other country rules over it.',
+    article: null,
+    added: false,
+  ),
+  (
+    word: 'Socialist',
+    quote: null,
+    meaning:
+        'The government should work to close the gap between rich and '
+        'poor.',
+    article: '39',
+    added: true,
+  ),
+  (
+    word: 'Secular',
+    quote: null,
+    meaning:
+        'India has no official religion. People of every faith, or none, '
+        'are equal.',
+    article: '25',
+    added: true,
+  ),
+  (
+    word: 'Democratic',
+    quote: null,
+    meaning: 'The people choose their government by voting.',
+    article: '326',
+    added: false,
+  ),
+  (
+    word: 'Republic',
+    quote: null,
+    meaning: 'The head of the country is elected. There is no king or queen.',
+    article: '54',
+    added: false,
+  ),
+];
+
+const _promises = <_Idea>[
+  (
+    word: 'Justice',
+    quote: 'social, economic and political',
+    meaning:
+        'Everyone should be treated fairly in society, in earning a '
+        'living and in politics.',
+    article: '38',
+    added: false,
+  ),
+  (
+    word: 'Liberty',
+    quote: 'of thought, expression, belief, faith and worship',
+    meaning:
+        'You can think, speak and follow your religion freely, within '
+        'the law.',
+    article: '19',
+    added: false,
+  ),
+  (
+    word: 'Equality',
+    quote: 'of status and of opportunity',
+    meaning:
+        'Nobody is born above anyone else, and everyone should get a '
+        'fair chance.',
+    article: '14',
+    added: false,
+  ),
+  (
+    word: 'Fraternity',
+    quote:
+        'assuring the dignity of the individual and the unity and '
+        'integrity of the Nation',
+    meaning:
+        'We treat each other as one family. Every person is respected '
+        'and the country stays together.',
+    article: '51A',
+    added: false,
+  ),
+];
+
+class _Meaning extends StatelessWidget {
+  const _Meaning();
+
+  @override
+  Widget build(BuildContext context) {
+    final reading = Theme.of(context).reading;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _Heading('Who made it?'),
+        const SizedBox(height: 16),
+        Text(
+          '“We, the people of India”',
+          style: reading.pullQuote.copyWith(fontSize: 22, height: 1.3),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'We did. The Constitution gets its power from the people, not from '
+          'a king or a foreign ruler.',
+          style: reading.articleBody,
+        ),
+        const SizedBox(height: 34),
+        const _Heading('What kind of country is India?'),
+        for (final idea in _country) _IdeaRow(idea),
+        const SizedBox(height: 34),
+        const _Heading('What is every citizen promised?'),
+        for (final idea in _promises) _IdeaRow(idea),
+        const SizedBox(height: 34),
+        const _Heading('Good to know'),
+        const _Answer(
+          'When did it start?',
+          'It was adopted on 26 November 1949. The Constitution took full '
+              'effect on 26 January 1950, which is why we celebrate Republic '
+              'Day.',
+        ),
+        const _Answer(
+          'Can I go to court over it?',
+          'Not on the Preamble alone. Judges use it to understand the rest of '
+              'the Constitution.',
+        ),
+        const _Answer(
+          'Has it ever changed?',
+          'Once. In 1976 the 42nd Amendment added “socialist”, “secular” and '
+              '“and integrity”.',
+        ),
+      ],
+    );
+  }
+}
+
+class _Heading extends StatelessWidget {
+  final String text;
+  const _Heading(this.text);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.only(bottom: 10),
+    decoration: const BoxDecoration(
+      border: Border(bottom: BorderSide(color: AppColors.ink, width: 1.4)),
+    ),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: Theme.of(context).textTheme.titleLarge),
+    ),
+  );
+}
+
+class _IdeaRow extends StatelessWidget {
+  final _Idea idea;
+  const _IdeaRow(this.idea);
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final article = idea.article;
+
+    return InkWell(
+      onTap: article == null
+          ? null
+          : () => context.push(AppRoute.articlePath(article)),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: AppColors.rule)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  idea.word,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    color: AppColors.chakra,
+                  ),
+                ),
+                if (idea.added)
+                  Text(
+                    'Added in 1976',
+                    style: theme.reading.meta.copyWith(
+                      color: AppColors.saffron,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+              ],
+            ),
+            if (idea.quote case final quote?)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text('“$quote”', style: theme.reading.meta),
+              ),
+            const SizedBox(height: 6),
+            Text(
+              idea.meaning,
+              style: theme.reading.articleBody.copyWith(height: 1.5),
+            ),
+            if (article != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  'See Article $article',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: AppColors.seal,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Answer extends StatelessWidget {
+  final String question;
+  final String answer;
+  const _Answer(this.question, this.answer);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(question, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text(
+          answer,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: AppColors.inkSoft),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The words themselves, as they stand and as first adopted.
+class _Original extends StatefulWidget {
+  const _Original();
+
+  @override
+  State<_Original> createState() => _OriginalState();
+}
+
+class _OriginalState extends State<_Original> {
+  /// Opens on the text in force, not the historical one.
+  bool _amended = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Switching reflows the opening clause; animating the height keeps the
+        // change legible as an edit to one passage.
+        ClipRect(
+          child: AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _PreambleText(amended: _amended),
+          ),
+        ),
+        const SizedBox(height: 24),
+        const Divider(),
+        const SizedBox(height: 14),
+        Text(
+          _amended
+              ? 'The words in orange were added in 1976.'
+              : 'This is how it read when it was adopted in 1949.',
+          style: Theme.of(context).reading.meta,
+        ),
+        TextButton(
+          style: TextButton.styleFrom(padding: EdgeInsets.zero),
+          onPressed: () => setState(() => _amended = !_amended),
+          child: Text(_amended ? 'Show the 1949 version' : 'Show today’s text'),
+        ),
+      ],
     );
   }
 }
@@ -359,201 +627,6 @@ class _PreambleText extends StatelessWidget {
               TextSpan(text: fragment.text, style: fragment.styleOn(base)),
         ],
       ),
-    );
-  }
-}
-
-/// What the Preamble actually commits the country to, for a reader who wants
-/// the sense of it rather than the sentence.
-///
-/// Closed by default: the text is the point of the screen, and a summary that
-/// opens above the fold competes with it.
-class _SummaryCard extends StatefulWidget {
-  const _SummaryCard();
-
-  @override
-  State<_SummaryCard> createState() => _SummaryCardState();
-}
-
-class _SummaryCardState extends State<_SummaryCard> {
-  bool _open = false;
-
-  /// The five words that describe the state the Preamble declares.
-  static const _character = <(String, String)>[
-    ('Sovereign', 'Answerable to no power outside itself, at home or abroad.'),
-    (
-      'Socialist',
-      'Bound to work down inequality of income, status and opportunity.',
-    ),
-    (
-      'Secular',
-      'Holds no religion of its own, and owes every faith the same regard.',
-    ),
-    (
-      'Democratic',
-      'Holds its authority from the vote of the people, and only from it.',
-    ),
-    (
-      'Republic',
-      'Its head of state is elected for a term, never born to the office.',
-    ),
-  ];
-
-  /// And the four it must secure to every citizen.
-  static const _objectives = <(String, String)>[
-    ('Justice', 'Social, economic and political.'),
-    ('Liberty', 'Of thought, expression, belief, faith and worship.'),
-    ('Equality', 'Of status, and of opportunity.'),
-    (
-      'Fraternity',
-      'The dignity of each person, and the unity and integrity of the nation.',
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final reading = Theme.of(context).reading;
-    final radius = BorderRadius.circular(14);
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: radius,
-        border: Border.all(color: AppColors.rule),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InkWell(
-            onTap: () {
-              HapticFeedback.lightImpact();
-              setState(() => _open = !_open);
-            },
-            borderRadius: radius,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 15, 14, 15),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.subject_rounded,
-                    size: 19,
-                    color: AppColors.chakra,
-                  ),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Text(
-                      'In plain words',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                  AnimatedRotation(
-                    turns: _open ? 0.5 : 0,
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    child: const Icon(
-                      Icons.expand_more_rounded,
-                      size: 22,
-                      color: AppColors.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // Width pinned while the height animates, so opening it does not
-          // shudder the card sideways on the first frame.
-          ClipRect(
-            child: AnimatedSize(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: _open
-                  ? _body(context, reading)
-                  : const SizedBox(width: double.infinity, height: 0),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _body(BuildContext context, AppReadingTheme reading) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Divider(color: AppColors.rule, height: 1),
-          const SizedBox(height: 16),
-          Text(
-            'The Preamble is the Constitution’s statement of intent. It '
-            'settles who gave the country its Constitution — the people '
-            'themselves, not a ruler and not a departing empire — what kind of '
-            'state India is to be, and what that state exists to secure.',
-            style: reading.articleBody.copyWith(fontSize: 15.5, height: 1.6),
-          ),
-          const SizedBox(height: 22),
-          _group(context, 'The state it declares', _character),
-          const SizedBox(height: 20),
-          _group(context, 'What it must secure', _objectives),
-          const SizedBox(height: 20),
-          const Divider(color: AppColors.rule, height: 1),
-          const SizedBox(height: 14),
-          Text(
-            'Adopted 26 November 1949, in force from 26 January 1950. On its '
-            'own it cannot be enforced in a court, but the Constitution is read '
-            'in its light — and since Kesavananda Bharati (1973) the Preamble '
-            'counts as part of the Constitution itself.',
-            style: reading.meta.copyWith(height: 1.55),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _group(
-    BuildContext context,
-    String label,
-    List<(String, String)> entries,
-  ) {
-    final reading = Theme.of(context).reading;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label.toUpperCase(), style: reading.meta),
-        const SizedBox(height: 12),
-        for (final (term, gloss) in entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 86,
-                  child: Text(
-                    term,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: AppColors.chakra,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    gloss,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontSize: 13,
-                      height: 1.5,
-                      color: AppColors.inkSoft,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-      ],
     );
   }
 }

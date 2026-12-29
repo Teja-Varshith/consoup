@@ -1,9 +1,9 @@
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:indian_constitution/main.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
 /// The CONSOUP wordmark and the two chrome buttons, floated over the banner.
@@ -29,17 +29,6 @@ class BannerTopBar extends ConsumerWidget {
   /// down by this much, so a headline can never ride up under the buttons.
   static const reserved = gap + height + clearance;
 
-  /// Nothing behind these buttons exists yet, so they say so rather than
-  /// navigating nowhere — the same placeholder the carousel uses for a banner
-  /// whose route has not been built.
-  void _comingSoon(String title) {
-    showSnackbar(
-      title,
-      'This section is still being built. It will open here soon.',
-      ContentType.help,
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Row(
@@ -50,9 +39,9 @@ class BannerTopBar extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _BannerIconButton(
-              icon: Iconsax.notification,
-              tooltip: 'Notifications',
-              onTap: () => _comingSoon('Notifications'),
+              icon: Iconsax.search_normal_1_copy,
+              tooltip: 'Search',
+              onTap: () => context.push(AppRoute.search),
             ),
             const SizedBox(width: 10),
             _BannerIconButton(

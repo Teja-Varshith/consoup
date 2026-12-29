@@ -3,6 +3,8 @@
          haptics go through the vibrator rather than view feedback, so without
          this they are silently dropped. -->
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Bills and summaries. Libraries add this too; stated so it cannot go missing. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="ConSoup"
         android:name="${applicationName}"

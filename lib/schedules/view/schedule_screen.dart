@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/reading/reading_scale.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/schedules/model/schedule.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/section_tile.dart';
 import 'package:indian_constitution/shared/step_bar.dart';
 
 /// One Schedule, read end to end.
@@ -41,7 +44,9 @@ class ScheduleScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(schedule?.name ?? 'Schedule'),
+        shape: const Border(),
         actions: [
+          const TextSizeButton(),
           if (schedule != null)
             _BookmarkButton(
               saved: progress.isBookmarked(item.key),
@@ -49,9 +54,11 @@ class ScheduleScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: schedule == null
-          ? const _Missing()
-          : _Body(schedule: schedule, accent: _accent),
+      body: switch (schedule) {
+        final found? => _Body(schedule: found, accent: _accent),
+        _ when ref.watch(schedulesProvider).isLoading => const SizedBox(),
+        _ => const _Missing(),
+      },
       bottomNavigationBar: schedule == null
           ? null
           : StepBar(
@@ -66,57 +73,117 @@ class ScheduleScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   final Schedule schedule;
   final Color accent;
 
   const _Body({required this.schedule, required this.accent});
 
+  static final _numbered = RegExp(
+    r'^(\d+[A-Z]{0,2}|[IVXLC]+)\.\s+(.*)$',
+    dotAll: true,
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final titles = {
+      for (final a in ref.watch(articlesProvider).value ?? const <Article>[])
+        a.number: a.title,
+    };
+    // The heading, then one item per entry: the Ninth has hundreds, so they
+    // are built as they scroll into view.
+    final rows = <Object>[
+      for (final section in schedule.sections) ...[
+        if (section.heading.isNotEmpty) section,
+        ...section.entries,
+      ],
+    ];
+
+    return SelectionArea(
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 18),
+            sliver: SliverList.list(
+              children: [
+                Text(
+                  '${schedule.number}',
+                  style: theme.textTheme.displayLarge?.copyWith(
+                    fontSize: 60,
+                    height: 1.05,
+                    letterSpacing: -2,
+                    color: accent,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(schedule.title, style: theme.textTheme.headlineMedium),
+              ],
+            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            sliver: SliverList.builder(
+              itemCount: rows.length,
+              itemBuilder: (_, i) => switch (rows[i]) {
+                ScheduleSection(:final heading) => Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: ListHeading(heading),
+                ),
+                final entry => Scaled(child: _Entry('$entry')),
+              },
+            ),
+          ),
+          if (schedule.articles.isNotEmpty)
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 0),
+              sliver: SliverList.list(
+                children: [
+                  const ListHeading('Articles that rely on it'),
+                  for (final number in schedule.articles)
+                    SectionTile(
+                      badge: number,
+                      title: titles[number] ?? 'Article $number',
+                      accent: AppColors.seal,
+                      onTap: () => context.push(AppRoute.articlePath(number)),
+                    ),
+                ],
+              ),
+            ),
+          const SliverToBoxAdapter(child: SizedBox(height: 48)),
+        ],
+      ),
+    );
+  }
+}
+
+/// One entry, its number hung in the margin.
+class _Entry extends StatelessWidget {
+  final String text;
+
+  const _Entry(this.text);
+
   @override
   Widget build(BuildContext context) {
-    final reading = Theme.of(context).reading;
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 48),
-      children: [
-        Text(schedule.title, style: reading.articleTitle),
-        const SizedBox(height: 10),
-        Container(height: 2, width: 34, color: accent.withValues(alpha: 0.45)),
-        const SizedBox(height: 14),
-
-        // The authority the Schedule hangs off, and the way back into the text.
-        // A Schedule read without knowing which article sends you here is a
-        // list with no reason attached to it.
-        if (schedule.articles.isNotEmpty) ...[
-          Text('Referred to by', style: reading.meta),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final article in schedule.articles)
-                ActionChip(
-                  label: Text('Article $article'),
-                  onPressed: () => context.push(AppRoute.articlePath(article)),
+    final body = Theme.of(context).reading.articleBody;
+    final match = _Body._numbered.firstMatch(text);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 13),
+      child: match == null
+          ? Text(text, style: body)
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 46 * MediaQuery.textScalerOf(context).scale(1),
+                  child: Text(
+                    match[1]!,
+                    style: body.copyWith(color: ScheduleScreen._accent),
+                  ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 22),
-        ],
-
-        for (final section in schedule.sections) ...[
-          if (section.heading.isNotEmpty) ...[
-            Text(section.heading, style: reading.articleLead),
-            const SizedBox(height: 12),
-          ],
-          for (final entry in section.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Text(entry, style: reading.articleBody),
+                Expanded(child: Text(match[2]!, style: body)),
+              ],
             ),
-          const SizedBox(height: 10),
-        ],
-      ],
     );
   }
 }

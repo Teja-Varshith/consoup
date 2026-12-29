@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
 /// Decorative backdrop for the login screen.
@@ -148,13 +147,15 @@ class _Word {
 
   Widget build(double width, double areaH, {bool serif = false}) {
     final style = serif
-        ? GoogleFonts.lora(
+        ? TextStyle(
+            fontFamily: 'Lora',
             fontSize: size,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.4,
             color: color,
           )
-        : GoogleFonts.inter(
+        : TextStyle(
+            fontFamily: 'Inter',
             fontSize: size,
             fontWeight: FontWeight.w600,
             letterSpacing: 1.8,

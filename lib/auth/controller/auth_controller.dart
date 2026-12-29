@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:indian_constitution/auth/auth_exception.dart';
 import 'package:indian_constitution/auth/controller/auth_status.dart';
@@ -17,6 +18,8 @@ class AuthController extends Notifier<AuthStatus> {
 
   Future<void> signInWithGoogle() async {
     if (state.isBusy) return;
+    // Google is not set up for web, so the preview carries on as a guest.
+    if (kIsWeb) return continueAsGuest();
 
     state = const AuthBusy(AuthOperation.signIn);
     try {

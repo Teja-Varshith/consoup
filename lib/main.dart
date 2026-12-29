@@ -1,6 +1,7 @@
 import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -48,9 +49,13 @@ Future<void> main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-    await GoogleSignIn.instance.initialize(
-      serverClientId: googleServerClientId,
-    );
+    // Google is not set up for web, which is only a preview for now: starting
+    // it there throws. The sign-in button opens a guest session instead.
+    if (!kIsWeb) {
+      await GoogleSignIn.instance.initialize(
+        serverClientId: googleServerClientId,
+      );
+    }
   } catch (error) {
     // Without Firebase there is no app — fail with something readable rather
     // than a red screen from an unhandled exception in main.

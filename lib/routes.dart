@@ -8,11 +8,16 @@ import 'package:indian_constitution/articles/view/article_screen.dart';
 import 'package:indian_constitution/articles/view/part_articles_screen.dart';
 import 'package:indian_constitution/auth/view/login_screen.dart';
 import 'package:indian_constitution/auth/view/splash_screen.dart';
+import 'package:indian_constitution/bills/model/bill.dart';
+import 'package:indian_constitution/bills/view/bill_screen.dart';
+import 'package:indian_constitution/bills/view/bills_screen.dart';
 import 'package:indian_constitution/home_screen.dart';
 import 'package:indian_constitution/library/view/saved_screen.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/schedules/view/schedule_screen.dart';
+import 'package:indian_constitution/search/view/search_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
+import 'package:indian_constitution/today/view/today_screen.dart';
 
 class AppRoute {
   AppRoute._();
@@ -47,6 +52,17 @@ class AppRoute {
   /// Everything bookmarked or read, across articles, amendments and schedules.
   static const saved = '/saved';
 
+  static const search = '/search';
+
+  /// Current affairs.
+  static const today = '/today';
+
+  /// Bills before Parliament, and one of them by its key.
+  static const bills = '/bills';
+  static const bill = '/bill/:key';
+
+  static String billPath(String key) => '/bill/$key';
+
   /// Every path the router can actually serve.
   ///
   /// Home banners carry their destination as a string authored in the
@@ -57,7 +73,16 @@ class AppRoute {
   /// Exact matches only, so [part] is deliberately absent: it takes a numeral,
   /// and a banner cannot be linked to "some Part". Give banners a concrete
   /// entry here if they ever need to open one.
-  static const known = <String>{splash, login, home};
+  static const known = <String>{
+    splash,
+    login,
+    home,
+    today,
+    search,
+    bills,
+    saved,
+    about,
+  };
 }
 
 /// One router for the whole app lifetime.
@@ -130,6 +155,29 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => ScheduleScreen(
           number: int.tryParse(state.pathParameters['number'] ?? '') ?? 0,
         ),
+      ),
+      GoRoute(
+        name: 'today',
+        path: AppRoute.today,
+        builder: (context, state) => const TodayScreen(),
+      ),
+      GoRoute(
+        name: 'search',
+        path: AppRoute.search,
+        builder: (context, state) => const SearchScreen(),
+      ),
+      GoRoute(
+        name: 'bills',
+        path: AppRoute.bills,
+        builder: (context, state) => const BillsScreen(),
+      ),
+      GoRoute(
+        name: 'bill',
+        path: AppRoute.bill,
+        // Always opened from the list, which already holds the whole record.
+        redirect: (context, state) =>
+            state.extra is Bill ? null : AppRoute.bills,
+        builder: (context, state) => BillScreen(bill: state.extra! as Bill),
       ),
       GoRoute(
         name: 'saved',

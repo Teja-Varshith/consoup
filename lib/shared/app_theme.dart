@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
 /// Reading tokens Material has no slot for.
@@ -96,7 +95,8 @@ class AppTheme {
     Color color = AppColors.ink,
     FontStyle? fontStyle,
   }) {
-    return GoogleFonts.lora(
+    return TextStyle(
+      fontFamily: 'Lora',
       fontSize: size,
       fontWeight: weight,
       height: height,
@@ -113,7 +113,8 @@ class AppTheme {
     double letterSpacing = 0,
     Color color = AppColors.ink,
   }) {
-    return GoogleFonts.inter(
+    return TextStyle(
+      fontFamily: 'Inter',
       fontSize: size,
       fontWeight: weight,
       height: height,
@@ -366,12 +367,7 @@ class AppTheme {
       color: AppColors.chakra,
       fontStyle: FontStyle.italic,
     ),
-    meta: _sans(
-      size: 12,
-      weight: FontWeight.w600,
-      letterSpacing: 0.6,
-      color: AppColors.inkMuted,
-    ),
+    meta: _sans(size: 13, height: 1.4, color: AppColors.inkMuted),
     highlight: AppColors.highlight,
     rule: AppColors.rule,
   );

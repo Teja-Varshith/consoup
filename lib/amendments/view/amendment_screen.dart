@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/amendments/model/amendment.dart';
+import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/library/model/library_ref.dart';
 import 'package:indian_constitution/providers.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
+import 'package:indian_constitution/shared/section_tile.dart';
 import 'package:indian_constitution/shared/step_bar.dart';
 
 /// One amendment: what it did, article by article.
@@ -26,8 +28,6 @@ class AmendmentScreen extends ConsumerWidget {
     final progress = ref.watch(articleProgressProvider);
     final controller = ref.read(articleProgressControllerProvider);
 
-    // Neighbours in the list rather than number ± 1: twenty amendments are not
-    // in the dataset, and stepping should never land on a missing one.
     StepTarget? step(int at) => at < 0 || at >= all.length
         ? null
         : StepTarget(
@@ -37,6 +37,7 @@ class AmendmentScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        shape: const Border(),
         title: Text(
           amendment == null ? 'Amendment' : '${amendment.ordinal} Amendment',
         ),
@@ -56,7 +57,12 @@ class AmendmentScreen extends ConsumerWidget {
             ),
         ],
       ),
-      body: amendment == null ? const _Missing() : _Body(amendment: amendment),
+      body: switch (amendment) {
+        final found? => _Body(amendment: found),
+        // Not "no such amendment" while the list is still being read.
+        _ when ref.watch(amendmentsProvider).isLoading => const SizedBox(),
+        _ => const _Missing(),
+      },
       bottomNavigationBar: amendment == null
           ? null
           : StepBar(
@@ -71,81 +77,71 @@ class AmendmentScreen extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   final Amendment amendment;
 
   const _Body({required this.amendment});
 
-  static const _accent = AppColors.saffron;
-
-  /// Grouped so the page reads as three statements rather than one long list.
-  static const _order = ['inserted', 'substituted', 'omitted', 'amended'];
-
-  static const _headings = {
-    'inserted': 'Articles it added',
-    'substituted': 'Articles it rewrote',
-    'omitted': 'Articles it removed',
-    'amended': 'Articles it otherwise changed',
+  static const _verbs = {
+    'inserted': 'Added',
+    'substituted': 'Rewritten',
+    'omitted': 'Removed',
   };
 
   @override
-  Widget build(BuildContext context) {
-    final reading = Theme.of(context).reading;
-
-    final grouped = <String, List<AmendmentChange>>{};
-    for (final change in amendment.changes) {
-      grouped.putIfAbsent(change.action, () => []).add(change);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final reading = theme.reading;
+    final articles = {
+      for (final a in ref.watch(articlesProvider).value ?? const <Article>[])
+        a.number: a.title,
+    };
+    // One row an article, however many things were done to it.
+    final actions = <String, Set<String>>{};
+    for (final c in amendment.changes) {
+      actions
+          .putIfAbsent(c.article, () => {})
+          .add(_verbs[c.action] ?? 'Changed');
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 48),
+      padding: const EdgeInsets.fromLTRB(24, 4, 24, 48),
       children: [
-        Text(amendment.name, style: reading.articleTitle),
-        const SizedBox(height: 10),
-        Container(height: 2, width: 34, color: _accent.withValues(alpha: 0.45)),
+        Text(
+          '${amendment.year}',
+          style: theme.textTheme.displayLarge?.copyWith(
+            fontSize: 60,
+            height: 1.05,
+            letterSpacing: -2,
+            color: AppColors.saffron,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(amendment.title, style: theme.textTheme.headlineMedium),
         const SizedBox(height: 14),
-
+        Text(amendment.gist, style: reading.articleBody),
+        const SizedBox(height: 14),
         Text(
-          amendment.summary,
-          style: reading.articleLead.copyWith(fontSize: 16),
+          [amendment.name, ?amendment.commencement].join('\n'),
+          style: reading.meta.copyWith(height: 1.6),
         ),
-
-        if (amendment.commencement case final commenced?) ...[
-          const SizedBox(height: 10),
-          Text(commenced, style: reading.meta),
-        ],
-
-        const SizedBox(height: 26),
-
-        for (final action in _order)
-          if (grouped[action] case final changes?) ...[
-            Text(_headings[action]!, style: reading.meta),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final change in changes)
-                  ActionChip(
-                    label: Text('Article ${change.article}'),
-                    onPressed: () =>
-                        context.push(AppRoute.articlePath(change.article)),
-                  ),
-              ],
+        if (actions.isNotEmpty) ...[
+          const ListHeading('What it changed'),
+          for (final MapEntry(key: number, value: done) in actions.entries)
+            SectionTile(
+              badge: number,
+              title: articles[number] ?? 'Article $number',
+              subtitle: done.join(', '),
+              accent: AppColors.seal,
+              onTap: () => context.push(AppRoute.articlePath(number)),
             ),
-            const SizedBox(height: 20),
-          ],
-
-        // Said plainly rather than left to be inferred from a short list. The
-        // dataset records the articles the official text footnotes against this
-        // Act; an amendment that rewrote a whole Part carries one footnote for
-        // the Part, not one per article inside it.
-        Text(
-          'Listed from the footnotes of the official text. An amendment that '
-          'replaced a whole Part is noted once against that Part, so the list '
-          'above may be shorter than everything it changed.',
-          style: reading.meta,
-        ),
+          const SizedBox(height: 16),
+          Text(
+            'From the notes in the official text. Where a whole Part was '
+            'replaced, not every article in it is listed.',
+            style: reading.meta.copyWith(height: 1.5),
+          ),
+        ],
       ],
     );
   }
