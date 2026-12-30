@@ -203,6 +203,9 @@ class _ArticleViewState extends ConsumerState<_ArticleView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Heading(article: article, part: widget.part),
+                    // Above the tabs, so it is read with the text and with the
+                    // explanation, and is in a shared picture of either.
+                    if (article.note case final note?) _Note(note),
                     if (explained)
                       _Strip(onTap: (i) => setState(() => _tab = i)),
                     if (explained && _tab == 1)
@@ -259,6 +262,26 @@ class _Heading extends StatelessWidget {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _Note extends StatelessWidget {
+  final String text;
+
+  const _Note(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaled(
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        padding: const EdgeInsets.only(left: 16),
+        decoration: const BoxDecoration(
+          border: Border(left: BorderSide(color: AppColors.danger, width: 3)),
+        ),
+        child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
       ),
     );
   }

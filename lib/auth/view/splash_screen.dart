@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
-import 'package:indian_constitution/shared/ashoka_chakra.dart';
+import 'package:indian_constitution/shared/brand.dart';
+import 'package:indian_constitution/shared/neo_pop_button.dart';
 
 /// Shown while Firebase restores the persisted session.
 ///
@@ -24,11 +25,12 @@ class SplashScreen extends StatelessWidget {
             colors: [AppColors.paper, AppColors.surfaceSunken],
           ),
         ),
-        child: Center(
+        child: SafeArea(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             children: [
-              const AshokaChakra(size: 76),
+              const TirangaRule(),
+              const Spacer(),
+              const NeoPopLogoButton(size: 96),
               const SizedBox(height: 24),
               // The app's own name, not the document's. "Indian Constitution"
               // over a chakra in flag colours reads as an official title, and
@@ -51,6 +53,7 @@ class SplashScreen extends StatelessWidget {
                 width: 22,
                 child: CircularProgressIndicator(strokeWidth: 2.2),
               ),
+              const Spacer(),
             ],
           ),
         ),

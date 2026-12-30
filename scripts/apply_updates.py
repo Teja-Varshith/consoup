@@ -88,6 +88,18 @@ KERALAM = [("31A", "Tamil Nadu and Kerala,", "Tamil Nadu and Keralam,"),
 KERALAM_SCHEDULES = [("5. Kerala The territories", "5. Keralam The territories"),
                      ("9. Kerala — 9", "9. Keralam — 9")]
 
+# The official text still prints the wording of the 99th Amendment, which the
+# Supreme Court struck down: Supreme Court Advocates-on-Record Association v.
+# Union of India, decided 16 October 2015.
+# The text is left as printed and the reader is told beside it.
+NJAC_ARTICLES = ["124", "124A", "124B", "124C", "127", "128", "217", "222", "224", "224A"]
+NJAC_NOTE = (
+    "The words here about the National Judicial Appointments Commission are not in force. The Supreme "
+    "Court struck down the Ninety-ninth Amendment, which added them, on 16 October 2015 (Supreme Court "
+    "Advocates-on-Record Association v. Union of India). Judges are appointed through the collegium "
+    "system that applied before that amendment."
+)
+
 # Words the PDF extraction ran together.
 REPAIRS = [("19", "unionsor co-operative", "unions or co-operative")]
 
@@ -110,6 +122,8 @@ def main() -> int:
 
     by["334A"]["title"] = A334A_TITLE
     by["334A"]["description"] = A334A
+    for number in NJAC_ARTICLES:
+        by[number]["note"] = NJAC_NOTE
     for number, old, new in REPAIRS:
         by[number]["description"] = by[number]["description"].replace(old, new)
 
@@ -162,7 +176,7 @@ def main() -> int:
     dump(ARTICLES, articles)
     SCHEDULES.write_text(schedules, "utf8")
     dump(AMENDMENTS, [amendments[n] for n in sorted(amendments)])
-    print("updated 8 articles; 107 amendments")
+    print(f"updated 8 articles, noted {len(NJAC_ARTICLES)}; 107 amendments")
     return 0
 
 

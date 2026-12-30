@@ -46,6 +46,8 @@ flutter:
     - assets/schedules.json
     - assets/amendments.json
     - assets/bills_explained.json
+    # Written by scripts/build_quiz.py.
+    - assets/quiz.json
   # Bundled, not downloaded: the first launch may be offline. Latin subset of
   # the originals; licences (OFL) sit beside the files.
   fonts:

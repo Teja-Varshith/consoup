@@ -25,6 +25,10 @@ class Article {
   /// content. Only the story is written per-request.
   final String? simplified;
 
+  /// What the printed text does not say but a reader must know, such as that a
+  /// court has struck some of its words down. Shown above the text.
+  final String? note;
+
   /// True for an article that has been repealed or omitted by an amendment.
   ///
   /// The corpus carries these rather than skipping them, because a gap in the
@@ -40,6 +44,7 @@ class Article {
     required this.title,
     required this.text,
     this.simplified,
+    this.note,
     this.repealed = false,
   });
 
@@ -56,6 +61,7 @@ class Article {
       // Absent and empty mean the same thing to every reader of this, so they
       // are made to mean the same thing here.
       simplified: simplified.isEmpty ? null : simplified,
+      note: json['note'] as String?,
       // Written only on the articles it applies to, so absent means in force.
       repealed: json['repealed'] as bool? ?? false,
     );

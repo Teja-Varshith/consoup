@@ -189,15 +189,32 @@ class AppTheme {
       // Topic tags and read-time pills.
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceSunken,
+        selectedColor: AppColors.chakra,
+        checkmarkColor: AppColors.surface,
         side: const BorderSide(color: AppColors.rule),
         labelStyle: _sans(
           size: 12,
           weight: FontWeight.w600,
           letterSpacing: 0.2,
-          color: AppColors.inkSoft,
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? AppColors.surface
+                : AppColors.inkSoft,
+          ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         shape: const StadiumBorder(),
+      ),
+
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          backgroundColor: AppColors.surface,
+          foregroundColor: AppColors.inkSoft,
+          selectedBackgroundColor: AppColors.chakra,
+          selectedForegroundColor: AppColors.surface,
+          side: const BorderSide(color: AppColors.ruleStrong),
+          textStyle: _sans(size: 14, weight: FontWeight.w600),
+        ),
       ),
 
       dividerTheme: const DividerThemeData(

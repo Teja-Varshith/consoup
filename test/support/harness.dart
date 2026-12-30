@@ -24,6 +24,8 @@ class FakeAnalytics extends Fake implements Analytics {
   Future<void> bookmarked(LibraryRef item) async {}
   @override
   Future<void> markedRead(LibraryRef item) async {}
+  @override
+  Future<void> quizFinished(String mode, int score, int total) async {}
 }
 
 Future<void> loadFonts() async {

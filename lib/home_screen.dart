@@ -9,6 +9,7 @@ import 'package:indian_constitution/home/view/banner_carousel.dart';
 import 'package:indian_constitution/home/view/section_dial.dart';
 import 'package:indian_constitution/home/view/section_panels.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/quiz/view/quiz_banner.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -85,6 +86,7 @@ class HomeScreen extends ConsumerWidget {
                     // under the status bar while the page slid behind it would
                     // break that.
                     const SliverToBoxAdapter(child: SectionDial()),
+                    const SliverToBoxAdapter(child: QuizBanner()),
                     // Exactly as tall as the section on show, and no taller.
                     //
                     // This was a SliverFillRemaining, which forces its child to
