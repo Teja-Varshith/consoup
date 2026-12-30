@@ -21,6 +21,7 @@ import 'package:indian_constitution/quiz/view/quiz_session_screen.dart';
 import 'package:indian_constitution/schedules/view/schedule_screen.dart';
 import 'package:indian_constitution/search/view/search_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
+import 'package:indian_constitution/today/view/lesson_screen.dart';
 import 'package:indian_constitution/today/view/today_screen.dart';
 
 class AppRoute {
@@ -60,6 +61,9 @@ class AppRoute {
 
   /// Current affairs.
   static const today = '/today';
+  static const lesson = '/today/lesson/:id';
+  static String lessonPath(String id) =>
+      '/today/lesson/${Uri.encodeComponent(id)}';
 
   /// Bills before Parliament, and one of them by its key.
   static const bills = '/bills';
@@ -179,6 +183,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'today',
         path: AppRoute.today,
         builder: (context, state) => const TodayScreen(),
+      ),
+      GoRoute(
+        name: 'lesson',
+        path: AppRoute.lesson,
+        builder: (context, state) =>
+            LessonScreen(from: state.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         name: 'search',

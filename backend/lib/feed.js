@@ -149,6 +149,7 @@ Return {"stories": [{
  "what": "35 to 60 words on what happened",
  "why": "15 to 35 words on why it matters, only as far as the source supports",
  "category": one of ${Object.keys(CATEGORIES).join(', ')},
+ "pairs": 2 to 4 things a reader should remember, to be matched up later, each {"term": "a name, body, place, law or figure from the story, at most 5 words", "meaning": "what the story says about it, at most 12 words, without repeating the term"}. Every meaning must fit only its own term. Use [] if the story has fewer than two,
  "articles": ["numbers of articles of the Constitution directly involved, like 21A; empty if none"],
  "opinion": true if the source piece is an editorial or a column rather than a report
 }]}
@@ -163,7 +164,7 @@ const COPIED = 10;
 /** The longest run of words a card shares with its source, if long enough to be copying. */
 export function copiedRun(card, source) {
   const src = ` ${words(source).join(' ')} `;
-  for (const part of [card.headline, card.what, card.why]) {
+  for (const part of [card.headline, card.what, card.why, pairText(card)]) {
     const w = words(part);
     for (let i = 0; i + COPIED <= w.length; i++) {
       const run = w.slice(i, i + COPIED).join(' ');
@@ -172,6 +173,8 @@ export function copiedRun(card, source) {
   }
   return null;
 }
+
+const pairText = (card) => (card.pairs ?? []).map((p) => `${p.term}: ${p.meaning}`).join('. ');
 
 const digits = (s) => new Set(((s ?? '').match(/\d[\d,.]*/g) ?? []).map((n) => n.replace(/[,.]+$/, '').replace(/,/g, '')));
 
@@ -207,7 +210,7 @@ export function check(card, { source = '', others = [] } = {}) {
   if (run) stop.push(`Too close to the source. Reword: “${run}”.`);
   if (source) {
     const known = digits(source);
-    const odd = [...digits(`${card.headline} ${card.what} ${card.why}`)].filter((n) => !known.has(n));
+    const odd = [...digits(`${card.headline} ${card.what} ${card.why} ${pairText(card)}`)].filter((n) => !known.has(n));
     if (odd.length) look.push(`Not in the source as a figure: ${odd.join(', ')}.`);
     const letters = source.match(/\p{L}/gu) ?? [];
     const names = strangeNames(card, source);
@@ -224,6 +227,21 @@ export function check(card, { source = '', others = [] } = {}) {
 
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+/** Up to four pairs, no term or meaning twice. One alone is nothing to match. */
+function shapePairs(raw) {
+  const seen = new Set();
+  const out = [];
+  for (const p of Array.isArray(raw) ? raw : []) {
+    const term = str(p?.term, 60);
+    const meaning = str(p?.meaning, 110).replace(/\.$/, '');
+    const keys = [`t:${term.toLowerCase()}`, `m:${meaning.toLowerCase()}`];
+    if (!term || !meaning || keys.some((k) => seen.has(k))) continue;
+    keys.forEach((k) => seen.add(k));
+    out.push({ term, meaning });
+  }
+  return out.length < 2 ? [] : out.slice(0, 4);
+}
+
 /** Holds anything, from the model or the page, to the shape of a card. */
 export function shape(raw, hasArticle) {
   const sources = (Array.isArray(raw?.sources) ? raw.sources : [])
@@ -239,12 +257,13 @@ export function shape(raw, hasArticle) {
       .filter(hasArticle)
       .slice(0, 4),
     sources,
+    pairs: shapePairs(raw?.pairs),
   };
 }
 
 /** `most` is 1 for a single article, which would otherwise be split into its paragraphs. */
 export async function writeCards({ text, source, most = 8 }, hasArticle, model = ask) {
-  const out = await model({ system: SYSTEM, content: request(text.slice(0, MAX_TEXT), most), maxTokens: 3000 });
+  const out = await model({ system: SYSTEM, content: request(text.slice(0, MAX_TEXT), most), maxTokens: 4000 });
   const stories = (Array.isArray(out.stories) ? out.stories : []).slice(0, most);
   // An opinion's argument is its writer's work, so it does not become a card.
   const news = stories.filter((s) => s?.opinion !== true);

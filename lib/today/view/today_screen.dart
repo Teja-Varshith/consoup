@@ -102,7 +102,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                     scrollDirection: Axis.vertical,
                     itemCount: cards.length,
                     onPageChanged: (page) => setState(() => _at = page),
-                    itemBuilder: (_, i) => _Story(cards[i]),
+                    itemBuilder: (_, i) => StoryView(
+                      cards[i],
+                      onLesson: cards[i].pairs.isEmpty
+                          ? null
+                          : () =>
+                                context.push(AppRoute.lessonPath(cards[i].id)),
+                    ),
                   )
                 : Center(
                     child: news.isLoading
@@ -135,10 +141,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 }
 
-class _Story extends StatelessWidget {
+/// One story in full, as the pile and a lesson both show it.
+class StoryView extends StatelessWidget {
   final NewsCard card;
 
-  const _Story(this.card);
+  /// Null hides the way into a lesson.
+  final VoidCallback? onLesson;
+
+  const StoryView(this.card, {super.key, this.onLesson});
 
   @override
   Widget build(BuildContext context) {
@@ -199,6 +209,14 @@ class _Story extends StatelessWidget {
                     Text(card.why, style: body.copyWith(height: 1.5)),
                   ],
                 ),
+              ),
+            ],
+            if (onLesson != null) ...[
+              const SizedBox(height: 22),
+              OutlinedButton.icon(
+                onPressed: onLesson,
+                icon: const Icon(Icons.shield_outlined, size: 20),
+                label: const Text('Start a lesson'),
               ),
             ],
             const SizedBox(height: 14),

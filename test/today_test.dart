@@ -2,11 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:indian_constitution/today/model/news_card.dart';
 import 'package:indian_constitution/today/repository/news_repository.dart';
+import 'package:indian_constitution/today/view/lesson_screen.dart';
 import 'package:indian_constitution/today/view/today_screen.dart';
 
 import 'support/harness.dart';
 
-NewsCard _card(String headline, String category) => NewsCard.parse(headline, {
+NewsCard _card(
+  String headline,
+  String category, {
+  List<Map<String, String>> pairs = const [],
+}) => NewsCard.parse(headline, {
+  'pairs': pairs,
   'headline': headline,
   'what':
       'Sample text for layout. It says what happened in two or three short '
@@ -83,4 +89,75 @@ void main() {
     }
     expect(find.textContaining('No stories yet'), findsOneWidget);
   });
+
+  testWidgets('a lesson reads a story, matches it and counts', (tester) async {
+    const pairs = [
+      {'term': 'First term', 'meaning': 'The first sample meaning'},
+      {'term': 'Second term', 'meaning': 'The second sample meaning'},
+    ];
+    final card = _card('A sample story with a check', 'courts', pairs: pairs);
+    await pumpScreen(
+      tester,
+      LessonScreen(from: card.id),
+      overrides: [
+        newsProvider.overrideWith((ref) => Stream.value([cards.first, card])),
+      ],
+    );
+    expect(find.text('Story 1 of 1'), findsOneWidget);
+    await shot(tester, 'lesson_read');
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+
+    FilledButton confirm() =>
+        tester.widget(find.widgetWithText(FilledButton, 'Confirm'));
+    expect(confirm().onPressed, isNull);
+    for (final p in pairs) {
+      await tester.tap(find.text(p['term']!));
+      await tester.tap(find.text(p['meaning']!));
+      await settle(tester);
+    }
+    await shot(tester, 'lesson_match');
+    await tester.tap(find.text('Confirm'));
+    await settle(tester);
+    expect(find.text('You matched 2 of 2.'), findsOneWidget);
+    await shot(tester, 'lesson_answer');
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+    expect(find.text('Lesson done'), findsOneWidget);
+  });
+
+  testWidgets(
+    'a lesson fits a small phone with large text, and can be given up',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final card = _card(
+        'A sample story with a longer check',
+        'courts',
+        pairs: [
+          for (var i = 1; i <= 4; i++)
+            {
+              'term': 'Sample term number $i',
+              'meaning': 'A sample meaning long enough to wrap, number $i',
+            },
+        ],
+      );
+      await pumpScreen(
+        tester,
+        LessonScreen(from: card.id),
+        overrides: [
+          newsProvider.overrideWith((ref) => Stream.value([card])),
+        ],
+        width: 320,
+        height: 600,
+      );
+      await tester.tap(find.text('Next'));
+      await settle(tester);
+      await tester.ensureVisible(find.text('I don’t know'));
+      await tester.tap(find.text('I don’t know'));
+      await settle(tester);
+      expect(find.text('You matched 0 of 4.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
