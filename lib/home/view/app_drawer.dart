@@ -123,6 +123,14 @@ class AppDrawer extends ConsumerWidget {
             ),
 
             _DrawerItem(
+              icon: Icons.quiz_outlined,
+              label: 'Quiz',
+              onTap: () {
+                ref.read(drawerControllerProvider).hideDrawer();
+                context.push(AppRoute.quiz);
+              },
+            ),
+            _DrawerItem(
               icon: Icons.verified_outlined,
               label: 'About & sources',
               onTap: () {

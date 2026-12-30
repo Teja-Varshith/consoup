@@ -14,6 +14,10 @@ import 'package:indian_constitution/bills/view/bills_screen.dart';
 import 'package:indian_constitution/home_screen.dart';
 import 'package:indian_constitution/library/view/saved_screen.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/quiz/view/mistakes_screen.dart';
+import 'package:indian_constitution/quiz/view/mock_screen.dart';
+import 'package:indian_constitution/quiz/view/quiz_screen.dart';
+import 'package:indian_constitution/quiz/view/quiz_session_screen.dart';
 import 'package:indian_constitution/schedules/view/schedule_screen.dart';
 import 'package:indian_constitution/search/view/search_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
@@ -63,6 +67,19 @@ class AppRoute {
 
   static String billPath(String key) => '/bill/$key';
 
+  /// Quizzes: the list of them, and each kind.
+  static const quiz = '/quiz';
+  static const quizDaily = '/quiz/daily';
+  static const quizTopic = '/quiz/topic/:id';
+
+  static String quizTopicPath(String id) => '/quiz/topic/$id';
+
+  static const quizMistakes = '/quiz/mistakes';
+  static const quizMistakesPractice = '/quiz/mistakes/practise';
+  static const quizMock = '/quiz/mock/:size';
+
+  static String quizMockPath(int size) => '/quiz/mock/$size';
+
   /// Every path the router can actually serve.
   ///
   /// Home banners carry their destination as a string authored in the
@@ -82,6 +99,8 @@ class AppRoute {
     bills,
     saved,
     about,
+    quiz,
+    quizDaily,
   };
 }
 
@@ -188,6 +207,43 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'about',
         path: AppRoute.about,
         builder: (context, state) => const AboutScreen(),
+      ),
+      GoRoute(
+        name: 'quiz',
+        path: AppRoute.quiz,
+        builder: (context, state) => const QuizScreen(),
+      ),
+      GoRoute(
+        name: 'quiz-daily',
+        path: AppRoute.quizDaily,
+        builder: (context, state) =>
+            const QuizSessionScreen(mode: QuizMode.daily),
+      ),
+      GoRoute(
+        name: 'quiz-topic',
+        path: AppRoute.quizTopic,
+        builder: (context, state) => QuizSessionScreen(
+          mode: QuizMode.topic,
+          topic: state.pathParameters['id'] ?? '',
+        ),
+      ),
+      GoRoute(
+        name: 'quiz-mistakes',
+        path: AppRoute.quizMistakes,
+        builder: (context, state) => const MistakesScreen(),
+      ),
+      GoRoute(
+        name: 'quiz-mistakes-practice',
+        path: AppRoute.quizMistakesPractice,
+        builder: (context, state) =>
+            const QuizSessionScreen(mode: QuizMode.mistakes),
+      ),
+      GoRoute(
+        name: 'quiz-mock',
+        path: AppRoute.quizMock,
+        builder: (context, state) => MockScreen(
+          size: int.tryParse(state.pathParameters['size'] ?? '') ?? 0,
+        ),
       ),
       GoRoute(
         name: 'amendment',

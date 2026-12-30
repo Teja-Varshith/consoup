@@ -1,0 +1,4768 @@
+{
+ "topics": [
+  {
+   "id": "basics",
+   "name": "Preamble, Union and citizenship"
+  },
+  {
+   "id": "rights",
+   "name": "Fundamental Rights"
+  },
+  {
+   "id": "principles",
+   "name": "Directive Principles and Duties"
+  },
+  {
+   "id": "executive",
+   "name": "President and Union Government"
+  },
+  {
+   "id": "parliament",
+   "name": "Parliament"
+  },
+  {
+   "id": "judiciary",
+   "name": "Courts and judges"
+  },
+  {
+   "id": "states",
+   "name": "State Government"
+  },
+  {
+   "id": "federal",
+   "name": "Centre, States and money"
+  },
+  {
+   "id": "local",
+   "name": "Panchayats and Municipalities"
+  },
+  {
+   "id": "institutions",
+   "name": "Elections, commissions and emergencies"
+  },
+  {
+   "id": "schedules",
+   "name": "Schedules and amendments"
+  }
+ ],
+ "questions": [
+  {
+   "id": "a9bfac57cd",
+   "topic": "parliament",
+   "question": "The Rajya Sabha must return a Money Bill within:",
+   "options": [
+    "7 days",
+    "14 days",
+    "Six months",
+    "30 days"
+   ],
+   "answer": 1,
+   "source": "A109",
+   "quote": "within a period of fourteen days"
+  },
+  {
+   "id": "69d9486786",
+   "topic": "judiciary",
+   "question": "Under Article 139A, the Supreme Court may:",
+   "options": [
+    "Abolish a High Court",
+    "Withdraw to itself cases raising the same questions pending in High Courts",
+    "Transfer judges between High Courts",
+    "Suspend an Act of Parliament"
+   ],
+   "answer": 1,
+   "source": "A139A",
+   "quote": "may withdraw"
+  },
+  {
+   "id": "4a0261e9a4",
+   "topic": "institutions",
+   "question": "Who may appoint a Commission to investigate the conditions of backward classes?",
+   "options": [
+    "The Chief Justice",
+    "The Speaker",
+    "The President",
+    "The Prime Minister"
+   ],
+   "answer": 2,
+   "source": "A340",
+   "quote": "conditions of socially and educationally backward classes"
+  },
+  {
+   "id": "118cb51589",
+   "topic": "states",
+   "question": "The Governor of a State is appointed by:",
+   "options": [
+    "The Chief Minister",
+    "The State Legislature",
+    "The President",
+    "The Prime Minister"
+   ],
+   "answer": 2,
+   "source": "A155",
+   "quote": "appointed by the President"
+  },
+  {
+   "id": "3890f12863",
+   "topic": "judiciary",
+   "question": "The Supreme Court's discretionary power to hear an appeal from any court or tribunal is in:",
+   "options": [
+    "Article 136",
+    "Article 132",
+    "Article 143",
+    "Article 142"
+   ],
+   "answer": 0,
+   "source": "A136",
+   "quote": "special leave to appeal"
+  },
+  {
+   "id": "213ad7cbee",
+   "topic": "rights",
+   "question": "Article 24 bars employing children below what age in factories and mines?",
+   "options": [
+    "14 years",
+    "18 years",
+    "16 years",
+    "12 years"
+   ],
+   "answer": 0,
+   "source": "A24",
+   "quote": "No child below the age of fourteen years shall be employed"
+  },
+  {
+   "id": "981ca1d052",
+   "topic": "principles",
+   "question": "Which Article, added by the 97th Amendment, promotes co-operative societies?",
+   "options": [
+    "Article 43B",
+    "Article 43A",
+    "Article 48A",
+    "Article 39A"
+   ],
+   "answer": 0,
+   "source": "A43B",
+   "quote": "co-operative societies"
+  },
+  {
+   "id": "62fdd8740b",
+   "topic": "basics",
+   "question": "According to the Preamble, what is fraternity meant to assure?",
+   "options": [
+    "Equal pay for equal work",
+    "The independence of the judiciary",
+    "Freedom of religion for all",
+    "The dignity of the individual and the unity and integrity of the Nation"
+   ],
+   "answer": 3,
+   "source": "A0",
+   "quote": "FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation"
+  },
+  {
+   "id": "904ac01ce5",
+   "topic": "schedules",
+   "question": "Public health and hospitals are on the:",
+   "options": [
+    "Union List",
+    "State List",
+    "Eleventh Schedule only",
+    "Concurrent List"
+   ],
+   "answer": 1,
+   "source": "S7",
+   "quote": "Public health and sanitation; hospitals and dispensaries"
+  },
+  {
+   "id": "bb79c1394a",
+   "topic": "federal",
+   "question": "Who can legislate on Union List matters?",
+   "options": [
+    "State Legislatures alone",
+    "The Inter-State Council",
+    "Both equally",
+    "Parliament alone"
+   ],
+   "answer": 3,
+   "source": "A246",
+   "quote": "Parliament has exclusive power to make laws with respect to any of the matters enumerated in List I"
+  },
+  {
+   "id": "d0f1ec9cf4",
+   "topic": "judiciary",
+   "question": "An appeal under Article 132 lies if the High Court certifies that the case involves:",
+   "options": [
+    "A sum above a fixed amount",
+    "A government party",
+    "A substantial question of law on interpreting the Constitution",
+    "A death sentence"
+   ],
+   "answer": 2,
+   "source": "A132",
+   "quote": "substantial question of law as to the interpretation of this Constitution"
+  },
+  {
+   "id": "f9f4bc266e",
+   "topic": "institutions",
+   "question": "Which is NOT a ground for proclaiming a national Emergency?",
+   "options": [
+    "Armed rebellion",
+    "External aggression",
+    "Internal disturbance",
+    "War"
+   ],
+   "answer": 2,
+   "source": "A352",
+   "quote": "war or external aggression or armed rebellion"
+  },
+  {
+   "id": "437b7f3cc4",
+   "topic": "executive",
+   "question": "When the office of President falls vacant, who first acts as President?",
+   "options": [
+    "The Prime Minister",
+    "The Vice-President",
+    "The Chief Justice of India",
+    "The Speaker"
+   ],
+   "answer": 1,
+   "source": "A65",
+   "quote": "the Vice-President shall act as President"
+  },
+  {
+   "id": "42fff350b2",
+   "topic": "rights",
+   "question": "Besides religion, race, caste, sex and place of birth, which grounds does Article 16(2) add?",
+   "options": [
+    "Descent and residence",
+    "Education and disability",
+    "Age and marital status",
+    "Language and income"
+   ],
+   "answer": 0,
+   "source": "A16",
+   "quote": "descent, place of birth, residence"
+  },
+  {
+   "id": "ee1979f42b",
+   "topic": "executive",
+   "question": "The Attorney-General may take part in Parliament's proceedings but:",
+   "options": [
+    "Cannot sit on committees",
+    "Cannot vote by virtue of that right",
+    "May vote only in joint sittings",
+    "Cannot speak"
+   ],
+   "answer": 1,
+   "source": "A88",
+   "quote": "shall not by virtue of this article be entitled to vote"
+  },
+  {
+   "id": "7d73d5dfa9",
+   "topic": "executive",
+   "question": "A Minister who is not an MP must become one within:",
+   "options": [
+    "One year",
+    "Two sessions",
+    "Six months",
+    "Three months"
+   ],
+   "answer": 2,
+   "source": "A75",
+   "quote": "for any period of six consecutive months is not a member of either House"
+  },
+  {
+   "id": "10b9d32e5f",
+   "topic": "federal",
+   "question": "Under Article 252, Parliament may legislate on a State subject when:",
+   "options": [
+    "The Finance Commission recommends it",
+    "One State's Governor asks",
+    "Legislatures of two or more States resolve that it should",
+    "The High Court directs it"
+   ],
+   "answer": 2,
+   "source": "A252",
+   "quote": "two or more States"
+  },
+  {
+   "id": "d0f9132226",
+   "topic": "judiciary",
+   "question": "The President's power to seek the Supreme Court's opinion is in:",
+   "options": [
+    "Article 131",
+    "Article 124",
+    "Article 143",
+    "Article 139A"
+   ],
+   "answer": 2,
+   "source": "A143",
+   "quote": "obtain the opinion of the Supreme Court"
+  },
+  {
+   "id": "d5e4a22d2d",
+   "topic": "schedules",
+   "question": "Which amendment abolished privy purses?",
+   "options": [
+    "24th Amendment",
+    "26th Amendment",
+    "31st Amendment",
+    "44th Amendment"
+   ],
+   "answer": 1,
+   "source": "M26",
+   "quote": "Ended the privy purses"
+  },
+  {
+   "id": "14286f7979",
+   "topic": "rights",
+   "question": "Which of these is NOT a ground of discrimination listed in Article 15(1)?",
+   "options": [
+    "Place of birth",
+    "Religion",
+    "Sex",
+    "Residence"
+   ],
+   "answer": 3,
+   "source": "A15",
+   "quote": "on grounds only of religion, race, caste, sex, place of birth"
+  },
+  {
+   "id": "9bc8855452",
+   "topic": "basics",
+   "question": "Which amendment reorganised the old classes of States into States and Union territories?",
+   "options": [
+    "36th Amendment",
+    "1st Amendment",
+    "15th Amendment",
+    "7th Amendment"
+   ],
+   "answer": 3,
+   "source": "M7",
+   "quote": "Replaced the old classes of States with States and Union territories"
+  },
+  {
+   "id": "43b68b34fe",
+   "topic": "parliament",
+   "question": "Parliament consists of:",
+   "options": [
+    "The Lok Sabha, Rajya Sabha and Vice-President",
+    "The President, the Rajya Sabha and the Lok Sabha",
+    "The Prime Minister and both Houses",
+    "The Lok Sabha and Rajya Sabha only"
+   ],
+   "answer": 1,
+   "source": "A79",
+   "quote": "shall consist of the President and two Houses"
+  },
+  {
+   "id": "21185dccb7",
+   "topic": "principles",
+   "question": "Article 41 speaks of the right to work, education and public assistance:",
+   "options": [
+    "As a right enforceable in court",
+    "Within the limits of the State's economic capacity and development",
+    "Only for Scheduled Castes",
+    "Only in urban areas"
+   ],
+   "answer": 1,
+   "source": "A41",
+   "quote": "right to work, to education and to public assistance"
+  },
+  {
+   "id": "e03df3427b",
+   "topic": "federal",
+   "question": "The GST Council is constituted by:",
+   "options": [
+    "Parliament",
+    "The State Governors",
+    "The President",
+    "The Finance Commission"
+   ],
+   "answer": 2,
+   "source": "A279A",
+   "quote": "within sixty days from the date of commencement of the Constitution (One Hundred and First Amendment)"
+  },
+  {
+   "id": "b01dbc3f01",
+   "topic": "parliament",
+   "question": "A grant in advance for part of a financial year, pending the Budget's passing, is called a:",
+   "options": [
+    "Vote on account",
+    "Vote of credit",
+    "Cut motion",
+    "Supplementary demand"
+   ],
+   "answer": 0,
+   "source": "A116",
+   "quote": "make any grant in advance"
+  },
+  {
+   "id": "dbdafe8dd2",
+   "topic": "states",
+   "question": "The Advocate-General of a State must be qualified to be:",
+   "options": [
+    "A High Court judge",
+    "A public prosecutor",
+    "A Supreme Court judge",
+    "A district judge"
+   ],
+   "answer": 0,
+   "source": "A165",
+   "quote": "qualified to be appointed a Judge of a High Court"
+  },
+  {
+   "id": "3c658bb437",
+   "topic": "federal",
+   "question": "Under Article 265, a tax can be levied or collected only:",
+   "options": [
+    "By executive order",
+    "By authority of law",
+    "With the Finance Commission's approval",
+    "After a referendum"
+   ],
+   "answer": 1,
+   "source": "A265",
+   "quote": "except by authority of law"
+  },
+  {
+   "id": "93f53ba58f",
+   "topic": "rights",
+   "question": "The right to manage its own affairs in matters of religion belongs under Article 26 to:",
+   "options": [
+    "Only minority religions",
+    "Individual citizens only",
+    "State religious boards",
+    "Every religious denomination or section of it"
+   ],
+   "answer": 3,
+   "source": "A26",
+   "quote": "to manage its own affairs in matters of religion"
+  },
+  {
+   "id": "7dfcbd3903",
+   "topic": "rights",
+   "question": "A law that takes away a Fundamental Right is, under Article 13:",
+   "options": [
+    "Void in its entirety in every case",
+    "Valid if the President assented to it",
+    "Void to the extent of the contravention",
+    "Valid until Parliament repeals it"
+   ],
+   "answer": 2,
+   "source": "A13",
+   "quote": "shall, to the extent of the contravention, be void"
+  },
+  {
+   "id": "1604530ab7",
+   "topic": "institutions",
+   "question": "A financial emergency may be proclaimed when what is threatened?",
+   "options": [
+    "The GST collection target",
+    "The financial stability or credit of India or a part of it",
+    "The value of a single company's shares",
+    "The balance of a State's budget only"
+   ],
+   "answer": 1,
+   "source": "A360",
+   "quote": "financial stability or credit of India"
+  },
+  {
+   "id": "8d7ea23302",
+   "topic": "parliament",
+   "question": "An MP must take the oath or affirmation:",
+   "options": [
+    "At the end of the first session",
+    "Within six months",
+    "Before taking their seat",
+    "Before filing nomination only"
+   ],
+   "answer": 2,
+   "source": "A99",
+   "quote": "before taking his seat"
+  },
+  {
+   "id": "e4cd3fded9",
+   "topic": "institutions",
+   "question": "Which Article provides for the National Commission for Scheduled Castes?",
+   "options": [
+    "Article 340",
+    "Article 338A",
+    "Article 338",
+    "Article 341"
+   ],
+   "answer": 2,
+   "source": "A338",
+   "quote": "National Commission for the Scheduled Castes"
+  },
+  {
+   "id": "9c4a8935d4",
+   "topic": "rights",
+   "question": "Which amendment made education a Fundamental Right?",
+   "options": [
+    "93rd Amendment",
+    "83rd Amendment",
+    "86th Amendment",
+    "91st Amendment"
+   ],
+   "answer": 2,
+   "source": "M86",
+   "quote": "Made free and compulsory education from age 6 to 14 a Fundamental Right"
+  },
+  {
+   "id": "92faaef65a",
+   "topic": "principles",
+   "question": "Which pair appears together as a Fundamental Duty?",
+   "options": [
+    "Safeguarding public property and giving up violence",
+    "Reporting crime and serving as a witness",
+    "Paying taxes and voting",
+    "Planting trees and donating blood"
+   ],
+   "answer": 0,
+   "source": "A51A",
+   "quote": "safeguard public property and to abjure violence"
+  },
+  {
+   "id": "843a424d03",
+   "topic": "executive",
+   "question": "The executive power of the Union is vested in:",
+   "options": [
+    "Parliament",
+    "The Council of Ministers",
+    "The President",
+    "The Prime Minister"
+   ],
+   "answer": 2,
+   "source": "A53",
+   "quote": "executive power of the Union shall be vested in the President"
+  },
+  {
+   "id": "3c3464e1b7",
+   "topic": "local",
+   "question": "The minimum age to contest a Panchayat election is:",
+   "options": [
+    "25 years",
+    "30 years",
+    "18 years",
+    "21 years"
+   ],
+   "answer": 3,
+   "source": "A243F",
+   "quote": "if he has attained the age of twentyone years"
+  },
+  {
+   "id": "a032566b8c",
+   "topic": "institutions",
+   "question": "Article 330 makes separate mention of reserved seats for Scheduled Tribes in the autonomous districts of:",
+   "options": [
+    "Assam",
+    "Mizoram",
+    "Tripura",
+    "Meghalaya"
+   ],
+   "answer": 0,
+   "source": "A330",
+   "quote": "autonomous districts of Assam"
+  },
+  {
+   "id": "a01931968d",
+   "topic": "judiciary",
+   "question": "The judicial appointments commission set up by the 99th Amendment was:",
+   "options": [
+    "Never passed by Parliament",
+    "Abolished by the 101st Amendment",
+    "Struck down by the Supreme Court in 2015",
+    "Extended to district judges"
+   ],
+   "answer": 2,
+   "source": "M99",
+   "quote": "The Supreme Court struck it down in 2015"
+  },
+  {
+   "id": "d74396814d",
+   "topic": "local",
+   "question": "Panchayats are to be constituted at which levels?",
+   "options": [
+    "Village, taluk, division and State",
+    "Ward, village and block",
+    "Village, intermediate and district",
+    "Village and district only"
+   ],
+   "answer": 2,
+   "source": "A243B",
+   "quote": "village, intermediate and district levels"
+  },
+  {
+   "id": "d982a3cef2",
+   "topic": "rights",
+   "question": "The right to property is now found in:",
+   "options": [
+    "Article 19(1)(f)",
+    "Article 31",
+    "Article 300A",
+    "Article 21"
+   ],
+   "answer": 2,
+   "source": "A300A",
+   "quote": "No person shall be deprived of his property save by authority of law"
+  },
+  {
+   "id": "3c8c37eb7f",
+   "topic": "executive",
+   "question": "The Vice-President is elected by:",
+   "options": [
+    "Elected MPs and MLAs",
+    "Rajya Sabha members only",
+    "Members of both Houses of Parliament",
+    "All citizens"
+   ],
+   "answer": 2,
+   "source": "A66",
+   "quote": "members of both Houses of Parliament"
+  },
+  {
+   "id": "1841eb8ad8",
+   "topic": "parliament",
+   "question": "Which of these disqualifies a person from being an MP?",
+   "options": [
+    "Having no university degree",
+    "Having served two terms",
+    "Being an undischarged insolvent",
+    "Being over 70"
+   ],
+   "answer": 2,
+   "source": "A102",
+   "quote": "undischarged insolvent"
+  },
+  {
+   "id": "ace893e8f2",
+   "topic": "institutions",
+   "question": "A Proclamation of Emergency lapses unless both Houses approve it within:",
+   "options": [
+    "Two months",
+    "Six months",
+    "One month",
+    "Fourteen days"
+   ],
+   "answer": 2,
+   "source": "A352",
+   "quote": "cease to operate at the expiration of one month"
+  },
+  {
+   "id": "281a26af8a",
+   "topic": "rights",
+   "question": "Which amendment removed property from the Fundamental Rights?",
+   "options": [
+    "44th Amendment",
+    "25th Amendment",
+    "24th Amendment",
+    "42nd Amendment"
+   ],
+   "answer": 0,
+   "source": "M44",
+   "quote": "made property a legal right instead of a Fundamental Right"
+  },
+  {
+   "id": "e8d7c8e3b0",
+   "topic": "executive",
+   "question": "Communicating Cabinet decisions to the President is a duty of:",
+   "options": [
+    "The Attorney-General",
+    "The Cabinet Secretary",
+    "The Prime Minister",
+    "The Speaker"
+   ],
+   "answer": 2,
+   "source": "A78",
+   "quote": "communicate to the President all decisions of the Council of Ministers"
+  },
+  {
+   "id": "1c0649d281",
+   "topic": "parliament",
+   "question": "Holding which of these disqualifies a person, unless Parliament has exempted it?",
+   "options": [
+    "An office of profit under the Union or a State government",
+    "A seat on a company board",
+    "A post in a political party",
+    "A university degree"
+   ],
+   "answer": 0,
+   "source": "A102",
+   "quote": "office of profit"
+  },
+  {
+   "id": "9638581f63",
+   "topic": "rights",
+   "question": "No religious instruction shall be provided in institutions that are:",
+   "options": [
+    "Receiving any private donation",
+    "Run by minorities",
+    "Recognised by the State",
+    "Wholly maintained out of State funds"
+   ],
+   "answer": 3,
+   "source": "A28",
+   "quote": "wholly maintained out of State funds"
+  },
+  {
+   "id": "a0bff1455c",
+   "topic": "institutions",
+   "question": "The official language of the Union is:",
+   "options": [
+    "Hindi in Devanagari script",
+    "English alone",
+    "All Eighth Schedule languages",
+    "Hindustani in either script"
+   ],
+   "answer": 0,
+   "source": "A343",
+   "quote": "Hindi in Devanagari script"
+  },
+  {
+   "id": "ae424444e9",
+   "topic": "judiciary",
+   "question": "Article 214 provides that there shall be:",
+   "options": [
+    "One High Court for every two States",
+    "A High Court for each State",
+    "A High Court only where Parliament decides",
+    "A High Court in every district"
+   ],
+   "answer": 1,
+   "source": "A214",
+   "quote": "High Court for each State"
+  },
+  {
+   "id": "b87d14ef2c",
+   "topic": "principles",
+   "question": "Which Article directs the State to provide free legal aid?",
+   "options": [
+    "Article 43A",
+    "Article 39A",
+    "Article 22",
+    "Article 38"
+   ],
+   "answer": 1,
+   "source": "A39A",
+   "quote": "free legal aid"
+  },
+  {
+   "id": "e281b1380f",
+   "topic": "rights",
+   "question": "Which Article guarantees the right to move the Supreme Court to enforce Fundamental Rights?",
+   "options": [
+    "Article 226",
+    "Article 32",
+    "Article 136",
+    "Article 143"
+   ],
+   "answer": 1,
+   "source": "A32",
+   "quote": "The right to move the Supreme Court by appropriate proceedings"
+  },
+  {
+   "id": "e33261040f",
+   "topic": "executive",
+   "question": "A person who has held office as President is:",
+   "options": [
+    "Eligible only after five years' gap",
+    "Eligible for re-election, subject to the Constitution",
+    "Eligible only if Parliament resolves so",
+    "Barred from a second term"
+   ],
+   "answer": 1,
+   "source": "A57",
+   "quote": "eligible for re-election"
+  },
+  {
+   "id": "17c621a581",
+   "topic": "executive",
+   "question": "The President may issue an Ordinance:",
+   "options": [
+    "Only when Parliament is dissolved",
+    "At any time, even during a joint session",
+    "Only during an Emergency",
+    "When both Houses of Parliament are not in session together"
+   ],
+   "answer": 3,
+   "source": "A123",
+   "quote": "except when both Houses of Parliament are in session"
+  },
+  {
+   "id": "ee350b403b",
+   "topic": "principles",
+   "question": "Directive Principles are:",
+   "options": [
+    "Not enforceable by any court, but fundamental in governance",
+    "Enforceable only in the Supreme Court",
+    "Binding only on the Union",
+    "Enforceable only in High Courts"
+   ],
+   "answer": 0,
+   "source": "A37",
+   "quote": "shall not be enforceable by any court"
+  },
+  {
+   "id": "a31e317272",
+   "topic": "principles",
+   "question": "Protection of the environment, forests and wildlife is directed by:",
+   "options": [
+    "Article 51",
+    "Article 47",
+    "Article 48A",
+    "Article 49"
+   ],
+   "answer": 2,
+   "source": "A48A",
+   "quote": "protect and improve the environment"
+  },
+  {
+   "id": "22072b194f",
+   "topic": "schedules",
+   "question": "Forms of oaths and affirmations are in the:",
+   "options": [
+    "Second Schedule",
+    "Tenth Schedule",
+    "Sixth Schedule",
+    "Third Schedule"
+   ],
+   "answer": 3,
+   "source": "S3",
+   "quote": "Form of oath of office for a Minister for the Union"
+  },
+  {
+   "id": "02a0f060c7",
+   "topic": "executive",
+   "question": "The President's pardoning power under Article 72 expressly extends to:",
+   "options": [
+    "Court martial sentences and death sentences",
+    "Only offences under State laws",
+    "Only contempt of Parliament",
+    "Only civil penalties"
+   ],
+   "answer": 0,
+   "source": "A72",
+   "quote": "where the sentence is a sentence of death"
+  },
+  {
+   "id": "e8d31efbca",
+   "topic": "executive",
+   "question": "The Attorney-General must be qualified to be appointed:",
+   "options": [
+    "A High Court judge",
+    "A member of the Rajya Sabha",
+    "A Supreme Court judge",
+    "A district judge"
+   ],
+   "answer": 2,
+   "source": "A76",
+   "quote": "qualified to be appointed a Judge of the Supreme Court"
+  },
+  {
+   "id": "462d7eb8b9",
+   "topic": "parliament",
+   "question": "Courts cannot question proceedings of Parliament on the ground of:",
+   "options": [
+    "Breach of the basic structure",
+    "Irregularity of procedure",
+    "Lack of legislative competence",
+    "Violation of Fundamental Rights"
+   ],
+   "answer": 1,
+   "source": "A122",
+   "quote": "on the ground of any alleged irregularity of procedure"
+  },
+  {
+   "id": "c4686f5994",
+   "topic": "federal",
+   "question": "Loans raised by the Government of India go into:",
+   "options": [
+    "The Consolidated Fund of India",
+    "The Contingency Fund",
+    "The Finance Commission's fund",
+    "The Public Account only"
+   ],
+   "answer": 0,
+   "source": "A266",
+   "quote": "all loans raised by that Government"
+  },
+  {
+   "id": "2dc93ddb7c",
+   "topic": "schedules",
+   "question": "Voting against a party direction is not disqualifying if the party condones it within:",
+   "options": [
+    "7 days",
+    "60 days",
+    "15 days",
+    "30 days"
+   ],
+   "answer": 2,
+   "source": "S10",
+   "quote": "within fifteen days"
+  },
+  {
+   "id": "c960b28a72",
+   "topic": "institutions",
+   "question": "Creating a new all-India service first needs a resolution of:",
+   "options": [
+    "The Lok Sabha, by a simple majority",
+    "The Rajya Sabha, by two-thirds of members present and voting",
+    "All State Assemblies",
+    "The Union Public Service Commission"
+   ],
+   "answer": 1,
+   "source": "A312",
+   "quote": "not less than two-thirds of the members present and voting"
+  },
+  {
+   "id": "9370f3f193",
+   "topic": "principles",
+   "question": "Under Article 51A, citizens must render national service:",
+   "options": [
+    "Only if in government service",
+    "When called upon to do so",
+    "Only during a financial emergency",
+    "For two years after school"
+   ],
+   "answer": 1,
+   "source": "A51A",
+   "quote": "defend the country and render national service when called upon"
+  },
+  {
+   "id": "a5db808d50",
+   "topic": "judiciary",
+   "question": "Administrative tribunals for service matters may be provided by Parliament under:",
+   "options": [
+    "Article 323B",
+    "Article 262",
+    "Article 323A",
+    "Article 312"
+   ],
+   "answer": 2,
+   "source": "A323A",
+   "quote": "administrative tribunals"
+  },
+  {
+   "id": "25add8fb84",
+   "topic": "rights",
+   "question": "Which Article guarantees equality of opportunity in public employment?",
+   "options": [
+    "Article 19",
+    "Article 14",
+    "Article 16",
+    "Article 17"
+   ],
+   "answer": 2,
+   "source": "A16",
+   "quote": "equality of opportunity for all citizens in matters relating to employment"
+  },
+  {
+   "id": "6817e04351",
+   "topic": "local",
+   "question": "State laws on co-operative societies are to be based on:",
+   "options": [
+    "Compulsory membership",
+    "Voluntary formation and democratic member-control",
+    "Profit for outside investors",
+    "State ownership"
+   ],
+   "answer": 1,
+   "source": "A243ZI",
+   "quote": "voluntary formation, democratic member-control"
+  },
+  {
+   "id": "f94a91f066",
+   "topic": "rights",
+   "question": "Which of these is NOT one of the writs named in Article 32?",
+   "options": [
+    "Mandamus",
+    "Certiorari",
+    "Quo warranto",
+    "Injunction"
+   ],
+   "answer": 3,
+   "source": "A32",
+   "quote": "habeas corpus, mandamus, prohibition, quo warranto and certiorari"
+  },
+  {
+   "id": "32bac69882",
+   "topic": "rights",
+   "question": "The protection against self-incrimination in Article 20(3) covers:",
+   "options": [
+    "Every witness in any case",
+    "Only citizens under arrest",
+    "A person accused of an offence",
+    "Only civil litigants"
+   ],
+   "answer": 2,
+   "source": "A20",
+   "quote": "compelled to be a witness against himself"
+  },
+  {
+   "id": "fc27446060",
+   "topic": "basics",
+   "question": "Which of these lists the words describing India in the Preamble, in their order?",
+   "options": [
+    "Sovereign, Secular, Socialist, Democratic, Republic",
+    "Sovereign, Democratic, Socialist, Secular, Republic",
+    "Socialist, Sovereign, Secular, Republic, Democratic",
+    "Sovereign, Socialist, Secular, Democratic, Republic"
+   ],
+   "answer": 3,
+   "source": "A0",
+   "quote": "SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC"
+  },
+  {
+   "id": "92839ca647",
+   "topic": "executive",
+   "question": "A presidential candidate must be qualified for election to:",
+   "options": [
+    "A State Assembly",
+    "The Rajya Sabha",
+    "The Lok Sabha",
+    "Any local body"
+   ],
+   "answer": 2,
+   "source": "A58",
+   "quote": "qualified for election as a member of the House of the People"
+  },
+  {
+   "id": "b21d3ee87c",
+   "topic": "principles",
+   "question": "Promoting the educational and economic interests of weaker sections, especially SCs and STs, is in:",
+   "options": [
+    "Article 46",
+    "Article 38",
+    "Article 41",
+    "Article 51"
+   ],
+   "answer": 0,
+   "source": "A46",
+   "quote": "Scheduled Castes and the Scheduled Tribes"
+  },
+  {
+   "id": "22177c8061",
+   "topic": "institutions",
+   "question": "The CAG's reports on Union accounts go to:",
+   "options": [
+    "The President, to be laid before Parliament",
+    "The Supreme Court",
+    "The Finance Minister alone",
+    "The Prime Minister's Office"
+   ],
+   "answer": 0,
+   "source": "A151",
+   "quote": "submitted to the President"
+  },
+  {
+   "id": "a028ec0287",
+   "topic": "rights",
+   "question": "The right to assemble under Article 19 is subject to being:",
+   "options": [
+    "Limited to fifty people",
+    "Registered with the police",
+    "Held only during daytime",
+    "Peaceable and without arms"
+   ],
+   "answer": 3,
+   "source": "A19",
+   "quote": "to assemble peaceably and without arms"
+  },
+  {
+   "id": "82272de0c1",
+   "topic": "rights",
+   "question": "Article 30 lets which minorities establish and administer educational institutions?",
+   "options": [
+    "Caste minorities",
+    "Linguistic minorities only",
+    "Religious minorities only",
+    "Religious and linguistic minorities"
+   ],
+   "answer": 3,
+   "source": "A30",
+   "quote": "All minorities, whether based on religion or language"
+  },
+  {
+   "id": "2a970489b1",
+   "topic": "parliament",
+   "question": "Who can dissolve the Lok Sabha?",
+   "options": [
+    "The President",
+    "The Speaker",
+    "The Prime Minister",
+    "The Chief Justice of India"
+   ],
+   "answer": 0,
+   "source": "A85",
+   "quote": "dissolve the House of the People"
+  },
+  {
+   "id": "25cbe87f50",
+   "topic": "principles",
+   "question": "The duty added by the 86th Amendment falls on:",
+   "options": [
+    "A parent or guardian, to give a child aged 6 to 14 opportunities for education",
+    "Every employer, to fund schools",
+    "Every child, to attend school",
+    "Every teacher, to teach for free"
+   ],
+   "answer": 0,
+   "source": "A51A",
+   "quote": "opportunities for education to his child or, as the case may be, ward between the age of six and fourteen years"
+  },
+  {
+   "id": "9e1eff2352",
+   "topic": "local",
+   "question": "A Panchayat's normal duration is:",
+   "options": [
+    "Four years",
+    "Five years",
+    "Six years",
+    "Three years"
+   ],
+   "answer": 1,
+   "source": "A243E",
+   "quote": "continue for five years"
+  },
+  {
+   "id": "461ba1a62e",
+   "topic": "judiciary",
+   "question": "District judges are appointed by:",
+   "options": [
+    "The Governor in consultation with the High Court",
+    "The President",
+    "The High Court alone",
+    "The State Public Service Commission alone"
+   ],
+   "answer": 0,
+   "source": "A233",
+   "quote": "made by the Governor of the State in consultation with the High Court"
+  },
+  {
+   "id": "cf62568ed3",
+   "topic": "parliament",
+   "question": "A constitutional amendment can be initiated:",
+   "options": [
+    "By any State Legislature",
+    "Only in the Lok Sabha",
+    "By the President alone",
+    "Only in Parliament, in either House"
+   ],
+   "answer": 3,
+   "source": "A368",
+   "quote": "only by the introduction of a Bill for the purpose in either House of Parliament"
+  },
+  {
+   "id": "766809e2f0",
+   "topic": "judiciary",
+   "question": "A person not already in government service needs how many years as an advocate or pleader to be a district judge?",
+   "options": [
+    "Seven",
+    "Three",
+    "Ten",
+    "Five"
+   ],
+   "answer": 0,
+   "source": "A233",
+   "quote": "not less than seven years an advocate"
+  },
+  {
+   "id": "82c4dc4849",
+   "topic": "schedules",
+   "question": "Which Schedule lists the States and Union territories?",
+   "options": [
+    "Second Schedule",
+    "First Schedule",
+    "Fourth Schedule",
+    "Fifth Schedule"
+   ],
+   "answer": 1,
+   "source": "S1",
+   "quote": "THE UNION TERRITORIES"
+  },
+  {
+   "id": "bd17937f4c",
+   "topic": "parliament",
+   "question": "Money is drawn from the Consolidated Fund to meet grants through:",
+   "options": [
+    "An Appropriation Bill",
+    "A vote of the Rajya Sabha",
+    "An executive notification",
+    "A Finance Commission order"
+   ],
+   "answer": 0,
+   "source": "A114",
+   "quote": "Consolidated Fund of India"
+  },
+  {
+   "id": "5a37fbf966",
+   "topic": "institutions",
+   "question": "Which Article provides for the National Commission for Scheduled Tribes?",
+   "options": [
+    "Article 338B",
+    "Article 338A",
+    "Article 338",
+    "Article 342"
+   ],
+   "answer": 1,
+   "source": "A338A",
+   "quote": "National Commission for the Scheduled Tribes"
+  },
+  {
+   "id": "c66548128f",
+   "topic": "judiciary",
+   "question": "Under Article 144, who must act in aid of the Supreme Court?",
+   "options": [
+    "Only High Courts",
+    "Only the police",
+    "Only Union officers",
+    "All civil and judicial authorities in India"
+   ],
+   "answer": 3,
+   "source": "A144",
+   "quote": "shall act in aid of the Supreme Court"
+  },
+  {
+   "id": "4fa591146b",
+   "topic": "institutions",
+   "question": "Which numerals are used for the Union's official purposes?",
+   "options": [
+    "The international form of Indian numerals",
+    "Devanagari numerals",
+    "Roman numerals",
+    "Arabic script numerals"
+   ],
+   "answer": 0,
+   "source": "A343",
+   "quote": "international form of Indian numerals"
+  },
+  {
+   "id": "8265375671",
+   "topic": "schedules",
+   "question": "Atomic energy falls under the:",
+   "options": [
+    "Concurrent List",
+    "State List",
+    "None; a residuary subject",
+    "Union List"
+   ],
+   "answer": 3,
+   "source": "S7",
+   "quote": "Atomic energy"
+  },
+  {
+   "id": "e93766c683",
+   "topic": "schedules",
+   "question": "Which amendment made forming co-operative societies a Fundamental Right?",
+   "options": [
+    "91st Amendment",
+    "101st Amendment",
+    "86th Amendment",
+    "97th Amendment"
+   ],
+   "answer": 3,
+   "source": "M97",
+   "quote": "Made forming co-operative societies a Fundamental Right"
+  },
+  {
+   "id": "b8b920bb5a",
+   "topic": "judiciary",
+   "question": "A Supreme Court judge holds office until the age of:",
+   "options": [
+    "60",
+    "65",
+    "70",
+    "62"
+   ],
+   "answer": 1,
+   "source": "A124",
+   "quote": "until he attains the age of sixty-five years"
+  },
+  {
+   "id": "1c997cb4c1",
+   "topic": "institutions",
+   "question": "Who adopts a State's official language or languages?",
+   "options": [
+    "The State Legislature, by law",
+    "Parliament",
+    "The Governor alone",
+    "The President"
+   ],
+   "answer": 0,
+   "source": "A345",
+   "quote": "any one or more of the languages in use in the State or Hindi"
+  },
+  {
+   "id": "a2c7791bf7",
+   "topic": "parliament",
+   "question": "Until Parliament provides otherwise, the quorum of a House of Parliament is:",
+   "options": [
+    "One-third of its members",
+    "Half its members",
+    "Fifty members",
+    "One-tenth of its members"
+   ],
+   "answer": 3,
+   "source": "A100",
+   "quote": "one-tenth of the total number of members"
+  },
+  {
+   "id": "4507dce55c",
+   "topic": "states",
+   "question": "Which of these States is listed in Article 168 as having two Houses?",
+   "options": [
+    "West Bengal",
+    "Gujarat",
+    "Kerala",
+    "Bihar"
+   ],
+   "answer": 3,
+   "source": "A168",
+   "quote": "two Houses"
+  },
+  {
+   "id": "ff04bc89b5",
+   "topic": "executive",
+   "question": "Disputes about the election of the President or Vice-President are decided by:",
+   "options": [
+    "Parliament",
+    "The Supreme Court",
+    "Any High Court",
+    "The Election Commission"
+   ],
+   "answer": 1,
+   "source": "A71",
+   "quote": "shall be inquired into and decided by the Supreme Court"
+  },
+  {
+   "id": "718c5c4f75",
+   "topic": "schedules",
+   "question": "Police is a subject on the:",
+   "options": [
+    "Twelfth Schedule only",
+    "Concurrent List",
+    "Union List",
+    "State List"
+   ],
+   "answer": 3,
+   "source": "S7",
+   "quote": "Police (including railway and village police)"
+  },
+  {
+   "id": "5131749736",
+   "topic": "federal",
+   "question": "A law made by Parliament is not invalid merely because it:",
+   "options": [
+    "Violates a Fundamental Right",
+    "Operates outside India",
+    "Was not passed by both Houses",
+    "Is on a State List subject in normal times"
+   ],
+   "answer": 1,
+   "source": "A245",
+   "quote": "extra-territorial operation"
+  },
+  {
+   "id": "edaaf1f8c1",
+   "topic": "federal",
+   "question": "Article 262 lets Parliament provide for adjudication of disputes about:",
+   "options": [
+    "State boundaries",
+    "Sharing of High Courts",
+    "Inter-State trade taxes",
+    "Waters of inter-State rivers"
+   ],
+   "answer": 3,
+   "source": "A262",
+   "quote": "inter-State river"
+  },
+  {
+   "id": "be22055114",
+   "topic": "parliament",
+   "question": "Questions of an MP's disqualification under Article 102(1) are decided by the President after:",
+   "options": [
+    "Consulting the Chief Justice",
+    "The Speaker's report",
+    "Obtaining the Election Commission's opinion",
+    "A vote of the House"
+   ],
+   "answer": 2,
+   "source": "A103",
+   "quote": "referred for the decision of the President"
+  },
+  {
+   "id": "0b2a404387",
+   "topic": "states",
+   "question": "A Governor's pardoning power covers offences under laws on matters:",
+   "options": [
+    "Within the State's executive power",
+    "Of any kind anywhere in India",
+    "Within the Union's executive power",
+    "Tried by court martial"
+   ],
+   "answer": 0,
+   "source": "A161",
+   "quote": "offence against any law relating to a matter to which the executive power of the State extends"
+  },
+  {
+   "id": "baabe53b10",
+   "topic": "rights",
+   "question": "An arrested person must be produced before a magistrate within:",
+   "options": [
+    "72 hours",
+    "24 hours, excluding travel time",
+    "48 hours, including travel time",
+    "12 hours"
+   ],
+   "answer": 1,
+   "source": "A22",
+   "quote": "within a period of twenty-four hours of such arrest"
+  },
+  {
+   "id": "ad986b2d0c",
+   "topic": "rights",
+   "question": "Article 15(3) permits the State to make special provision for:",
+   "options": [
+    "Women and children",
+    "Farmers and workers",
+    "Linguistic majorities",
+    "Senior citizens and veterans"
+   ],
+   "answer": 0,
+   "source": "A15",
+   "quote": "special provision for women and children"
+  },
+  {
+   "id": "3c831cb2ae",
+   "topic": "parliament",
+   "question": "What the Constitution calls the 'annual financial statement' is commonly known as:",
+   "options": [
+    "The audit report",
+    "The Economic Survey",
+    "The Appropriation Act",
+    "The Budget"
+   ],
+   "answer": 3,
+   "source": "A112",
+   "quote": "annual financial statement"
+  },
+  {
+   "id": "4df9c159e7",
+   "topic": "principles",
+   "question": "Fundamental Duties were added by which amendment?",
+   "options": [
+    "42nd Amendment",
+    "44th Amendment",
+    "1st Amendment",
+    "73rd Amendment"
+   ],
+   "answer": 0,
+   "source": "M42",
+   "quote": "created Fundamental Duties"
+  },
+  {
+   "id": "62a0836c93",
+   "topic": "parliament",
+   "question": "The gap between two sessions of Parliament cannot be as long as:",
+   "options": [
+    "Six months",
+    "Nine months",
+    "One year",
+    "Three months"
+   ],
+   "answer": 0,
+   "source": "A85",
+   "quote": "six months shall not intervene"
+  },
+  {
+   "id": "14d8388564",
+   "topic": "federal",
+   "question": "Parliament may legislate on a State List matter in the national interest after a resolution of:",
+   "options": [
+    "A joint sitting, by two-thirds of all members",
+    "Half the State Assemblies",
+    "The Lok Sabha, by a simple majority",
+    "The Rajya Sabha, by two-thirds of members present and voting"
+   ],
+   "answer": 3,
+   "source": "A249",
+   "quote": "not less than two-thirds of the members present and voting"
+  },
+  {
+   "id": "70c2217274",
+   "topic": "principles",
+   "question": "Separation of the judiciary from the executive is directed by:",
+   "options": [
+    "Article 39A",
+    "Article 49",
+    "Article 50",
+    "Article 121"
+   ],
+   "answer": 2,
+   "source": "A50",
+   "quote": "separate the judiciary from the executive"
+  },
+  {
+   "id": "a3c56c25ca",
+   "topic": "parliament",
+   "question": "The Deputy Chairman of the Rajya Sabha is:",
+   "options": [
+    "Nominated by the President",
+    "Chosen by the House from among its members",
+    "Appointed by the Vice-President",
+    "Elected by both Houses"
+   ],
+   "answer": 1,
+   "source": "A89",
+   "quote": "choose a member of the Council to be Deputy Chairman"
+  },
+  {
+   "id": "f390a38d8e",
+   "topic": "rights",
+   "question": "Article 27 protects a person from:",
+   "options": [
+    "Donating to any charity",
+    "Paying any tax to a secular State",
+    "Paying fees at religious places",
+    "Paying taxes specifically meant to promote a particular religion"
+   ],
+   "answer": 3,
+   "source": "A27",
+   "quote": "No person shall be compelled to pay any taxes"
+  },
+  {
+   "id": "b312d1c3c2",
+   "topic": "principles",
+   "question": "Article 45 now asks the State to provide:",
+   "options": [
+    "Midday meals in all schools",
+    "Early childhood care and education up to age six",
+    "Free education up to age fourteen",
+    "Free higher education"
+   ],
+   "answer": 1,
+   "source": "A45",
+   "quote": "early childhood care and education for all children until they complete the age of six years"
+  },
+  {
+   "id": "2523b3ba30",
+   "topic": "schedules",
+   "question": "Marriage and divorce are on which List?",
+   "options": [
+    "State List",
+    "Union List",
+    "None; a residuary subject",
+    "Concurrent List"
+   ],
+   "answer": 3,
+   "source": "S7",
+   "quote": "Marriage and divorce"
+  },
+  {
+   "id": "f7b05b6b66",
+   "topic": "schedules",
+   "question": "Railways are on which List?",
+   "options": [
+    "Concurrent List",
+    "None; a residuary subject",
+    "State List",
+    "Union List"
+   ],
+   "answer": 3,
+   "source": "S7",
+   "quote": "22. Railways."
+  },
+  {
+   "id": "50c8a2ad53",
+   "topic": "local",
+   "question": "At least what share of directly elected Panchayat seats is reserved for women?",
+   "options": [
+    "One-third",
+    "Half",
+    "One-fifth",
+    "One-fourth"
+   ],
+   "answer": 0,
+   "source": "A243D",
+   "quote": "Not less than one-third"
+  },
+  {
+   "id": "9582ab0552",
+   "topic": "parliament",
+   "question": "The Speaker of the Lok Sabha resigns by writing to:",
+   "options": [
+    "The Deputy Speaker",
+    "The Prime Minister",
+    "The Vice-President",
+    "The President"
+   ],
+   "answer": 0,
+   "source": "A94",
+   "quote": "if such member is the Speaker, to the Deputy Speaker"
+  },
+  {
+   "id": "ed485624d2",
+   "topic": "principles",
+   "question": "Article 49 obliges the State to protect:",
+   "options": [
+    "Tribal customs",
+    "Monuments and objects of national importance",
+    "Sacred groves",
+    "Endangered languages"
+   ],
+   "answer": 1,
+   "source": "A49",
+   "quote": "artistic or historic interest"
+  },
+  {
+   "id": "2a70f054f2",
+   "topic": "executive",
+   "question": "The President's term of office is:",
+   "options": [
+    "Five years",
+    "Six years",
+    "During the pleasure of Parliament",
+    "Four years"
+   ],
+   "answer": 0,
+   "source": "A56",
+   "quote": "a term of five years"
+  },
+  {
+   "id": "3a6f8be772",
+   "topic": "local",
+   "question": "Which amendment gave Panchayats constitutional status?",
+   "options": [
+    "73rd Amendment",
+    "64th Amendment",
+    "69th Amendment",
+    "74th Amendment"
+   ],
+   "answer": 0,
+   "source": "M73",
+   "quote": "Gave panchayats constitutional status"
+  },
+  {
+   "id": "1e25ef425b",
+   "topic": "executive",
+   "question": "Article 361 protects the President and Governors from:",
+   "options": [
+    "Answering to any court for performing their duties",
+    "Elections",
+    "Impeachment",
+    "Taxation"
+   ],
+   "answer": 0,
+   "source": "A361",
+   "quote": "shall not be answerable to any court for the exercise and performance of the powers"
+  },
+  {
+   "id": "0e8f46aaee",
+   "topic": "schedules",
+   "question": "The Ninth Schedule was first used to protect:",
+   "options": [
+    "Banking laws",
+    "Election laws",
+    "Land reform laws",
+    "Press laws"
+   ],
+   "answer": 2,
+   "source": "S9",
+   "quote": "The Bihar Land Reforms Act, 1950"
+  },
+  {
+   "id": "6b5847c7a0",
+   "topic": "basics",
+   "question": "In the Preamble, 'thought, expression, belief, faith and worship' follow which ideal?",
+   "options": [
+    "Fraternity",
+    "Equality",
+    "Justice",
+    "Liberty"
+   ],
+   "answer": 3,
+   "source": "A0",
+   "quote": "LIBERTY of thought, expression, belief, faith and worship"
+  },
+  {
+   "id": "8284dba266",
+   "topic": "institutions",
+   "question": "Two or more States may:",
+   "options": [
+    "Share a Governor's Commission only during Emergency",
+    "Appoint members of UPSC",
+    "Abolish their Commissions without replacement",
+    "Agree to have one Public Service Commission for the group"
+   ],
+   "answer": 3,
+   "source": "A315",
+   "quote": "Public Service Commission for the Union and a Public Service Commission for each State"
+  },
+  {
+   "id": "b57fccbdf3",
+   "topic": "basics",
+   "question": "How does Article 1 describe India?",
+   "options": [
+    "A Federation of States",
+    "A Unitary Republic",
+    "A Confederation of States",
+    "A Union of States"
+   ],
+   "answer": 3,
+   "source": "A1",
+   "quote": "India, that is Bharat, shall be a Union of States"
+  },
+  {
+   "id": "44358cb10f",
+   "topic": "federal",
+   "question": "GST was introduced by which amendment?",
+   "options": [
+    "102nd Amendment",
+    "99th Amendment",
+    "101st Amendment",
+    "97th Amendment"
+   ],
+   "answer": 2,
+   "source": "M101",
+   "quote": "Introduced GST and created the GST Council"
+  },
+  {
+   "id": "1b75e81c8b",
+   "topic": "states",
+   "question": "Which amendment gave Delhi a Legislative Assembly?",
+   "options": [
+    "61st Amendment",
+    "74th Amendment",
+    "69th Amendment",
+    "73rd Amendment"
+   ],
+   "answer": 2,
+   "source": "M69",
+   "quote": "Named Delhi the National Capital Territory and gave it an Assembly"
+  },
+  {
+   "id": "5434c4bf85",
+   "topic": "states",
+   "question": "Union territories are generally administered by:",
+   "options": [
+    "The Home Secretary in their own name",
+    "Parliament's committees",
+    "The nearest Chief Minister",
+    "The President through an administrator"
+   ],
+   "answer": 3,
+   "source": "A239",
+   "quote": "administered by the President"
+  },
+  {
+   "id": "a29a92b7cb",
+   "topic": "parliament",
+   "question": "Expenditure charged on the Consolidated Fund of India is:",
+   "options": [
+    "Not voted on, though it may be discussed",
+    "Voted on by the Lok Sabha only",
+    "Neither discussed nor disclosed",
+    "Voted on in a joint sitting"
+   ],
+   "answer": 0,
+   "source": "A113",
+   "quote": "shall not be submitted to the vote of Parliament"
+  },
+  {
+   "id": "ee721fb052",
+   "topic": "judiciary",
+   "question": "Control over district and subordinate courts is vested in:",
+   "options": [
+    "The Supreme Court",
+    "The Governor",
+    "The High Court",
+    "The State Law Department"
+   ],
+   "answer": 2,
+   "source": "A235",
+   "quote": "vested in the High Court"
+  },
+  {
+   "id": "758b5f41b9",
+   "topic": "states",
+   "question": "The Council of Ministers that advises the Governor is headed by:",
+   "options": [
+    "The Chief Secretary",
+    "The Governor",
+    "The Chief Minister",
+    "The Speaker"
+   ],
+   "answer": 2,
+   "source": "A163",
+   "quote": "with the Chief Minister at the head"
+  },
+  {
+   "id": "68fd9695f4",
+   "topic": "basics",
+   "question": "Which amendment added 'socialist', 'secular' and 'integrity' to the Preamble?",
+   "options": [
+    "44th Amendment",
+    "1st Amendment",
+    "24th Amendment",
+    "42nd Amendment"
+   ],
+   "answer": 3,
+   "source": "M42",
+   "quote": "Added \"socialist\", \"secular\" and \"integrity\" to the Preamble"
+  },
+  {
+   "id": "a51e399cb3",
+   "topic": "institutions",
+   "question": "A duty of the Union and State Public Service Commissions is to:",
+   "options": [
+    "Conduct elections",
+    "Fix judges' pay",
+    "Audit government accounts",
+    "Conduct examinations for appointments to services"
+   ],
+   "answer": 3,
+   "source": "A320",
+   "quote": "conduct examinations for appointments to the services"
+  },
+  {
+   "id": "58ddeed5ab",
+   "topic": "rights",
+   "question": "The freedoms in Article 19 are available to:",
+   "options": [
+    "Citizens only",
+    "Registered voters only",
+    "Citizens and foreign residents",
+    "All persons"
+   ],
+   "answer": 0,
+   "source": "A19",
+   "quote": "All citizens shall have the right"
+  },
+  {
+   "id": "adca3b67b4",
+   "topic": "states",
+   "question": "Whose duty is it to tell the Governor the decisions of the State Council of Ministers?",
+   "options": [
+    "The Chief Minister",
+    "The Speaker",
+    "The Advocate-General",
+    "The Chief Secretary"
+   ],
+   "answer": 0,
+   "source": "A167",
+   "quote": "communicate to the Governor of the State all decisions of the Council of Ministers"
+  },
+  {
+   "id": "a19463378a",
+   "topic": "rights",
+   "question": "Article 20(1) protects a person against:",
+   "options": [
+    "Conviction under a law made after the act",
+    "Arrest without a warrant",
+    "Detention beyond 24 hours",
+    "Trial without a lawyer"
+   ],
+   "answer": 0,
+   "source": "A20",
+   "quote": "except for violation of a law in force at the time of the commission"
+  },
+  {
+   "id": "d08cc1d8d8",
+   "topic": "states",
+   "question": "Under Article 170, a Legislative Assembly ordinarily has no fewer than how many members?",
+   "options": [
+    "60",
+    "40",
+    "30",
+    "100"
+   ],
+   "answer": 0,
+   "source": "A170",
+   "quote": "not less than sixty"
+  },
+  {
+   "id": "22794bf999",
+   "topic": "principles",
+   "question": "Workers' participation in management is the subject of:",
+   "options": [
+    "Article 41",
+    "Article 43B",
+    "Article 42",
+    "Article 43A"
+   ],
+   "answer": 3,
+   "source": "A43A",
+   "quote": "participation of workers in the management"
+  },
+  {
+   "id": "bebbc5a349",
+   "topic": "parliament",
+   "question": "Which is true of the Rajya Sabha?",
+   "options": [
+    "It is dissolved every six years",
+    "It is not dissolved; about a third of members retire every two years",
+    "It is dissolved along with the Lok Sabha",
+    "Half its members retire every year"
+   ],
+   "answer": 1,
+   "source": "A83",
+   "quote": "shall not be subject to dissolution"
+  },
+  {
+   "id": "07b8ceeb49",
+   "topic": "judiciary",
+   "question": "Who may establish a common High Court for two or more States?",
+   "options": [
+    "The Governors jointly",
+    "Parliament, by law",
+    "The President by Ordinance only",
+    "The Chief Justice of India"
+   ],
+   "answer": 1,
+   "source": "A231",
+   "quote": "common High Court for two or more States"
+  },
+  {
+   "id": "92ad741abc",
+   "topic": "schedules",
+   "question": "The anti-defection provisions are in the:",
+   "options": [
+    "Tenth Schedule",
+    "Third Schedule",
+    "Twelfth Schedule",
+    "Ninth Schedule"
+   ],
+   "answer": 0,
+   "source": "S10",
+   "quote": "Disqualification on ground of defection"
+  },
+  {
+   "id": "f868d56bb6",
+   "topic": "institutions",
+   "question": "A Public Service Commission member is removed for misbehaviour after an inquiry by:",
+   "options": [
+    "The Supreme Court",
+    "A committee of Parliament",
+    "A High Court",
+    "The Central Vigilance Commission"
+   ],
+   "answer": 0,
+   "source": "A317",
+   "quote": "after the Supreme Court, on reference being made to it by the President"
+  },
+  {
+   "id": "e6756fca38",
+   "topic": "rights",
+   "question": "Article 14 guarantees equality before law to:",
+   "options": [
+    "Voters only",
+    "Any person",
+    "Citizens only",
+    "Members of backward classes only"
+   ],
+   "answer": 1,
+   "source": "A14",
+   "quote": "equality before the law or the equal protection of the laws"
+  },
+  {
+   "id": "f97c0d0563",
+   "topic": "judiciary",
+   "question": "As a court of record, the Supreme Court has power to:",
+   "options": [
+    "Appoint High Court staff",
+    "Make laws",
+    "Issue Ordinances",
+    "Punish for contempt of itself"
+   ],
+   "answer": 3,
+   "source": "A129",
+   "quote": "court of record"
+  },
+  {
+   "id": "04007bd981",
+   "topic": "basics",
+   "question": "Which amendment made Sikkim a full State?",
+   "options": [
+    "39th Amendment",
+    "35th Amendment",
+    "36th Amendment",
+    "7th Amendment"
+   ],
+   "answer": 2,
+   "source": "M36",
+   "quote": "Made Sikkim a full State of India"
+  },
+  {
+   "id": "f93a407229",
+   "topic": "judiciary",
+   "question": "Compared with Article 32, a High Court's writ power under Article 226 is:",
+   "options": [
+    "Narrower, as it covers only State laws",
+    "Available only during Emergencies",
+    "The same in every way",
+    "Wider, as it covers Fundamental Rights and any other purpose"
+   ],
+   "answer": 3,
+   "source": "A226",
+   "quote": "for the enforcement of any of the rights conferred by Part III and for any other purpose"
+  },
+  {
+   "id": "bea2035ddc",
+   "topic": "principles",
+   "question": "Which Article asks the State to minimise inequalities in income?",
+   "options": [
+    "Article 47",
+    "Article 43",
+    "Article 38",
+    "Article 39A"
+   ],
+   "answer": 2,
+   "source": "A38",
+   "quote": "minimise the inequalities in income"
+  },
+  {
+   "id": "5e0804c224",
+   "topic": "basics",
+   "question": "Under Article 1, which of these is part of the territory of India?",
+   "options": [
+    "Any country in a treaty with India",
+    "Territories of the States, the Union territories and territories that may be acquired",
+    "Only the territories of the States",
+    "Only the States and the Union territories as they were in 1950"
+   ],
+   "answer": 1,
+   "source": "A1",
+   "quote": "such other territories as may be acquired"
+  },
+  {
+   "id": "3bf51351ec",
+   "topic": "principles",
+   "question": "Which directive asks the Union to promote the spread of Hindi?",
+   "options": [
+    "Article 350",
+    "Article 344",
+    "Article 343",
+    "Article 351"
+   ],
+   "answer": 3,
+   "source": "A351",
+   "quote": "promote the spread of the Hindi language"
+  },
+  {
+   "id": "ff049ae0e7",
+   "topic": "executive",
+   "question": "The Vice-President is ex officio Chairman of:",
+   "options": [
+    "The Inter-State Council",
+    "The Finance Commission",
+    "The Lok Sabha",
+    "The Rajya Sabha"
+   ],
+   "answer": 3,
+   "source": "A64",
+   "quote": "ex officio Chairman of the Council of the States"
+  },
+  {
+   "id": "3dc909c0aa",
+   "topic": "parliament",
+   "question": "The President's special address to both Houses is given at the first session after each general election and:",
+   "options": [
+    "Once in five years",
+    "At the first session of each year",
+    "At every session",
+    "Before every Budget vote"
+   ],
+   "answer": 1,
+   "source": "A87",
+   "quote": "the first session after each general election"
+  },
+  {
+   "id": "dc72c4459f",
+   "topic": "local",
+   "question": "The Gram Sabha's powers and functions are set by:",
+   "options": [
+    "Parliament's law",
+    "State law",
+    "The District Collector",
+    "The Panchayat President"
+   ],
+   "answer": 1,
+   "source": "A243A",
+   "quote": "as the Legislature of a State may, by law, provide"
+  },
+  {
+   "id": "ad674a7d36",
+   "topic": "schedules",
+   "question": "Banking is a subject on the:",
+   "options": [
+    "State List",
+    "Union List",
+    "None; a residuary subject",
+    "Concurrent List"
+   ],
+   "answer": 1,
+   "source": "S7",
+   "quote": "Banking."
+  },
+  {
+   "id": "f6889ed309",
+   "topic": "rights",
+   "question": "For Article 13, which of these counts as 'law'?",
+   "options": [
+    "Only an Act of Parliament",
+    "A political party's manifesto",
+    "A custom or usage having the force of law",
+    "Only Acts of Parliament and State Legislatures"
+   ],
+   "answer": 2,
+   "source": "A13",
+   "quote": "Ordinance, order, bye-law, rule, regulation, notification, custom or usage"
+  },
+  {
+   "id": "3c463e6905",
+   "topic": "parliament",
+   "question": "If there is a question whether a Bill is a Money Bill, the final decision rests with:",
+   "options": [
+    "The Speaker of the Lok Sabha",
+    "The Finance Minister",
+    "The President",
+    "The Chairman of the Rajya Sabha"
+   ],
+   "answer": 0,
+   "source": "A110",
+   "quote": "decision of the Speaker of the House of the People thereon shall be final"
+  },
+  {
+   "id": "0ea6f156bc",
+   "topic": "states",
+   "question": "A Governor holds office:",
+   "options": [
+    "During the pleasure of the Chief Minister",
+    "Until removed by impeachment",
+    "For life",
+    "During the pleasure of the President"
+   ],
+   "answer": 3,
+   "source": "A156",
+   "quote": "during the pleasure of the President"
+  },
+  {
+   "id": "a4e5a8855b",
+   "topic": "rights",
+   "question": "Who may decide how far Fundamental Rights apply to members of the Armed Forces?",
+   "options": [
+    "The Supreme Court",
+    "State Legislatures",
+    "The Chief of Defence Staff",
+    "Parliament, by law"
+   ],
+   "answer": 3,
+   "source": "A33",
+   "quote": "members of the Armed Forces"
+  },
+  {
+   "id": "a19c8c6edb",
+   "topic": "rights",
+   "question": "Who prescribes punishment for offences declared by Part III?",
+   "options": [
+    "Parliament alone",
+    "State Legislatures alone",
+    "Both Parliament and State Legislatures",
+    "The High Courts"
+   ],
+   "answer": 0,
+   "source": "A35",
+   "quote": "Parliament shall have, and the Legislature of a State shall not have, power to make laws"
+  },
+  {
+   "id": "aefac4d50a",
+   "topic": "executive",
+   "question": "Who holds the supreme command of the Defence Forces?",
+   "options": [
+    "The President",
+    "The Prime Minister",
+    "The Chief of Defence Staff",
+    "The Defence Minister"
+   ],
+   "answer": 0,
+   "source": "A53",
+   "quote": "supreme command of the Defence Forces"
+  },
+  {
+   "id": "79e839a428",
+   "topic": "parliament",
+   "question": "A State's Rajya Sabha members are elected by:",
+   "options": [
+    "All its voters",
+    "Its Lok Sabha members",
+    "Its Legislative Council",
+    "Elected members of its Legislative Assembly"
+   ],
+   "answer": 3,
+   "source": "A80",
+   "quote": "elected by the elected members of the Legislative Assembly of the State"
+  },
+  {
+   "id": "f0d194f86e",
+   "topic": "institutions",
+   "question": "Under Article 329, the validity of a delimitation law:",
+   "options": [
+    "Cannot be questioned in any court",
+    "Is reviewed by the Election Commission",
+    "Needs a High Court certificate",
+    "Can be challenged in any district court"
+   ],
+   "answer": 0,
+   "source": "A329",
+   "quote": "shall not be called in question in any court"
+  },
+  {
+   "id": "482bb7435e",
+   "topic": "judiciary",
+   "question": "Who appoints an acting Chief Justice of India?",
+   "options": [
+    "The senior-most judge",
+    "Parliament",
+    "The Prime Minister",
+    "The President"
+   ],
+   "answer": 3,
+   "source": "A126",
+   "quote": "Chief Justice of India is vacant"
+  },
+  {
+   "id": "8a5b68c754",
+   "topic": "schedules",
+   "question": "The 105th Amendment:",
+   "options": [
+    "Restored States' power to identify their own backward classes",
+    "Created a 10 per cent EWS quota",
+    "Extended SC and ST seat reservation",
+    "Abolished the Legislative Councils"
+   ],
+   "answer": 0,
+   "source": "M105",
+   "quote": "Restored States' power to identify their own backward classes"
+  },
+  {
+   "id": "5fb0f9edcc",
+   "topic": "executive",
+   "question": "The Union Council of Ministers cannot exceed what share of the Lok Sabha's strength?",
+   "options": [
+    "12 per cent",
+    "10 per cent",
+    "20 per cent",
+    "15 per cent"
+   ],
+   "answer": 3,
+   "source": "A75",
+   "quote": "shall not exceed fifteen per cent. of the total number of members of the House of the People"
+  },
+  {
+   "id": "24b21ba63f",
+   "topic": "judiciary",
+   "question": "Who, with the President's approval, may appoint another seat for the Supreme Court?",
+   "options": [
+    "The Union Cabinet",
+    "The Chief Justice of India",
+    "The Law Minister",
+    "Parliament"
+   ],
+   "answer": 1,
+   "source": "A130",
+   "quote": "shall sit in Delhi or in such other place or places"
+  },
+  {
+   "id": "cfada39697",
+   "topic": "local",
+   "question": "Which body is for a larger urban area?",
+   "options": [
+    "Zila Parishad",
+    "Municipal Council",
+    "Municipal Corporation",
+    "Nagar Panchayat"
+   ],
+   "answer": 2,
+   "source": "A243Q",
+   "quote": "Municipal Corporation for a larger urban area"
+  },
+  {
+   "id": "2d36ac1b1a",
+   "topic": "principles",
+   "question": "Article 48 deals with:",
+   "options": [
+    "Organising agriculture and animal husbandry",
+    "Nutrition and public health",
+    "Forests and wildlife",
+    "Protection of monuments"
+   ],
+   "answer": 0,
+   "source": "A48",
+   "quote": "prohibiting the slaughter, of cows and calves"
+  },
+  {
+   "id": "06dde62643",
+   "topic": "federal",
+   "question": "Parliament may make law on any subject to:",
+   "options": [
+    "Raise State taxes",
+    "Implement an international treaty or agreement",
+    "Change a court's ruling on facts",
+    "Extend its own term"
+   ],
+   "answer": 1,
+   "source": "A253",
+   "quote": "implementing any treaty, agreement or convention"
+  },
+  {
+   "id": "08d86a4f6e",
+   "topic": "basics",
+   "question": "The Preamble speaks of equality of what?",
+   "options": [
+    "Rights and duties",
+    "Status and opportunity",
+    "Caste and creed",
+    "Income and wealth"
+   ],
+   "answer": 1,
+   "source": "A0",
+   "quote": "EQUALITY of status and of opportunity"
+  },
+  {
+   "id": "a3ff9c206f",
+   "topic": "local",
+   "question": "The Twelfth Schedule lists matters for:",
+   "options": [
+    "Panchayats",
+    "Union territories",
+    "Tribal Areas",
+    "Municipalities"
+   ],
+   "answer": 3,
+   "source": "S12",
+   "quote": "Urban planning including town planning"
+  },
+  {
+   "id": "3d1868029a",
+   "topic": "federal",
+   "question": "When a State law on a Concurrent subject conflicts with a Union law, generally:",
+   "options": [
+    "The Union law prevails, subject to the presidential-assent exception",
+    "The newer law always prevails",
+    "Both are void",
+    "The State law prevails"
+   ],
+   "answer": 0,
+   "source": "A254",
+   "quote": "repugnant"
+  },
+  {
+   "id": "80493363ce",
+   "topic": "rights",
+   "question": "Freedom of religion under Article 25 is subject to:",
+   "options": [
+    "Public order, morality and health",
+    "National security only",
+    "The consent of the State Legislature",
+    "Nothing at all"
+   ],
+   "answer": 0,
+   "source": "A25",
+   "quote": "Subject to public order, morality and health"
+  },
+  {
+   "id": "c3a78e1131",
+   "topic": "executive",
+   "question": "The Vice-President is elected using:",
+   "options": [
+    "First past the post by open ballot",
+    "Voice vote",
+    "Two-round voting",
+    "The single transferable vote by secret ballot"
+   ],
+   "answer": 3,
+   "source": "A66",
+   "quote": "single transferable vote and the voting at such election shall be by secret ballot"
+  },
+  {
+   "id": "c9a70089e5",
+   "topic": "rights",
+   "question": "Which amendment added further reasonable restrictions on free speech and created the Ninth Schedule?",
+   "options": [
+    "4th Amendment",
+    "1st Amendment",
+    "16th Amendment",
+    "44th Amendment"
+   ],
+   "answer": 1,
+   "source": "M1",
+   "quote": "Allowed reasonable restrictions on free speech"
+  },
+  {
+   "id": "ec90c758d0",
+   "topic": "schedules",
+   "question": "Which amendment raised the elected strength of the Lok Sabha from 525 to 545?",
+   "options": [
+    "7th Amendment",
+    "42nd Amendment",
+    "61st Amendment",
+    "31st Amendment"
+   ],
+   "answer": 3,
+   "source": "M31",
+   "quote": "from 525 to 545"
+  },
+  {
+   "id": "3c1a39699d",
+   "topic": "executive",
+   "question": "How many days' notice is needed to move an impeachment resolution against the President?",
+   "options": [
+    "14 days",
+    "7 days",
+    "21 days",
+    "30 days"
+   ],
+   "answer": 0,
+   "source": "A61",
+   "quote": "fourteen days' notice"
+  },
+  {
+   "id": "a8514c046b",
+   "topic": "federal",
+   "question": "The Contingency Fund of India is meant for:",
+   "options": [
+    "Unforeseen expenditure pending Parliament's authorisation",
+    "Election expenses",
+    "Paying judges' salaries",
+    "Repaying foreign loans"
+   ],
+   "answer": 0,
+   "source": "A267",
+   "quote": "unforeseen expenditure"
+  },
+  {
+   "id": "26321b8891",
+   "topic": "institutions",
+   "question": "Which amendment lowered the voting age from 21 to 18?",
+   "options": [
+    "61st Amendment",
+    "52nd Amendment",
+    "69th Amendment",
+    "42nd Amendment"
+   ],
+   "answer": 0,
+   "source": "M61",
+   "quote": "Lowered the voting age"
+  },
+  {
+   "id": "99ea04271f",
+   "topic": "principles",
+   "question": "Maternity relief is mentioned in which Article?",
+   "options": [
+    "Article 47",
+    "Article 39",
+    "Article 42",
+    "Article 45"
+   ],
+   "answer": 2,
+   "source": "A42",
+   "quote": "just and humane conditions of work and for maternity relief"
+  },
+  {
+   "id": "0813650cb1",
+   "topic": "rights",
+   "question": "Under Article 23(2), the State may still:",
+   "options": [
+    "Permit bonded labour for debts",
+    "Use forced labour in private factories",
+    "Require begar from scheduled communities",
+    "Impose compulsory service for public purposes without discrimination on certain grounds"
+   ],
+   "answer": 3,
+   "source": "A23",
+   "quote": "imposing compulsory service for public purposes"
+  },
+  {
+   "id": "f0882f9f18",
+   "topic": "rights",
+   "question": "Which three does Article 25(1) protect regarding religion?",
+   "options": [
+    "Practise, administer and own",
+    "Believe, teach and tax",
+    "Preach, convert and fund",
+    "Profess, practise and propagate"
+   ],
+   "answer": 3,
+   "source": "A25",
+   "quote": "freely to profess, practice and propagate religion"
+  },
+  {
+   "id": "34d185cfff",
+   "topic": "parliament",
+   "question": "An MP is not liable to court proceedings for:",
+   "options": [
+    "Offences committed during a session",
+    "Anything said or any vote given in Parliament",
+    "Speeches at election rallies",
+    "Any act committed anywhere"
+   ],
+   "answer": 1,
+   "source": "A105",
+   "quote": "freedom of speech in Parliament"
+  },
+  {
+   "id": "f32c1b168c",
+   "topic": "states",
+   "question": "When a State Bill is presented to the Governor, which is one of the options named in Article 200?",
+   "options": [
+    "Rewrite it",
+    "Reserve it for the President's consideration",
+    "Refer it to a referendum",
+    "Send it to the Rajya Sabha"
+   ],
+   "answer": 1,
+   "source": "A200",
+   "quote": "reserves the Bill for the consideration of the President"
+  },
+  {
+   "id": "463af16215",
+   "topic": "executive",
+   "question": "The minimum age to be elected President is:",
+   "options": [
+    "30 years",
+    "40 years",
+    "35 years",
+    "25 years"
+   ],
+   "answer": 2,
+   "source": "A58",
+   "quote": "has completed the age of thirty-five years"
+  },
+  {
+   "id": "42759d07a7",
+   "topic": "parliament",
+   "question": "Parliament's business is transacted in Hindi or English, but the presiding officer may permit a member to speak in:",
+   "options": [
+    "Sanskrit only",
+    "Urdu only",
+    "Their mother tongue",
+    "Any foreign language"
+   ],
+   "answer": 2,
+   "source": "A120",
+   "quote": "address the House in his mother-tongue"
+  },
+  {
+   "id": "51cb98b9b8",
+   "topic": "states",
+   "question": "Who may dissolve a Legislative Assembly?",
+   "options": [
+    "The Governor",
+    "The Speaker",
+    "The Election Commission",
+    "The Chief Justice of the High Court"
+   ],
+   "answer": 0,
+   "source": "A174",
+   "quote": "dissolve the Legislative Assembly"
+  },
+  {
+   "id": "4feda54422",
+   "topic": "parliament",
+   "question": "Amendments to the federal provisions listed in Article 368 also need ratification by:",
+   "options": [
+    "All State Legislatures",
+    "Two-thirds of State Legislatures",
+    "At least half the State Legislatures",
+    "A referendum"
+   ],
+   "answer": 2,
+   "source": "A368",
+   "quote": "ratified by the Legislatures of not less than one-half of the States"
+  },
+  {
+   "id": "a90d535a85",
+   "topic": "local",
+   "question": "A Nagar Panchayat is meant for:",
+   "options": [
+    "A larger urban area",
+    "A purely rural area",
+    "A cantonment",
+    "An area in transition from rural to urban"
+   ],
+   "answer": 3,
+   "source": "A243Q",
+   "quote": "Nagar Panchayat"
+  },
+  {
+   "id": "b71c93f2d0",
+   "topic": "institutions",
+   "question": "Elections to Parliament, State Legislatures, President and Vice-President are supervised by:",
+   "options": [
+    "State Election Commissions",
+    "The Supreme Court",
+    "The Union Home Ministry",
+    "The Election Commission"
+   ],
+   "answer": 3,
+   "source": "A324",
+   "quote": "vested in a Commission"
+  },
+  {
+   "id": "a7895515e4",
+   "topic": "states",
+   "question": "Article 239A lets Parliament create a Legislature or Council of Ministers for:",
+   "options": [
+    "Ladakh",
+    "Lakshadweep",
+    "Puducherry",
+    "Chandigarh"
+   ],
+   "answer": 2,
+   "source": "A239A",
+   "quote": "Union territory of Puducherry"
+  },
+  {
+   "id": "c36253e1fb",
+   "topic": "institutions",
+   "question": "The National Commission for Backward Classes is in:",
+   "options": [
+    "Article 342A",
+    "Article 338A",
+    "Article 340",
+    "Article 338B"
+   ],
+   "answer": 3,
+   "source": "A338B",
+   "quote": "socially and educationally backward classes"
+  },
+  {
+   "id": "8bd8f5c9eb",
+   "topic": "institutions",
+   "question": "The 106th Amendment reserved what share of seats for women in the Lok Sabha and Assemblies?",
+   "options": [
+    "One-third",
+    "One-half",
+    "One-fourth",
+    "One-fifth"
+   ],
+   "answer": 0,
+   "source": "M106",
+   "quote": "Reserved one-third of seats for women in the Lok Sabha, State Assemblies and the Delhi Assembly"
+  },
+  {
+   "id": "500dc27b2e",
+   "topic": "institutions",
+   "question": "A civil servant ordinarily cannot be dismissed or reduced in rank without:",
+   "options": [
+    "An inquiry in which they are informed of the charges",
+    "A vote in Parliament",
+    "A court's prior sanction",
+    "The consent of their service association"
+   ],
+   "answer": 0,
+   "source": "A311",
+   "quote": "after an inquiry"
+  },
+  {
+   "id": "8df018717e",
+   "topic": "states",
+   "question": "The minimum age to be appointed Governor is:",
+   "options": [
+    "30 years",
+    "45 years",
+    "35 years",
+    "25 years"
+   ],
+   "answer": 2,
+   "source": "A157",
+   "quote": "completed the age of thirty-five years"
+  },
+  {
+   "id": "f8701de4c9",
+   "topic": "principles",
+   "question": "Organisation of village panchayats is directed by:",
+   "options": [
+    "Article 48",
+    "Article 44",
+    "Article 40",
+    "Article 50"
+   ],
+   "answer": 2,
+   "source": "A40",
+   "quote": "organise village panchayats"
+  },
+  {
+   "id": "7ae4215c13",
+   "topic": "executive",
+   "question": "The ground for impeaching the President is:",
+   "options": [
+    "Violation of the Constitution",
+    "Proved misbehaviour or incapacity",
+    "Loss of majority support",
+    "Office of profit"
+   ],
+   "answer": 0,
+   "source": "A61",
+   "quote": "for violation of the Constitution"
+  },
+  {
+   "id": "9b4dbfa729",
+   "topic": "schedules",
+   "question": "The three legislative Lists are in the:",
+   "options": [
+    "Eleventh Schedule",
+    "Eighth Schedule",
+    "Sixth Schedule",
+    "Seventh Schedule"
+   ],
+   "answer": 3,
+   "source": "S7",
+   "quote": "List III—Concurrent List"
+  },
+  {
+   "id": "16bb61a170",
+   "topic": "principles",
+   "question": "Which is a Fundamental Duty under Article 51A?",
+   "options": [
+    "To join the armed forces in peacetime",
+    "To pay income tax",
+    "To respect the National Flag and the National Anthem",
+    "To vote in every election"
+   ],
+   "answer": 2,
+   "source": "A51A",
+   "quote": "respect its ideals and institutions, the National Flag and the National Anthem"
+  },
+  {
+   "id": "f6e4dcc687",
+   "topic": "principles",
+   "question": "Which Article directs the State to work towards prohibition of intoxicating drinks?",
+   "options": [
+    "Article 43",
+    "Article 44",
+    "Article 48",
+    "Article 47"
+   ],
+   "answer": 3,
+   "source": "A47",
+   "quote": "prohibition of the consumption except for medicinal purposes of intoxicating drinks"
+  },
+  {
+   "id": "f259c5f6ce",
+   "topic": "rights",
+   "question": "Article 34 deals with restricting Fundamental Rights while what is in force?",
+   "options": [
+    "A curfew",
+    "A financial emergency",
+    "Martial law in an area",
+    "President's rule"
+   ],
+   "answer": 2,
+   "source": "A34",
+   "quote": "martial law"
+  },
+  {
+   "id": "6cf69598cb",
+   "topic": "states",
+   "question": "The Governor's special address is given at the first session after a general election and:",
+   "options": [
+    "At the first session of each year",
+    "Before every Bill",
+    "At each session",
+    "Only when asked by the Speaker"
+   ],
+   "answer": 0,
+   "source": "A176",
+   "quote": "first session of each year"
+  },
+  {
+   "id": "177e8fec1c",
+   "topic": "executive",
+   "question": "The Council of Ministers is collectively responsible to:",
+   "options": [
+    "Both Houses equally",
+    "The Rajya Sabha",
+    "The President",
+    "The Lok Sabha"
+   ],
+   "answer": 3,
+   "source": "A75",
+   "quote": "collectively responsible to the House of the People"
+  },
+  {
+   "id": "5627a11108",
+   "topic": "rights",
+   "question": "Which of these is included in 'the State' under Article 12?",
+   "options": [
+    "Any private company",
+    "Only the Union and State Governments",
+    "Local authorities under the control of the Government of India",
+    "Only Parliament and the State Legislatures"
+   ],
+   "answer": 2,
+   "source": "A12",
+   "quote": "the Government and Parliament of India and the Government and the Legislature of each of the States"
+  },
+  {
+   "id": "88228d0f06",
+   "topic": "local",
+   "question": "Panchayat elections are conducted under:",
+   "options": [
+    "The Election Commission of India",
+    "The State Public Service Commission",
+    "The State Election Commission",
+    "The District Judge"
+   ],
+   "answer": 2,
+   "source": "A243K",
+   "quote": "State Election Commissioner to be appointed by the Governor"
+  },
+  {
+   "id": "08ca99d901",
+   "topic": "local",
+   "question": "Who consolidates the plans of Panchayats and Municipalities in a district?",
+   "options": [
+    "The Metropolitan Planning Committee",
+    "The Gram Sabha",
+    "The State Finance Commission",
+    "The District Planning Committee"
+   ],
+   "answer": 3,
+   "source": "A243ZD",
+   "quote": "District Planning Committee"
+  },
+  {
+   "id": "39998254f6",
+   "topic": "states",
+   "question": "Who causes the State's annual financial statement to be laid before the Legislature?",
+   "options": [
+    "The Accountant General",
+    "The Chief Minister",
+    "The Speaker",
+    "The Governor"
+   ],
+   "answer": 3,
+   "source": "A202",
+   "quote": "statement of the estimated receipts and expenditure of the State"
+  },
+  {
+   "id": "acf3697301",
+   "topic": "institutions",
+   "question": "Members of Union civil services hold office:",
+   "options": [
+    "For a fixed five-year term",
+    "During the pleasure of Parliament",
+    "Until removed by a court",
+    "During the pleasure of the President"
+   ],
+   "answer": 3,
+   "source": "A310",
+   "quote": "during the pleasure of the President"
+  },
+  {
+   "id": "af4c69d2b8",
+   "topic": "executive",
+   "question": "A vacancy in the office of President caused by death or resignation must be filled within:",
+   "options": [
+    "One month",
+    "One year",
+    "Six months",
+    "Three months"
+   ],
+   "answer": 2,
+   "source": "A62",
+   "quote": "no case later than six months"
+  },
+  {
+   "id": "e884fca87f",
+   "topic": "parliament",
+   "question": "How many members does the President nominate to the Rajya Sabha?",
+   "options": [
+    "12",
+    "14",
+    "10",
+    "2"
+   ],
+   "answer": 0,
+   "source": "A80",
+   "quote": "twelve members to be nominated by the President"
+  },
+  {
+   "id": "0dfd476945",
+   "topic": "rights",
+   "question": "Which kinds of title may the State still confer under Article 18?",
+   "options": [
+    "Military or academic distinctions",
+    "Titles for large taxpayers",
+    "Hereditary and noble titles",
+    "Religious titles"
+   ],
+   "answer": 0,
+   "source": "A18",
+   "quote": "not being a military or academic distinction"
+  },
+  {
+   "id": "6572b288ab",
+   "topic": "schedules",
+   "question": "Economic and social planning is on the:",
+   "options": [
+    "Union List",
+    "Concurrent List",
+    "None; a residuary subject",
+    "State List"
+   ],
+   "answer": 1,
+   "source": "S7",
+   "quote": "Economic and social planning"
+  },
+  {
+   "id": "2c5f3f2aa0",
+   "topic": "states",
+   "question": "The Speaker of a Legislative Assembly is:",
+   "options": [
+    "Elected directly by voters",
+    "Chosen by the Assembly from its members",
+    "Nominated by the Chief Minister",
+    "Appointed by the Governor"
+   ],
+   "answer": 1,
+   "source": "A178",
+   "quote": "Speaker and Deputy Speaker"
+  },
+  {
+   "id": "1e41bf460f",
+   "topic": "executive",
+   "question": "All executive action of the Government of India is expressed to be taken in whose name?",
+   "options": [
+    "The Cabinet Secretary",
+    "The Prime Minister",
+    "The President",
+    "Parliament"
+   ],
+   "answer": 2,
+   "source": "A77",
+   "quote": "expressed to be taken in the name of the President"
+  },
+  {
+   "id": "28a78f8843",
+   "topic": "schedules",
+   "question": "Which State has the most Rajya Sabha seats in the Fourth Schedule?",
+   "options": [
+    "Bihar",
+    "Uttar Pradesh",
+    "Maharashtra",
+    "Tamil Nadu"
+   ],
+   "answer": 1,
+   "source": "S4",
+   "quote": "Uttar Pradesh — 31"
+  },
+  {
+   "id": "9eaca1378f",
+   "topic": "states",
+   "question": "Which set of States must have a Minister in charge of tribal welfare?",
+   "options": [
+    "Nagaland, Manipur, Sikkim and Tripura",
+    "Chhattisgarh, Jharkhand, Madhya Pradesh and Odisha",
+    "Assam, Meghalaya, Tripura and Mizoram",
+    "Gujarat, Maharashtra, Rajasthan and Goa"
+   ],
+   "answer": 1,
+   "source": "A164",
+   "quote": "Chhattisgarh, Jharkhand, Madhya Pradesh and Odisha"
+  },
+  {
+   "id": "a4de63342c",
+   "topic": "schedules",
+   "question": "Which amendment brought in the anti-defection law?",
+   "options": [
+    "52nd Amendment",
+    "61st Amendment",
+    "91st Amendment",
+    "42nd Amendment"
+   ],
+   "answer": 0,
+   "source": "M52",
+   "quote": "Created the Tenth Schedule"
+  },
+  {
+   "id": "30ef61b7ba",
+   "topic": "executive",
+   "question": "Union Ministers other than the Prime Minister are appointed:",
+   "options": [
+    "By the Lok Sabha",
+    "By the Prime Minister directly",
+    "By the President on the Prime Minister's advice",
+    "By the Speaker"
+   ],
+   "answer": 2,
+   "source": "A75",
+   "quote": "other Ministers shall be appointed by the President on the advice of the Prime Minister"
+  },
+  {
+   "id": "f03c028cc6",
+   "topic": "rights",
+   "question": "Article 29(1) gives the right to conserve a distinct language, script or culture to:",
+   "options": [
+    "Only linguistic majorities",
+    "Only religious minorities",
+    "Only Scheduled Tribes",
+    "Any section of citizens"
+   ],
+   "answer": 3,
+   "source": "A29",
+   "quote": "distinct language, script or culture"
+  },
+  {
+   "id": "025486dfe8",
+   "topic": "institutions",
+   "question": "The test for President's rule is that:",
+   "options": [
+    "The State's government cannot be carried on according to the Constitution",
+    "The State has a revenue deficit",
+    "A different party rules the State",
+    "A Bill has been rejected"
+   ],
+   "answer": 0,
+   "source": "A356",
+   "quote": "the Government of the State cannot be carried on in accordance with the provisions of this Constitution"
+  },
+  {
+   "id": "2d1452c51c",
+   "topic": "judiciary",
+   "question": "Which courts, besides the Supreme Court, are declared courts of record?",
+   "options": [
+    "High Courts",
+    "District courts",
+    "All tribunals",
+    "Family courts"
+   ],
+   "answer": 0,
+   "source": "A215",
+   "quote": "Every High Court shall be a court of record"
+  },
+  {
+   "id": "17adb41269",
+   "topic": "states",
+   "question": "A Legislative Assembly, unless dissolved earlier, lasts:",
+   "options": [
+    "Four years",
+    "Three years",
+    "Six years",
+    "Five years"
+   ],
+   "answer": 3,
+   "source": "A172",
+   "quote": "continue for five years"
+  },
+  {
+   "id": "d56cecd568",
+   "topic": "federal",
+   "question": "Grants-in-aid under Article 275 go to States that:",
+   "options": [
+    "Are ruled by the Union government's party",
+    "Parliament determines to be in need of assistance",
+    "Request them through the High Court",
+    "Have the highest tax collection"
+   ],
+   "answer": 1,
+   "source": "A275",
+   "quote": "grants-in-aid"
+  },
+  {
+   "id": "65f4d8f1f7",
+   "topic": "federal",
+   "question": "The Finance Commission consists of:",
+   "options": [
+    "A Chairman and six members",
+    "Five members with no Chairman",
+    "A Chairman and four other members",
+    "A Chairman and two members"
+   ],
+   "answer": 2,
+   "source": "A280",
+   "quote": "a Chairman and four other members"
+  },
+  {
+   "id": "2f1af10f3f",
+   "topic": "judiciary",
+   "question": "A High Court's superintendence over courts and tribunals in its territory is in:",
+   "options": [
+    "Article 226",
+    "Article 214",
+    "Article 235",
+    "Article 227"
+   ],
+   "answer": 3,
+   "source": "A227",
+   "quote": "superintendence over all courts and tribunals"
+  },
+  {
+   "id": "8c898d6bec",
+   "topic": "executive",
+   "question": "A resolution to remove the Vice-President must start in:",
+   "options": [
+    "Either House",
+    "The Lok Sabha",
+    "A joint sitting",
+    "The Rajya Sabha"
+   ],
+   "answer": 3,
+   "source": "A67",
+   "quote": "resolution of the Council of States"
+  },
+  {
+   "id": "f8eacc9fd8",
+   "topic": "basics",
+   "question": "Which Article gives the Constitution its short title?",
+   "options": [
+    "Article 1",
+    "Article 394",
+    "Article 395",
+    "Article 393"
+   ],
+   "answer": 3,
+   "source": "A393",
+   "quote": "This Constitution may be called the Constitution of India"
+  },
+  {
+   "id": "c1feb8c910",
+   "topic": "parliament",
+   "question": "A House may declare a seat vacant if a member is absent without permission for:",
+   "options": [
+    "90 days",
+    "60 days",
+    "30 days",
+    "180 days"
+   ],
+   "answer": 1,
+   "source": "A101",
+   "quote": "for a period of sixty days"
+  },
+  {
+   "id": "e184bf0e3e",
+   "topic": "institutions",
+   "question": "The voting age for Lok Sabha and Assembly elections is:",
+   "options": [
+    "21 years",
+    "25 years",
+    "16 years",
+    "18 years"
+   ],
+   "answer": 3,
+   "source": "A326",
+   "quote": "not less than eighteen years of age"
+  },
+  {
+   "id": "122f31983e",
+   "topic": "rights",
+   "question": "Article 23 prohibits:",
+   "options": [
+    "Human trafficking and forced labour",
+    "Child marriage",
+    "Untouchability",
+    "Titles from foreign States"
+   ],
+   "answer": 0,
+   "source": "A23",
+   "quote": "Traffic in human beings and begar"
+  },
+  {
+   "id": "3f5db1bb83",
+   "topic": "local",
+   "question": "A draft development plan for a Metropolitan area is prepared by:",
+   "options": [
+    "The Municipal Commissioner alone",
+    "The Metropolitan Planning Committee",
+    "The Union Urban Ministry",
+    "The District Planning Committee"
+   ],
+   "answer": 1,
+   "source": "A243ZE",
+   "quote": "Metropolitan Planning Committee"
+  },
+  {
+   "id": "dcf29db7f1",
+   "topic": "states",
+   "question": "To create or abolish a Legislative Council, Parliament acts after a resolution of:",
+   "options": [
+    "Half the State Legislatures",
+    "The Legislative Council",
+    "The State's Legislative Assembly",
+    "The Rajya Sabha"
+   ],
+   "answer": 2,
+   "source": "A169",
+   "quote": "Legislative Assembly of the State passes a resolution"
+  },
+  {
+   "id": "09004d0023",
+   "topic": "schedules",
+   "question": "Forests are on which List?",
+   "options": [
+    "Concurrent List",
+    "Union List",
+    "State List",
+    "None; a residuary subject"
+   ],
+   "answer": 0,
+   "source": "S7",
+   "quote": "17A. Forests."
+  },
+  {
+   "id": "060c08792c",
+   "topic": "basics",
+   "question": "Under which Article may Parliament change the name of a State?",
+   "options": [
+    "Article 368",
+    "Article 1",
+    "Article 2",
+    "Article 3"
+   ],
+   "answer": 3,
+   "source": "A3",
+   "quote": "alter the name of any State"
+  },
+  {
+   "id": "61db925261",
+   "topic": "federal",
+   "question": "Who has exclusive power to levy GST law on inter-State supplies?",
+   "options": [
+    "Parliament",
+    "The GST Council by its own law",
+    "The State where goods are consumed",
+    "The State where goods originate"
+   ],
+   "answer": 0,
+   "source": "A246A",
+   "quote": "inter-State trade or commerce"
+  },
+  {
+   "id": "40175b64f4",
+   "topic": "local",
+   "question": "The Gram Sabha consists of:",
+   "options": [
+    "All residents including children",
+    "Only elected panchayat members",
+    "Heads of households",
+    "Persons on the electoral rolls of a village in the Panchayat area"
+   ],
+   "answer": 3,
+   "source": "A243",
+   "quote": "registered in the electoral rolls"
+  },
+  {
+   "id": "b252c1139e",
+   "topic": "states",
+   "question": "A Legislative Council's size cannot exceed what share of the Assembly's?",
+   "options": [
+    "Two-thirds",
+    "One-half",
+    "One-fourth",
+    "One-third"
+   ],
+   "answer": 3,
+   "source": "A171",
+   "quote": "shall not exceed one-third of the total number of members in the Legislative Assembly"
+  },
+  {
+   "id": "c2753cb8f3",
+   "topic": "parliament",
+   "question": "Which fields does Article 80 name for nominated Rajya Sabha members?",
+   "options": [
+    "Agriculture, industry and labour",
+    "Sport, trade and religion",
+    "Law, economics and defence",
+    "Literature, science, art and social service"
+   ],
+   "answer": 3,
+   "source": "A80",
+   "quote": "Literature, science, art and social service"
+  },
+  {
+   "id": "7e7a9589e8",
+   "topic": "federal",
+   "question": "Limits on the Union's borrowing may be fixed by:",
+   "options": [
+    "The President by order",
+    "The Reserve Bank",
+    "Parliament, by law",
+    "The Finance Commission"
+   ],
+   "answer": 2,
+   "source": "A292",
+   "quote": "within such limits, if any, as may from time to time be fixed by Parliament"
+  },
+  {
+   "id": "4c8415f7b6",
+   "topic": "executive",
+   "question": "The President can proclaim a national Emergency only after receiving in writing the decision of:",
+   "options": [
+    "The Prime Minister alone",
+    "The Union Cabinet",
+    "The National Security Adviser",
+    "The Lok Sabha Speaker"
+   ],
+   "answer": 1,
+   "source": "A352",
+   "quote": "decision of the Union Cabinet"
+  },
+  {
+   "id": "22aae20e04",
+   "topic": "rights",
+   "question": "Article 358 sets aside Article 19 during an Emergency declared on grounds of:",
+   "options": [
+    "Financial instability",
+    "War or external aggression",
+    "Failure of State machinery",
+    "Armed rebellion only"
+   ],
+   "answer": 1,
+   "source": "A358",
+   "quote": "nothing in article 19 shall restrict the power of the State"
+  },
+  {
+   "id": "cbbb7e9973",
+   "topic": "federal",
+   "question": "Freedom of trade throughout India is declared by:",
+   "options": [
+    "Article 307",
+    "Article 265",
+    "Article 301",
+    "Article 19(1)(a)"
+   ],
+   "answer": 2,
+   "source": "A301",
+   "quote": "trade, commerce and intercourse throughout the territory of India shall be free"
+  },
+  {
+   "id": "ee74309177",
+   "topic": "judiciary",
+   "question": "Special leave under Article 136 does not apply to orders of courts or tribunals constituted under laws relating to:",
+   "options": [
+    "Labour",
+    "Income tax",
+    "Elections",
+    "The Armed Forces"
+   ],
+   "answer": 3,
+   "source": "A136",
+   "quote": "relating to the Armed Forces"
+  },
+  {
+   "id": "56d94e759a",
+   "topic": "institutions",
+   "question": "President's rule in a State may be proclaimed:",
+   "options": [
+    "On the Governor's report or otherwise",
+    "Only on the Assembly's request",
+    "Only after a Supreme Court finding",
+    "Only on the Governor's report"
+   ],
+   "answer": 0,
+   "source": "A356",
+   "quote": "report from the Governor of a State or otherwise"
+  },
+  {
+   "id": "29aa1b2c94",
+   "topic": "principles",
+   "question": "Article 43 asks the State to secure for workers:",
+   "options": [
+    "A living wage",
+    "Share capital in every company",
+    "A guaranteed government job",
+    "Free housing"
+   ],
+   "answer": 0,
+   "source": "A43",
+   "quote": "living wage"
+  },
+  {
+   "id": "a8fba28d22",
+   "topic": "schedules",
+   "question": "Konkani, Manipuri and Nepali were added by the:",
+   "options": [
+    "61st Amendment",
+    "21st Amendment",
+    "71st Amendment",
+    "92nd Amendment"
+   ],
+   "answer": 2,
+   "source": "M71",
+   "quote": "Added Konkani, Manipuri and Nepali"
+  },
+  {
+   "id": "638887107b",
+   "topic": "federal",
+   "question": "The Contingency Fund of India is at the disposal of:",
+   "options": [
+    "The President",
+    "The Finance Minister",
+    "The Speaker",
+    "The Comptroller and Auditor-General"
+   ],
+   "answer": 0,
+   "source": "A267",
+   "quote": "placed at the disposal of the President"
+  },
+  {
+   "id": "7eb3536ecc",
+   "topic": "rights",
+   "question": "Which Article abolishes untouchability?",
+   "options": [
+    "Article 15",
+    "Article 23",
+    "Article 17",
+    "Article 18"
+   ],
+   "answer": 2,
+   "source": "A17",
+   "quote": "“Untouchability” is abolished and its practice in any form is forbidden"
+  },
+  {
+   "id": "3cbefc1462",
+   "topic": "judiciary",
+   "question": "The Supreme Court may pass any decree necessary for 'doing complete justice' under:",
+   "options": [
+    "Article 142",
+    "Article 136",
+    "Article 32",
+    "Article 141"
+   ],
+   "answer": 0,
+   "source": "A142",
+   "quote": "for doing complete justice"
+  },
+  {
+   "id": "992c5cf888",
+   "topic": "states",
+   "question": "Can one person be Governor of two or more States?",
+   "options": [
+    "Yes",
+    "Only during an Emergency",
+    "No",
+    "Only for Union territories"
+   ],
+   "answer": 0,
+   "source": "A153",
+   "quote": "same person as Governor for two or more States"
+  },
+  {
+   "id": "9046d9afde",
+   "topic": "principles",
+   "question": "Article 43 asks the State to promote which industries in rural areas?",
+   "options": [
+    "Heavy industries",
+    "Defence industries",
+    "Cottage industries",
+    "Export industries"
+   ],
+   "answer": 2,
+   "source": "A43",
+   "quote": "promote cottage industries"
+  },
+  {
+   "id": "d194505904",
+   "topic": "rights",
+   "question": "Which amendment stated that Parliament may amend any part, including Fundamental Rights?",
+   "options": [
+    "52nd Amendment",
+    "29th Amendment",
+    "24th Amendment",
+    "17th Amendment"
+   ],
+   "answer": 2,
+   "source": "M24",
+   "quote": "Parliament can amend any part of the Constitution, including Fundamental Rights"
+  },
+  {
+   "id": "fc2196c4a6",
+   "topic": "principles",
+   "question": "Article 350A concerns:",
+   "options": [
+    "Hindi as the link language",
+    "The official language of High Courts",
+    "A Commission on official language",
+    "Primary education in the mother tongue for linguistic minority children"
+   ],
+   "answer": 3,
+   "source": "A350A",
+   "quote": "instruction in the mother-tongue at the primary stage"
+  },
+  {
+   "id": "b69add4b49",
+   "topic": "judiciary",
+   "question": "The Supreme Court's power to review its own judgments is in:",
+   "options": [
+    "Article 141",
+    "Article 137",
+    "Article 129",
+    "Article 145"
+   ],
+   "answer": 1,
+   "source": "A137",
+   "quote": "power to review any judgment pronounced"
+  },
+  {
+   "id": "b1b2ac20f0",
+   "topic": "basics",
+   "question": "Before a Bill changing a State's boundaries is introduced, the President must do what with the affected State's Legislature?",
+   "options": [
+    "Refer the Bill to it for its views",
+    "Hold a referendum with it",
+    "Obtain its consent by a two-thirds majority",
+    "Dissolve it"
+   ],
+   "answer": 0,
+   "source": "A3",
+   "quote": "has been referred by the President to the Legislature of that State for expressing its views"
+  },
+  {
+   "id": "6aa27f2b19",
+   "topic": "states",
+   "question": "The administrator of the National Capital Territory of Delhi is called the:",
+   "options": [
+    "Lieutenant Governor",
+    "Governor",
+    "Chief Commissioner",
+    "Administrator-General"
+   ],
+   "answer": 0,
+   "source": "A239AA",
+   "quote": "designated as the Lieutenant Governor"
+  },
+  {
+   "id": "354f5de28f",
+   "topic": "schedules",
+   "question": "Autonomous districts in certain north-eastern States are provided for in the:",
+   "options": [
+    "Ninth Schedule",
+    "Sixth Schedule",
+    "Fifth Schedule",
+    "Eighth Schedule"
+   ],
+   "answer": 1,
+   "source": "S6",
+   "quote": "autonomous district"
+  },
+  {
+   "id": "4683df129e",
+   "topic": "basics",
+   "question": "Who has the power to regulate the acquisition and termination of citizenship by law?",
+   "options": [
+    "State Legislatures",
+    "The Supreme Court",
+    "The Election Commission",
+    "Parliament"
+   ],
+   "answer": 3,
+   "source": "A11",
+   "quote": "power of Parliament to make any provision with respect to the acquisition and termination of citizenship"
+  },
+  {
+   "id": "76d35887cc",
+   "topic": "rights",
+   "question": "Which right does Article 22(1) give an arrested person?",
+   "options": [
+    "To bail in every case",
+    "To trial by jury",
+    "To remain at home until trial",
+    "To consult and be defended by a lawyer of their choice"
+   ],
+   "answer": 3,
+   "source": "A22",
+   "quote": "to consult, and to be defended by, a legal practitioner of his choice"
+  },
+  {
+   "id": "5eb82ce443",
+   "topic": "basics",
+   "question": "Which two Acts did Article 395 repeal?",
+   "options": [
+    "Government of India Acts of 1919 and 1909",
+    "Rowlatt Act 1919 and Vernacular Press Act 1878",
+    "Indian Independence Act 1947 and Government of India Act 1935",
+    "Indian Councils Act 1892 and Charter Act 1853"
+   ],
+   "answer": 2,
+   "source": "A395",
+   "quote": "The Indian Independence Act, 1947, and the Government of India Act, 1935"
+  },
+  {
+   "id": "217d49eebb",
+   "topic": "basics",
+   "question": "On which date does the Preamble say the Constitution was adopted?",
+   "options": [
+    "26 January 1949",
+    "15 August 1947",
+    "26 November 1949",
+    "26 January 1950"
+   ],
+   "answer": 2,
+   "source": "A0",
+   "quote": "this twenty-sixth day of November, 1949"
+  },
+  {
+   "id": "43b72320de",
+   "topic": "federal",
+   "question": "An Inter-State Council can be established by:",
+   "options": [
+    "The Supreme Court",
+    "Parliament by a two-thirds vote only",
+    "The Finance Commission",
+    "The President, if the public interest would be served"
+   ],
+   "answer": 3,
+   "source": "A263",
+   "quote": "inter-State Council"
+  },
+  {
+   "id": "2314986449",
+   "topic": "institutions",
+   "question": "The Comptroller and Auditor-General can be removed:",
+   "options": [
+    "By a simple Lok Sabha vote",
+    "Only in the manner and on the grounds for a Supreme Court judge",
+    "By the Finance Minister",
+    "At the President's pleasure"
+   ],
+   "answer": 1,
+   "source": "A148",
+   "quote": "removed from office in like manner and on the like grounds as a Judge of the Supreme Court"
+  },
+  {
+   "id": "73ab414ee7",
+   "topic": "states",
+   "question": "A Bill reserved for the President may be:",
+   "options": [
+    "Referred only to Parliament",
+    "Assented to or have assent withheld",
+    "Amended by the President directly",
+    "Passed automatically after a month"
+   ],
+   "answer": 1,
+   "source": "A201",
+   "quote": "assents to the Bill or that he withholds assent"
+  },
+  {
+   "id": "fb649861cb",
+   "topic": "rights",
+   "question": "Article 25 expressly says that wearing and carrying kirpans is:",
+   "options": [
+    "Included in the profession of the Sikh religion",
+    "Permitted only on festivals",
+    "Subject to an arms licence",
+    "Allowed only inside gurdwaras"
+   ],
+   "answer": 0,
+   "source": "A25",
+   "quote": "wearing and carrying of kirpans"
+  },
+  {
+   "id": "c65be763eb",
+   "topic": "basics",
+   "question": "For citizenship at commencement under Article 5, how long a residence before 26 January 1950 could qualify a person domiciled in India?",
+   "options": [
+    "Five years",
+    "Two years",
+    "Seven years",
+    "Ten years"
+   ],
+   "answer": 0,
+   "source": "A5",
+   "quote": "not less than five years immediately preceding such commencement"
+  },
+  {
+   "id": "67974c403c",
+   "topic": "executive",
+   "question": "The President's oath is taken in the presence of:",
+   "options": [
+    "The Speaker",
+    "The Vice-President",
+    "The Chief Justice of India",
+    "The outgoing President"
+   ],
+   "answer": 2,
+   "source": "A60",
+   "quote": "Chief Justice of India"
+  },
+  {
+   "id": "4a1e2eb0a3",
+   "topic": "principles",
+   "question": "A uniform civil code is mentioned in:",
+   "options": [
+    "Article 25",
+    "Article 51",
+    "Article 45",
+    "Article 44"
+   ],
+   "answer": 3,
+   "source": "A44",
+   "quote": "uniform civil code"
+  },
+  {
+   "id": "71c7273d6a",
+   "topic": "local",
+   "question": "Who constitutes the State Finance Commission for Panchayats?",
+   "options": [
+    "The State Assembly",
+    "The Governor",
+    "The President",
+    "The Chief Minister"
+   ],
+   "answer": 1,
+   "source": "A243I",
+   "quote": "Finance Commission to review the financial position of the Panchayats"
+  },
+  {
+   "id": "340e1224dd",
+   "topic": "schedules",
+   "question": "Which amendment gave the National Commission for Backward Classes constitutional status?",
+   "options": [
+    "105th Amendment",
+    "89th Amendment",
+    "102nd Amendment",
+    "103rd Amendment"
+   ],
+   "answer": 2,
+   "source": "M102",
+   "quote": "National Commission for Backward Classes constitutional status"
+  },
+  {
+   "id": "3225a5c667",
+   "topic": "judiciary",
+   "question": "An advocate needs how many years' High Court practice to qualify for the Supreme Court?",
+   "options": [
+    "Five",
+    "Ten",
+    "Seven",
+    "Fifteen"
+   ],
+   "answer": 1,
+   "source": "A124",
+   "quote": "at least ten years an advocate of a High Court"
+  },
+  {
+   "id": "6855b3a684",
+   "topic": "institutions",
+   "question": "Which amendment let the nomination of Anglo-Indians to legislatures lapse?",
+   "options": [
+    "95th Amendment",
+    "102nd Amendment",
+    "104th Amendment",
+    "105th Amendment"
+   ],
+   "answer": 2,
+   "source": "M104",
+   "quote": "let Anglo-Indian nomination lapse"
+  },
+  {
+   "id": "c73a8c8896",
+   "topic": "judiciary",
+   "question": "Who transfers a judge from one High Court to another?",
+   "options": [
+    "The President",
+    "The Chief Minister",
+    "The Governor",
+    "The Law Minister"
+   ],
+   "answer": 0,
+   "source": "A222",
+   "quote": "transfer a Judge from one High Court to any other High Court"
+  },
+  {
+   "id": "1ec56860e6",
+   "topic": "parliament",
+   "question": "A joint sitting may be called if the second House has not passed a Bill within:",
+   "options": [
+    "One year",
+    "Three months",
+    "Six months",
+    "14 days"
+   ],
+   "answer": 2,
+   "source": "A108",
+   "quote": "more than six months elapse"
+  },
+  {
+   "id": "59c815c00f",
+   "topic": "states",
+   "question": "The minimum age for a member of a Legislative Assembly is:",
+   "options": [
+    "25 years",
+    "30 years",
+    "21 years",
+    "18 years"
+   ],
+   "answer": 0,
+   "source": "A173",
+   "quote": "not less than twenty-five years of age"
+  },
+  {
+   "id": "6cecd7acef",
+   "topic": "rights",
+   "question": "During an Emergency, enforcement of which Articles cannot be suspended by presidential order?",
+   "options": [
+    "Articles 19 and 22",
+    "Articles 14 and 19",
+    "Articles 20 and 21",
+    "Articles 25 and 26"
+   ],
+   "answer": 2,
+   "source": "A359",
+   "quote": "except articles 20 and 21"
+  },
+  {
+   "id": "6750cc710c",
+   "topic": "federal",
+   "question": "The Finance Commission's recommendations are laid before Parliament with:",
+   "options": [
+    "An explanatory memorandum on the action taken",
+    "The Economic Survey",
+    "State Assemblies' votes",
+    "A Supreme Court opinion"
+   ],
+   "answer": 0,
+   "source": "A281",
+   "quote": "laid before each House of Parliament"
+  },
+  {
+   "id": "90e13d7ef3",
+   "topic": "institutions",
+   "question": "For elections to Parliament and State Legislatures there is:",
+   "options": [
+    "One general electoral roll per constituency",
+    "A separate roll for each religion",
+    "A separate roll for women",
+    "A roll based on property"
+   ],
+   "answer": 0,
+   "source": "A325",
+   "quote": "one general electoral roll"
+  },
+  {
+   "id": "089a29dcb9",
+   "topic": "federal",
+   "question": "A State's executive power to borrow extends to borrowing:",
+   "options": [
+    "From any foreign government",
+    "Only from the Finance Commission",
+    "Only from other States",
+    "Within the territory of India"
+   ],
+   "answer": 3,
+   "source": "A293",
+   "quote": "borrowing within the territory of India"
+  },
+  {
+   "id": "5a13e50c5f",
+   "topic": "basics",
+   "question": "Which date divides the two groups of migrants from Pakistan in Article 6?",
+   "options": [
+    "19 July 1948",
+    "26 November 1949",
+    "15 August 1947",
+    "1 March 1947"
+   ],
+   "answer": 0,
+   "source": "A6",
+   "quote": "nineteenth day of July, 1948"
+  },
+  {
+   "id": "a75fd2baeb",
+   "topic": "rights",
+   "question": "The 103rd Amendment allowed reservation for economically weaker sections of up to:",
+   "options": [
+    "27 per cent",
+    "10 per cent",
+    "7.5 per cent",
+    "15 per cent"
+   ],
+   "answer": 1,
+   "source": "M103",
+   "quote": "up to 10 per cent reservation for economically weaker sections"
+  },
+  {
+   "id": "ac01e0960e",
+   "topic": "executive",
+   "question": "An Ordinance has:",
+   "options": [
+    "Less force than a rule",
+    "Effect only in Union territories",
+    "No effect until Parliament approves it",
+    "The same force and effect as an Act of Parliament"
+   ],
+   "answer": 3,
+   "source": "A123",
+   "quote": "same force and effect as an Act of Parliament"
+  },
+  {
+   "id": "7f938d2def",
+   "topic": "principles",
+   "question": "Article 39 asks that the economic system should not lead to:",
+   "options": [
+    "Concentration of wealth and means of production to the common detriment",
+    "Competition between States",
+    "Any private ownership",
+    "Foreign investment"
+   ],
+   "answer": 0,
+   "source": "A39",
+   "quote": "does not result in the concentration of wealth"
+  },
+  {
+   "id": "fe137b4b4a",
+   "topic": "states",
+   "question": "The Governor need not act on ministers' advice when:",
+   "options": [
+    "The Constitution requires action in the Governor's discretion",
+    "The Governor disagrees with it",
+    "The Assembly is not sitting",
+    "The ministry has a small majority"
+   ],
+   "answer": 0,
+   "source": "A163",
+   "quote": "required to exercise his functions or any of them in his discretion"
+  },
+  {
+   "id": "fd612ec2ae",
+   "topic": "parliament",
+   "question": "When may Parliament discuss the conduct of a Supreme Court judge in office?",
+   "options": [
+    "After a High Court inquiry",
+    "During Question Hour",
+    "Only on a motion for an address seeking the judge's removal",
+    "During any debate on the judiciary"
+   ],
+   "answer": 2,
+   "source": "A121",
+   "quote": "No discussion shall take place in Parliament with respect to the conduct of any Judge"
+  },
+  {
+   "id": "4b65c096fc",
+   "topic": "federal",
+   "question": "Residuary powers of legislation belong to:",
+   "options": [
+    "Parliament",
+    "The Supreme Court",
+    "State Legislatures",
+    "The President"
+   ],
+   "answer": 0,
+   "source": "A248",
+   "quote": "any matter not enumerated in the Concurrent List or State List"
+  },
+  {
+   "id": "f1bcc6cfe7",
+   "topic": "schedules",
+   "question": "The Fifth Schedule concerns the administration of:",
+   "options": [
+    "Scheduled Areas and Scheduled Tribes",
+    "Union territories",
+    "Tribal areas of Assam, Meghalaya, Tripura and Mizoram",
+    "Cantonments"
+   ],
+   "answer": 0,
+   "source": "S5",
+   "quote": "Scheduled Areas"
+  },
+  {
+   "id": "83fdfc1fa6",
+   "topic": "institutions",
+   "question": "Until Parliament provides otherwise, Supreme Court proceedings are in:",
+   "options": [
+    "Either Hindi or English at the judge's choice",
+    "English",
+    "Any scheduled language",
+    "Hindi"
+   ],
+   "answer": 1,
+   "source": "A348",
+   "quote": "all proceedings in the Supreme Court and in every High Court"
+  },
+  {
+   "id": "bdeaeac99d",
+   "topic": "parliament",
+   "question": "During an Emergency, the Lok Sabha's term may be extended by law by up to:",
+   "options": [
+    "Two years at a time",
+    "Six months in total",
+    "One year at a time",
+    "Five years at once"
+   ],
+   "answer": 2,
+   "source": "A83",
+   "quote": "extended by Parliament by law for a period not exceeding one year at a time"
+  },
+  {
+   "id": "56d9024bee",
+   "topic": "local",
+   "question": "The intermediate level of Panchayat may be skipped in a State with a population not exceeding:",
+   "options": [
+    "10 lakh",
+    "20 lakh",
+    "1 crore",
+    "50 lakh"
+   ],
+   "answer": 1,
+   "source": "A243B",
+   "quote": "not exceeding twenty lakhs"
+  },
+  {
+   "id": "ba8fe25617",
+   "topic": "rights",
+   "question": "Article 21 allows a person to be deprived of life or personal liberty only:",
+   "options": [
+    "By order of the President",
+    "According to procedure established by law",
+    "By due process decided by Parliament alone",
+    "During an Emergency"
+   ],
+   "answer": 1,
+   "source": "A21",
+   "quote": "except according to procedure established by law"
+  },
+  {
+   "id": "bfbeaf002f",
+   "topic": "principles",
+   "question": "Which of these is a Fundamental Duty?",
+   "options": [
+    "To learn Hindi",
+    "To practise a profession",
+    "To form associations",
+    "To develop the scientific temper, humanism and the spirit of inquiry"
+   ],
+   "answer": 3,
+   "source": "A51A",
+   "quote": "develop the scientific temper"
+  },
+  {
+   "id": "a8602655fa",
+   "topic": "judiciary",
+   "question": "A High Court judge needs how many years on the bench to qualify for the Supreme Court?",
+   "options": [
+    "Five",
+    "Three",
+    "Ten",
+    "Seven"
+   ],
+   "answer": 0,
+   "source": "A124",
+   "quote": "at least five years a Judge of a High Court"
+  },
+  {
+   "id": "5727338d3c",
+   "topic": "executive",
+   "question": "The President resigns by writing to:",
+   "options": [
+    "The Chief Justice of India",
+    "The Prime Minister",
+    "The Speaker of the Lok Sabha",
+    "The Vice-President"
+   ],
+   "answer": 3,
+   "source": "A56",
+   "quote": "writing under his hand addressed to the Vice-President"
+  },
+  {
+   "id": "b14b87c998",
+   "topic": "principles",
+   "question": "Which of these is in Article 51?",
+   "options": [
+    "Granting citizenship to refugees",
+    "Encouraging settlement of international disputes by arbitration",
+    "Joining military alliances",
+    "Regulating foreign trade"
+   ],
+   "answer": 1,
+   "source": "A51",
+   "quote": "international peace and security"
+  },
+  {
+   "id": "c7a927bcce",
+   "topic": "basics",
+   "question": "The Preamble secures justice of which three kinds?",
+   "options": [
+    "Legal, moral and political",
+    "Civil, political and religious",
+    "Social, economic and political",
+    "Social, legal and economic"
+   ],
+   "answer": 2,
+   "source": "A0",
+   "quote": "JUSTICE, social, economic and political"
+  },
+  {
+   "id": "26547d95e2",
+   "topic": "executive",
+   "question": "Who makes up the electoral college for the President?",
+   "options": [
+    "Elected MPs of both Houses and elected MLAs",
+    "Only elected members of the Lok Sabha and Rajya Sabha",
+    "Every registered voter",
+    "All MPs and all MLAs and MLCs"
+   ],
+   "answer": 0,
+   "source": "A54",
+   "quote": "the elected members of both Houses of Parliament"
+  },
+  {
+   "id": "ab1c4c97d9",
+   "topic": "judiciary",
+   "question": "Besides judges and advocates, who may qualify for appointment to the Supreme Court?",
+   "options": [
+    "A retired civil servant",
+    "A law professor of five years",
+    "A member of Parliament with a law degree",
+    "A distinguished jurist, in the President's opinion"
+   ],
+   "answer": 3,
+   "source": "A124",
+   "quote": "distinguished jurist"
+  },
+  {
+   "id": "478b54e815",
+   "topic": "institutions",
+   "question": "Seats are reserved in the Lok Sabha under Article 330 for:",
+   "options": [
+    "Economically weaker sections",
+    "Other Backward Classes",
+    "Religious minorities",
+    "Scheduled Castes and Scheduled Tribes"
+   ],
+   "answer": 3,
+   "source": "A330",
+   "quote": "Scheduled Castes"
+  },
+  {
+   "id": "5546826175",
+   "topic": "federal",
+   "question": "Parliament can make laws on State List matters for the whole country:",
+   "options": [
+    "During a financial year's first quarter",
+    "While a Proclamation of Emergency is in operation",
+    "Only on a Governor's request",
+    "Whenever the Union Cabinet wishes"
+   ],
+   "answer": 1,
+   "source": "A250",
+   "quote": "while a Proclamation of Emergency is in operation"
+  },
+  {
+   "id": "a062895d12",
+   "topic": "schedules",
+   "question": "How many languages does the Eighth Schedule list?",
+   "options": [
+    "15",
+    "18",
+    "22",
+    "24"
+   ],
+   "answer": 2,
+   "source": "S8",
+   "quote": "22. Urdu."
+  },
+  {
+   "id": "ac4048b577",
+   "topic": "parliament",
+   "question": "A constitutional amendment Bill must be passed in each House by:",
+   "options": [
+    "Two-thirds of the total membership",
+    "Half the members present",
+    "A majority of total membership and two-thirds of those present and voting",
+    "A simple majority"
+   ],
+   "answer": 2,
+   "source": "A368",
+   "quote": "majority of the total membership of that House and by a majority of not less than two-thirds of the members of that House present and voting"
+  },
+  {
+   "id": "0c68d462d5",
+   "topic": "federal",
+   "question": "Who chairs the GST Council?",
+   "options": [
+    "The Revenue Secretary",
+    "The Union Finance Minister",
+    "A State Finance Minister",
+    "The Prime Minister"
+   ],
+   "answer": 1,
+   "source": "A279A",
+   "quote": "Union Finance Minister"
+  },
+  {
+   "id": "61c5306e1f",
+   "topic": "states",
+   "question": "The minimum strength of a Legislative Council is:",
+   "options": [
+    "40",
+    "50",
+    "30",
+    "60"
+   ],
+   "answer": 0,
+   "source": "A171",
+   "quote": "in no case be less than forty"
+  },
+  {
+   "id": "5392d87563",
+   "topic": "institutions",
+   "question": "Which amendment added safeguards that made an Emergency harder to declare?",
+   "options": [
+    "38th Amendment",
+    "44th Amendment",
+    "42nd Amendment",
+    "52nd Amendment"
+   ],
+   "answer": 1,
+   "source": "M44",
+   "quote": "Made an Emergency harder to declare"
+  },
+  {
+   "id": "4467a28b30",
+   "topic": "parliament",
+   "question": "The minimum age for a Rajya Sabha member is:",
+   "options": [
+    "25 years",
+    "30 years",
+    "35 years",
+    "21 years"
+   ],
+   "answer": 1,
+   "source": "A84",
+   "quote": "not less than thirty years of age"
+  },
+  {
+   "id": "93c678d35f",
+   "topic": "institutions",
+   "question": "The Special Officer for linguistic minorities is appointed by:",
+   "options": [
+    "The Home Minister",
+    "The President",
+    "The Governor",
+    "Parliament"
+   ],
+   "answer": 1,
+   "source": "A350B",
+   "quote": "Special Officer for linguistic minorities"
+  },
+  {
+   "id": "1293579b56",
+   "topic": "rights",
+   "question": "The protection against being prosecuted and punished twice for the same offence is in:",
+   "options": [
+    "Article 20(3)",
+    "Article 21",
+    "Article 20(2)",
+    "Article 22(1)"
+   ],
+   "answer": 2,
+   "source": "A20",
+   "quote": "prosecuted and punished for the same offence more than once"
+  },
+  {
+   "id": "4afa2e1b44",
+   "topic": "judiciary",
+   "question": "Which Article makes law declared by the Supreme Court binding on all courts?",
+   "options": [
+    "Article 141",
+    "Article 144",
+    "Article 142",
+    "Article 13"
+   ],
+   "answer": 0,
+   "source": "A141",
+   "quote": "binding on all courts within the territory of India"
+  },
+  {
+   "id": "1b2615f648",
+   "topic": "federal",
+   "question": "For river water disputes, Parliament may by law:",
+   "options": [
+    "Require a referendum",
+    "Give the Governors the final word",
+    "Exclude the jurisdiction of the Supreme Court and other courts",
+    "Refer all of them to High Courts"
+   ],
+   "answer": 2,
+   "source": "A262",
+   "quote": "neither the Supreme Court nor any other court shall exercise jurisdiction"
+  },
+  {
+   "id": "c0e1cafae1",
+   "topic": "schedules",
+   "question": "The 92nd Amendment added which languages?",
+   "options": [
+    "Sindhi and Sanskrit",
+    "Bodo, Dogri, Maithili and Santhali",
+    "Odia and Punjabi",
+    "Konkani, Manipuri and Nepali"
+   ],
+   "answer": 1,
+   "source": "M92",
+   "quote": "Added Bodo, Dogri, Maithili and Santhali"
+  },
+  {
+   "id": "6ae240fcd1",
+   "topic": "basics",
+   "question": "Under Article 394, most of the Constitution came into force on:",
+   "options": [
+    "26 November 1949",
+    "1 April 1950",
+    "26 January 1950",
+    "15 August 1947"
+   ],
+   "answer": 2,
+   "source": "A394",
+   "quote": "twenty-sixth day of January, 1950"
+  },
+  {
+   "id": "4fc99a5650",
+   "topic": "basics",
+   "question": "A law under Article 2 or 3 that changes the First and Fourth Schedules is treated how?",
+   "options": [
+    "It takes effect only after a referendum",
+    "It is not deemed an amendment under Article 368",
+    "It needs ratification by half the States",
+    "It needs a special majority under Article 368"
+   ],
+   "answer": 1,
+   "source": "A4",
+   "quote": "shall be deemed to be an amendment of this Constitution for the purposes of article 368"
+  },
+  {
+   "id": "cb6c2714dd",
+   "topic": "principles",
+   "question": "The principle that men and women equally have a right to an adequate means of livelihood is in:",
+   "options": [
+    "Article 44",
+    "Article 41",
+    "Article 39",
+    "Article 42"
+   ],
+   "answer": 2,
+   "source": "A39",
+   "quote": "men and women equally, have the right to an adequate means of livelihood"
+  },
+  {
+   "id": "8fcf3e39cf",
+   "topic": "parliament",
+   "question": "The Speaker of the Lok Sabha is:",
+   "options": [
+    "Chosen by the House from its members",
+    "Elected by both Houses",
+    "Appointed by the President",
+    "Nominated by the Prime Minister"
+   ],
+   "answer": 0,
+   "source": "A93",
+   "quote": "choose two members of the House to be respectively Speaker and Deputy Speaker"
+  },
+  {
+   "id": "1a0c9e3c3d",
+   "topic": "federal",
+   "question": "Parliament may restrict freedom of inter-State trade when required:",
+   "options": [
+    "By a State's request only",
+    "Never",
+    "In the public interest",
+    "To raise revenue for one State"
+   ],
+   "answer": 2,
+   "source": "A302",
+   "quote": "in the public interest"
+  },
+  {
+   "id": "942894f61d",
+   "topic": "basics",
+   "question": "A Bill to form a new State may be introduced in Parliament only on whose recommendation?",
+   "options": [
+    "The President",
+    "The Prime Minister",
+    "The State Legislature concerned",
+    "The Supreme Court"
+   ],
+   "answer": 0,
+   "source": "A3",
+   "quote": "except on the recommendation of the President"
+  },
+  {
+   "id": "2b85a5da7c",
+   "topic": "parliament",
+   "question": "Which matter can make a Bill a Money Bill?",
+   "options": [
+    "Imposing a fine for an offence",
+    "Imposing or altering a tax",
+    "Changing a State's name",
+    "Charging a licence fee"
+   ],
+   "answer": 1,
+   "source": "A110",
+   "quote": "imposition, abolition, remission, alteration or regulation of any tax"
+  },
+  {
+   "id": "4384d85f16",
+   "topic": "federal",
+   "question": "A new Finance Commission is constituted every:",
+   "options": [
+    "Budget session",
+    "Ten years",
+    "Three years",
+    "Fifth year, or earlier if the President considers it necessary"
+   ],
+   "answer": 3,
+   "source": "A280",
+   "quote": "expiration of every fifth year"
+  },
+  {
+   "id": "7304e038cc",
+   "topic": "judiciary",
+   "question": "A dispute between the Union and a State falls under the Supreme Court's:",
+   "options": [
+    "Writ jurisdiction only",
+    "Original jurisdiction",
+    "Advisory jurisdiction",
+    "Appellate jurisdiction"
+   ],
+   "answer": 1,
+   "source": "A131",
+   "quote": "between the Government of India and one or more States"
+  },
+  {
+   "id": "9aef8ced83",
+   "topic": "executive",
+   "question": "A resolution to prefer a charge to impeach the President needs notice signed by at least:",
+   "options": [
+    "One-tenth of the members",
+    "Fifty members",
+    "One-fourth of the total members of that House",
+    "One-third of the members"
+   ],
+   "answer": 2,
+   "source": "A61",
+   "quote": "not less than one-fourth of the total number of members of the House"
+  },
+  {
+   "id": "9dc9f3dfca",
+   "topic": "states",
+   "question": "The Chief Minister is appointed by:",
+   "options": [
+    "The Speaker",
+    "The High Court",
+    "The President",
+    "The Governor"
+   ],
+   "answer": 3,
+   "source": "A164",
+   "quote": "The Chief Minister shall be appointed by the Governor"
+  },
+  {
+   "id": "f45730ca7f",
+   "topic": "schedules",
+   "question": "Betting and gambling is a subject on the:",
+   "options": [
+    "State List",
+    "Union List",
+    "Concurrent List",
+    "None; a residuary subject"
+   ],
+   "answer": 0,
+   "source": "S7",
+   "quote": "Betting and gambling"
+  },
+  {
+   "id": "a3362b3ea2",
+   "topic": "schedules",
+   "question": "The Fourth Schedule deals with:",
+   "options": [
+    "Oaths of office",
+    "Allocation of seats in the Rajya Sabha",
+    "Salaries of judges",
+    "Languages"
+   ],
+   "answer": 1,
+   "source": "S4",
+   "quote": "Uttar Pradesh"
+  },
+  {
+   "id": "759ec51a82",
+   "topic": "basics",
+   "question": "Under Article 9, a person who voluntarily acquires foreign citizenship:",
+   "options": [
+    "Keeps Indian citizenship as a second nationality",
+    "Is not a citizen of India by virtue of Article 5, 6 or 8",
+    "Loses it only by order of a court",
+    "Loses only the right to vote"
+   ],
+   "answer": 1,
+   "source": "A9",
+   "quote": "voluntarily acquired the citizenship of any foreign State"
+  },
+  {
+   "id": "143d22c813",
+   "topic": "schedules",
+   "question": "Under the Tenth Schedule, a party member is disqualified if they:",
+   "options": [
+    "Speak in a debate",
+    "Join a parliamentary committee",
+    "Miss one sitting",
+    "Voluntarily give up party membership"
+   ],
+   "answer": 3,
+   "source": "S10",
+   "quote": "voluntarily given up his membership"
+  },
+  {
+   "id": "14d8607af8",
+   "topic": "parliament",
+   "question": "The Speaker of the Lok Sabha votes:",
+   "options": [
+    "Only as a casting vote when votes are equal",
+    "First, before other members",
+    "On every Bill",
+    "Never"
+   ],
+   "answer": 0,
+   "source": "A100",
+   "quote": "casting vote in the case of an equality of votes"
+  },
+  {
+   "id": "aca3109448",
+   "topic": "parliament",
+   "question": "The minimum age for a Lok Sabha member is:",
+   "options": [
+    "21 years",
+    "30 years",
+    "25 years",
+    "18 years"
+   ],
+   "answer": 2,
+   "source": "A84",
+   "quote": "not less than twenty-five years of age"
+  },
+  {
+   "id": "9eb29687d7",
+   "topic": "judiciary",
+   "question": "Which amendment raised the High Court judges' retirement age to 62?",
+   "options": [
+    "15th Amendment",
+    "42nd Amendment",
+    "44th Amendment",
+    "1st Amendment"
+   ],
+   "answer": 0,
+   "source": "M15",
+   "quote": "Raised the retirement age of High Court judges from 60 to 62"
+  },
+  {
+   "id": "9b01b16700",
+   "topic": "local",
+   "question": "The Eleventh Schedule lists matters for:",
+   "options": [
+    "Municipalities",
+    "Scheduled Areas",
+    "State Legislatures",
+    "Panchayats"
+   ],
+   "answer": 3,
+   "source": "S11",
+   "quote": "Minor irrigation"
+  },
+  {
+   "id": "88aec61636",
+   "topic": "basics",
+   "question": "The 100th Amendment carried out an exchange of territory with which country?",
+   "options": [
+    "Bangladesh",
+    "Pakistan",
+    "Myanmar",
+    "Nepal"
+   ],
+   "answer": 0,
+   "source": "M100",
+   "quote": "exchange of enclaves and border land with Bangladesh"
+  },
+  {
+   "id": "220d581427",
+   "topic": "local",
+   "question": "Which amendment gave Municipalities constitutional status?",
+   "options": [
+    "65th Amendment",
+    "86th Amendment",
+    "73rd Amendment",
+    "74th Amendment"
+   ],
+   "answer": 3,
+   "source": "M74",
+   "quote": "Gave municipalities constitutional status"
+  },
+  {
+   "id": "e9d678431b",
+   "topic": "executive",
+   "question": "What may the President do with advice from the Council of Ministers?",
+   "options": [
+    "Reject it permanently",
+    "Put it to a referendum",
+    "Refer it to the Supreme Court for a binding order",
+    "Require it to be reconsidered, then act on the advice given after that"
+   ],
+   "answer": 3,
+   "source": "A74",
+   "quote": "require the Council of Ministers to reconsider such advice"
+  },
+  {
+   "id": "54189fe9e8",
+   "topic": "basics",
+   "question": "Which Article lets Parliament admit or establish new States?",
+   "options": [
+    "Article 2",
+    "Article 3",
+    "Article 4",
+    "Article 1"
+   ],
+   "answer": 0,
+   "source": "A2",
+   "quote": "admit into the Union, or establish, new States"
+  },
+  {
+   "id": "281e9481d3",
+   "topic": "schedules",
+   "question": "The 39th Amendment dealt with:",
+   "options": [
+    "Privy purses",
+    "Voting age",
+    "Election disputes of high offices",
+    "Panchayats"
+   ],
+   "answer": 2,
+   "source": "M39",
+   "quote": "Took disputes over the election of the President, Prime Minister and others out of the ordinary courts"
+  },
+  {
+   "id": "75746960f6",
+   "topic": "local",
+   "question": "A 'Metropolitan area' has a population of at least:",
+   "options": [
+    "10 lakh",
+    "5 lakh",
+    "20 lakh",
+    "50 lakh"
+   ],
+   "answer": 0,
+   "source": "A243P",
+   "quote": "population of ten lakhs or more"
+  },
+  {
+   "id": "0c82f3af76",
+   "topic": "institutions",
+   "question": "Which castes are Scheduled Castes for a State is first specified by:",
+   "options": [
+    "The National Commission",
+    "The State Legislature alone",
+    "The President, after consulting the Governor",
+    "The Supreme Court"
+   ],
+   "answer": 2,
+   "source": "A341",
+   "quote": "Scheduled Castes"
+  },
+  {
+   "id": "6ffa7fc904",
+   "topic": "states",
+   "question": "A Governor's power to issue Ordinances is used:",
+   "options": [
+    "Only when the Assembly is dissolved",
+    "Whenever the Chief Minister asks, even in session",
+    "Only during President's rule",
+    "When the Legislature is not in session"
+   ],
+   "answer": 3,
+   "source": "A213",
+   "quote": "except when the Legislative Assembly of a State is in session"
+  },
+  {
+   "id": "535fcc8a73",
+   "topic": "rights",
+   "question": "Which freedom is part of Article 19(1)?",
+   "options": [
+    "To receive free education",
+    "To vote in elections",
+    "To own property",
+    "To practise any profession or carry on any trade"
+   ],
+   "answer": 3,
+   "source": "A19",
+   "quote": "to practise any profession, or to carry on any occupation, trade or business"
+  },
+  {
+   "id": "c5d0128d18",
+   "topic": "parliament",
+   "question": "A joint sitting cannot be held for:",
+   "options": [
+    "A Bill delayed over six months",
+    "An ordinary Bill rejected by one House",
+    "A Money Bill",
+    "A Bill on which the Houses disagree about amendments"
+   ],
+   "answer": 2,
+   "source": "A108",
+   "quote": "nothing in this clause shall apply to a Money Bill"
+  },
+  {
+   "id": "1fadbb6832",
+   "topic": "schedules",
+   "question": "Which of these is in the Eighth Schedule?",
+   "options": [
+    "Bhojpuri",
+    "Rajasthani",
+    "English",
+    "Santhali"
+   ],
+   "answer": 3,
+   "source": "S8",
+   "quote": "Santhali"
+  },
+  {
+   "id": "338a1a7e93",
+   "topic": "executive",
+   "question": "Which amendment capped the size of Councils of Ministers?",
+   "options": [
+    "86th Amendment",
+    "52nd Amendment",
+    "91st Amendment",
+    "97th Amendment"
+   ],
+   "answer": 2,
+   "source": "M91",
+   "quote": "Capped ministries at 15 per cent of the House"
+  },
+  {
+   "id": "e28f1aa19e",
+   "topic": "rights",
+   "question": "The Right to Education under Article 21A covers children aged:",
+   "options": [
+    "6 to 18 years",
+    "5 to 16 years",
+    "3 to 14 years",
+    "6 to 14 years"
+   ],
+   "answer": 3,
+   "source": "A21A",
+   "quote": "children of the age of six to fourteen years"
+  },
+  {
+   "id": "5511d43573",
+   "topic": "parliament",
+   "question": "A Money Bill can be introduced:",
+   "options": [
+    "Only in the Rajya Sabha",
+    "Only in the Lok Sabha",
+    "Only in a joint sitting",
+    "In either House"
+   ],
+   "answer": 1,
+   "source": "A109",
+   "quote": "shall not be introduced in the Council of States"
+  }
+ ]
+}

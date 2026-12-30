@@ -77,6 +77,10 @@ class Analytics {
   Future<void> sectionOpened(String section) =>
       _log('section_opened', {'section': section});
 
+  /// A quiz was taken to the end. [mode] is daily, topic, mistakes or a mock.
+  Future<void> quizFinished(String mode, int score, int total) =>
+      _log('quiz_finished', {'mode': mode, 'score': score, 'total': total});
+
   /// A guest signed in with Google. [upgraded] is false in the rare case where
   /// the Google account already existed and the guest's library was left
   /// behind — worth watching, because if it is common the upgrade prompt is

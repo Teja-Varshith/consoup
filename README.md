@@ -20,3 +20,15 @@ AB:1F:43:37:DB:65:12:C7:3E:B8:B4:61:74:FD:6E:8D:C3:B0:DE:EF
 
 Also enable Google in Firebase Console > Authentication > Sign-in method. Then uninstall
 the existing app from the device and run the command above again.
+
+## Quiz questions
+
+The questions are in `scripts/quiz/`, one file a topic, each with the right
+answer first and the words from the source it rests on. After editing, run
+
+```text
+python scripts/build_quiz.py
+```
+
+It writes `assets/quiz.json` and refuses if a quoted passage is no longer in the
+article, schedule or amendment it cites. Run it too after rebuilding the text.
