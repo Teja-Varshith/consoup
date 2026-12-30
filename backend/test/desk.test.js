@@ -120,3 +120,8 @@ test('a short AI limit tells the page how long to wait, a long one does not', as
     assert.equal(out.wait, code === 429 ? wait : undefined);
   }
 });
+
+test('one article makes one card, a pasted page can make several', async () => {
+  const two = async () => ({ stories: [STORY, { ...STORY, headline: 'Another story altogether' }] });
+  for (const most of [1, undefined]) assert.equal((await writeCards({ text: SOURCE, source: { name: 'P' }, most }, () => true, two)).cards.length, most ?? 2);
+});

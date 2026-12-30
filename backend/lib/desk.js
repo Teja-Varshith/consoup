@@ -41,7 +41,7 @@ export function makeDesk({ store, article, key, hasAi = true, now = Date.now, re
 
       const source = { name: given.name || got?.name || '', url: got?.url || given.url };
       const { cards, opinions } = got
-        ? await read.write({ text: got.text, source }, hasArticle)
+        ? await read.write({ text: got.text, source, most: type === 'link' ? 1 : 8 }, hasArticle)
         : { cards: [shape({ sources: [source] }, hasArticle)], opinions: 0 };
       for (const card of cards) {
         await store.put({ id: randomUUID(), status: 'draft', createdAt: now(), card, source: got?.text.slice(0, MAX_TEXT) ?? '' });

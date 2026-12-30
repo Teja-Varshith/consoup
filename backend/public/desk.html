@@ -99,7 +99,7 @@ function drawKinds() {
   $('f-text').hidden = !['text', 'transcript'].includes(kind);
   $('f-url').hidden = ['image', 'blank'].includes(kind);
   $('textlabel').textContent = kind === 'transcript' ? 'Paste the video transcript' : 'Paste the article text';
-  $('urllabel').textContent = kind === 'link' ? 'Links, one after another with a space' : 'Link to it, for credit';
+  $('urllabel').textContent = kind === 'link' ? 'Links to stories, with a space between. One card each.' : 'Link to it, for credit';
   $('make').textContent = kind === 'blank' ? 'Start a blank card' : 'Make cards';
 }
 
