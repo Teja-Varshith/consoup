@@ -13,7 +13,7 @@ import 'package:indian_constitution/shared/app_colors.dart';
 enum AppDestination {
   home('Home', Iconsax.home_2_copy, Iconsax.home_2),
   today('Today', Iconsax.calendar_1_copy, Iconsax.calendar_1),
-  search('Search', Iconsax.search_normal_1_copy, Iconsax.search_normal_1),
+  search('Search', Iconsax.search_normal_1_copy, Icons.search_rounded),
   bills('Bills', Iconsax.document_text_copy, Iconsax.document_text),
   saved('Saved', Iconsax.bookmark_copy, Iconsax.bookmark);
 

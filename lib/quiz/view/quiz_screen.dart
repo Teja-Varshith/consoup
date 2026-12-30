@@ -1,3 +1,4 @@
+import 'package:indian_constitution/shared/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -32,13 +33,32 @@ class QuizScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
               children: [
                 _Today(progress: progress, today: today),
-                const ListHeading('Learn'),
-                SectionTile(
-                  badge: '${bank.value!.lessons.length}',
-                  title: 'Lessons',
-                  subtitle: 'Read a page, then match what was on it',
-                  accent: AppColors.chakra,
+                const SizedBox(height: 16),
+                DepthCard(
                   onTap: () => context.push(AppRoute.quizLessons),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.shield,
+                        color: AppColors.chakra,
+                        size: 30,
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Lessons', style: theme.textTheme.titleLarge),
+                            Text(
+                              'Read a page, then match it',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded),
+                    ],
+                  ),
                 ),
                 const ListHeading('Practise by topic'),
                 for (final (i, topic) in bank.value!.topics.indexed)
@@ -115,40 +135,38 @@ class _Today extends StatelessWidget {
     final started =
         progress.dailyDay == dayKey(today) && progress.dailyPicks.isNotEmpty;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Daily quiz', style: theme.textTheme.headlineSmall),
-            const SizedBox(height: 4),
-            Text(
-              done
-                  ? 'Done for today. Come back tomorrow.'
-                  : 'Five questions, new every day.',
-              style: theme.textTheme.bodyMedium,
+    return DepthCard(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text('Daily quiz', style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            done
+                ? 'Done for today. Come back tomorrow.'
+                : 'Five questions, new every day.',
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 14),
+          Text(
+            progress.bestStreak == 0
+                ? 'Start a streak today'
+                : '$streak day streak · best ${progress.bestStreak}',
+            style: theme.textTheme.titleMedium?.copyWith(
+              color: AppColors.saffron,
             ),
-            const SizedBox(height: 14),
-            Text(
-              '$streak day streak · best ${progress.bestStreak}',
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: AppColors.saffron,
-              ),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () => context.push(AppRoute.quizDaily),
-              child: Text(
-                done
-                    ? 'See today’s result'
-                    : started
-                    ? 'Carry on'
-                    : 'Start today’s quiz',
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          DepthButton(
+            done
+                ? 'See today’s result'
+                : started
+                ? 'Carry on'
+                : 'Start today’s quiz',
+            onPressed: () => context.push(AppRoute.quizDaily),
+          ),
+        ],
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:indian_constitution/shared/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -104,21 +105,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                     onPageChanged: (page) => setState(() => _at = page),
                     itemBuilder: (_, i) => _Story(cards[i]),
                   )
-                : Center(
-                    child: news.isLoading
-                        ? const CircularProgressIndicator()
-                        : Padding(
-                            padding: const EdgeInsets.all(32),
-                            child: Text(
-                              news.hasError
-                                  ? 'The news could not be loaded. Check your '
-                                        'connection and open this page again.'
-                                  : 'No stories yet. New ones appear here as '
-                                        'they are published.',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).reading.articleBody,
-                            ),
-                          ),
+                : news.isLoading
+                ? const Center(child: CircularProgressIndicator())
+                : EmptyState(
+                    news.hasError
+                        ? 'The news could not be loaded. Check your '
+                              'connection and open this page again.'
+                        : 'No stories yet. New ones appear here as '
+                              'they are published.',
                   ),
           ),
           if (cards.isNotEmpty)

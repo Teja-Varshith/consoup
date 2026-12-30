@@ -1,7 +1,7 @@
+import 'package:indian_constitution/shared/ashoka_chakra.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:indian_constitution/amendments/model/amendment.dart';
 import 'package:indian_constitution/articles/model/article.dart';
 import 'package:indian_constitution/home/view/app_bottom_nav.dart';
@@ -261,12 +261,11 @@ class _Empty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              bookmarked ? Iconsax.bookmark_copy : Iconsax.tick_circle_copy,
-              size: 40,
-              color: AppColors.inkMuted,
+            AshokaChakra(
+              size: 64,
+              color: AppColors.chakra.withValues(alpha: 0.18),
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 20),
             Text(
               bookmarked ? 'Nothing bookmarked yet' : 'Nothing marked read yet',
               style: reading.articleTitle.copyWith(fontSize: 19),

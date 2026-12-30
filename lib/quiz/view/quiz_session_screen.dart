@@ -1,3 +1,4 @@
+import 'package:indian_constitution/shared/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -167,9 +168,9 @@ class _QuizSessionState extends ConsumerState<QuizSessionScreen> {
             top: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-              child: FilledButton(
+              child: DepthButton(
+                _at + 1 < questions.length ? 'Next' : 'See result',
                 onPressed: _next,
-                child: Text(_at + 1 < questions.length ? 'Next' : 'See result'),
               ),
             ),
           ),
@@ -202,12 +203,12 @@ class _QuizSessionState extends ConsumerState<QuizSessionScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          FilledButton(
+          DepthButton(
+            'Share result',
             onPressed: () => shareCard(
               _plate,
               'I scored $_score of ${questions.length} on today’s ConSoup quiz.',
             ),
-            child: const Text('Share result'),
           ),
           const SizedBox(height: 10),
           Text(

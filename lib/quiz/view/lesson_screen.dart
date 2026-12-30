@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:indian_constitution/shared/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -205,7 +206,7 @@ class _Read extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-            child: FilledButton(onPressed: onNext, child: const Text('Next')),
+            child: DepthButton('Next', onPressed: onNext),
           ),
         ],
       ),
@@ -530,10 +531,7 @@ class _Done extends StatelessWidget {
             style: theme.reading.articleBody,
           ),
           const SizedBox(height: 28),
-          FilledButton(
-            onPressed: onClose,
-            child: const Text('Back to the lessons'),
-          ),
+          DepthButton('Back to the lessons', onPressed: onClose),
         ],
       ),
     );

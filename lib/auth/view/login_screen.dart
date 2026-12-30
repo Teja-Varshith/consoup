@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:indian_constitution/shared/brand.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,7 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               builder: (context, constraints) {
                 return Column(
                   children: [
-                    const _TirangaRule(),
+                    const TirangaRule(),
                     Expanded(child: WordCloudBackground()),
                     ConstrainedBox(
                       // The card takes what it needs and scrolls internally
@@ -203,11 +204,15 @@ class _LoginCard extends StatelessWidget {
                       // is for. Deliberately not "THE CONSTITUTION OF INDIA" in
                       // capitals, which is the document's own title and made
                       // the app look like the government's edition of it.
-                      Text(
-                        'AN INDEPENDENT CONSTITUTION READER',
-                        style: textTheme.labelSmall?.copyWith(
-                          letterSpacing: 1.6,
-                          fontWeight: FontWeight.w600,
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          'AN INDEPENDENT CONSTITUTION READER',
+                          style: textTheme.labelSmall?.copyWith(
+                            letterSpacing: 0.8,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -338,25 +343,6 @@ class _HeadlineCarousel extends StatelessWidget {
           }),
         ),
       ],
-    );
-  }
-}
-
-/// The saffron / white / green rule that anchors the screen to the tiranga.
-class _TirangaRule extends StatelessWidget {
-  const _TirangaRule();
-
-  @override
-  Widget build(BuildContext context) {
-    return const SizedBox(
-      height: 3,
-      child: Row(
-        children: [
-          Expanded(child: ColoredBox(color: AppColors.saffronBright)),
-          Expanded(child: ColoredBox(color: AppColors.rule)),
-          Expanded(child: ColoredBox(color: AppColors.seal)),
-        ],
-      ),
     );
   }
 }
