@@ -14,6 +14,8 @@ import 'package:indian_constitution/bills/view/bills_screen.dart';
 import 'package:indian_constitution/home_screen.dart';
 import 'package:indian_constitution/library/view/saved_screen.dart';
 import 'package:indian_constitution/providers.dart';
+import 'package:indian_constitution/quiz/view/lesson_screen.dart';
+import 'package:indian_constitution/quiz/view/lessons_screen.dart';
 import 'package:indian_constitution/quiz/view/mistakes_screen.dart';
 import 'package:indian_constitution/quiz/view/mock_screen.dart';
 import 'package:indian_constitution/quiz/view/quiz_screen.dart';
@@ -21,7 +23,6 @@ import 'package:indian_constitution/quiz/view/quiz_session_screen.dart';
 import 'package:indian_constitution/schedules/view/schedule_screen.dart';
 import 'package:indian_constitution/search/view/search_screen.dart';
 import 'package:indian_constitution/shared/analytics.dart';
-import 'package:indian_constitution/today/view/lesson_screen.dart';
 import 'package:indian_constitution/today/view/today_screen.dart';
 
 class AppRoute {
@@ -61,9 +62,6 @@ class AppRoute {
 
   /// Current affairs.
   static const today = '/today';
-  static const lesson = '/today/lesson/:id';
-  static String lessonPath(String id) =>
-      '/today/lesson/${Uri.encodeComponent(id)}';
 
   /// Bills before Parliament, and one of them by its key.
   static const bills = '/bills';
@@ -74,6 +72,9 @@ class AppRoute {
   /// Quizzes: the list of them, and each kind.
   static const quiz = '/quiz';
   static const quizDaily = '/quiz/daily';
+  static const quizLessons = '/quiz/lessons';
+  static const lesson = '/quiz/lesson/:id';
+  static String lessonPath(String id) => '/quiz/lesson/$id';
   static const quizTopic = '/quiz/topic/:id';
 
   static String quizTopicPath(String id) => '/quiz/topic/$id';
@@ -185,12 +186,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const TodayScreen(),
       ),
       GoRoute(
-        name: 'lesson',
-        path: AppRoute.lesson,
-        builder: (context, state) =>
-            LessonScreen(from: state.pathParameters['id'] ?? ''),
-      ),
-      GoRoute(
         name: 'search',
         path: AppRoute.search,
         builder: (context, state) => const SearchScreen(),
@@ -228,6 +223,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoute.quizDaily,
         builder: (context, state) =>
             const QuizSessionScreen(mode: QuizMode.daily),
+      ),
+      GoRoute(
+        name: 'quiz-lessons',
+        path: AppRoute.quizLessons,
+        builder: (context, state) => const LessonsScreen(),
+      ),
+      GoRoute(
+        name: 'lesson',
+        path: AppRoute.lesson,
+        builder: (context, state) =>
+            LessonScreen(topic: state.pathParameters['id'] ?? ''),
       ),
       GoRoute(
         name: 'quiz-topic',

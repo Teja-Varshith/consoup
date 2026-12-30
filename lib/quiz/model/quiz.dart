@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:indian_constitution/routes.dart';
 
 /// Questions in a day's quiz.
 const dailySize = 5;
@@ -49,13 +50,56 @@ class Question {
   );
 
   /// The article or schedule number, or the amendment's.
-  String get sourceNumber => source.substring(1);
+  String get sourceNumber => Source(source).number;
 
-  String get sourceLabel => switch (source[0]) {
-    'S' => 'Schedule $sourceNumber',
-    'M' => 'Amendment $sourceNumber',
-    _ => sourceNumber == '0' ? 'the Preamble' : 'Article $sourceNumber',
+  String get sourceLabel => Source(source).label;
+}
+
+/// A place in the app's text, written as [Question.source] is.
+extension type const Source(String ref) {
+  String get number => ref.substring(1);
+
+  String get label => switch (ref[0]) {
+    'S' => 'Schedule $number',
+    'M' => 'Amendment $number',
+    _ => number == '0' ? 'the Preamble' : 'Article $number',
   };
+
+  /// Where the app shows it. The Preamble lives on the home screen, so null.
+  String? get path => switch (ref[0]) {
+    'S' => AppRoute.schedulePath(int.parse(number)),
+    'M' => AppRoute.amendmentPath(int.parse(number)),
+    _ => number == '0' ? null : AppRoute.articlePath(number),
+  };
+}
+
+/// One page of a lesson, and what is matched after reading it.
+@immutable
+class LessonPage {
+  final String title;
+  final String text;
+  final List<({String term, String meaning})> pairs;
+  final List<Source> sources;
+
+  const LessonPage({
+    required this.title,
+    required this.text,
+    required this.pairs,
+    required this.sources,
+  });
+
+  factory LessonPage.fromJson(Map<String, dynamic> j) {
+    final pairs = (j['pairs'] as List).cast<Map<String, dynamic>>();
+    return LessonPage(
+      title: j['title'] as String,
+      text: j['text'] as String,
+      pairs: [
+        for (final p in pairs)
+          (term: p['term'] as String, meaning: p['meaning'] as String),
+      ],
+      sources: {for (final p in pairs) Source(p['source'] as String)}.toList(),
+    );
+  }
 }
 
 /// Every question, as scripts/build_quiz.py wrote them.
@@ -65,7 +109,10 @@ class QuizBank {
   final List<Question> questions;
   final Map<String, Question> byId;
 
-  QuizBank(this.topics, this.questions)
+  /// Lesson pages by topic id.
+  final Map<String, List<LessonPage>> lessons;
+
+  QuizBank(this.topics, this.questions, [this.lessons = const {}])
     : byId = {for (final q in questions) q.id: q};
 
   factory QuizBank.fromJson(Map<String, dynamic> j) => QuizBank(
@@ -77,7 +124,16 @@ class QuizBank {
       for (final q in (j['questions'] as List).cast<Map<String, dynamic>>())
         Question.fromJson(q),
     ],
+    {
+      for (final l in (j['lessons'] as List).cast<Map<String, dynamic>>())
+        l['topic'] as String: [
+          for (final p in (l['pages'] as List).cast<Map<String, dynamic>>())
+            LessonPage.fromJson(p),
+        ],
+    },
   );
+
+  List<LessonPage> lesson(String topic) => lessons[topic] ?? const [];
 
   List<Question> ofTopic(String id) => [
     for (final q in questions)

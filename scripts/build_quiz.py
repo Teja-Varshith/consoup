@@ -2,7 +2,8 @@
 
     python scripts/build_quiz.py     # writes assets/quiz.json
 
-The questions live in scripts/quiz/, one file a topic. They were written by an
+The questions live in scripts/quiz/, one file a topic, and the read-and-match
+lessons in scripts/quiz/lessons.py. They were written by an
 AI model (Claude) in December 2026 and not checked by a lawyer; the app says so.
 
 Every question names its source (an article, schedule or amendment) and quotes
@@ -60,6 +61,27 @@ def load_sources() -> dict[str, str]:
     return sources
 
 
+def lessons(sources: dict[str, str], failures: list[str]) -> list[dict]:
+    """The lessons in scripts/quiz/lessons.py, their pairs held to the same rule."""
+    written = import_module("lessons").LESSONS
+    out = []
+    for topic in TOPICS:
+        pages = []
+        for title, text, pairs in written[topic]:
+            for ref, quote, term, _ in pairs:
+                if ref not in sources or plain(quote) not in sources[ref]:
+                    failures.append(f"lesson {topic}: {term!r} quotes words not in {ref}: {quote!r}")
+            for side in (2, 3):
+                if len({p[side] for p in pairs}) != len(pairs):
+                    failures.append(f"lesson {topic}: {title!r} repeats a term or meaning")
+            pages.append({
+                "title": title, "text": text,
+                "pairs": [{"term": t, "meaning": m, "source": ref} for ref, _, t, m in pairs],
+            })
+        out.append({"topic": topic, "pages": pages})
+    return out
+
+
 def build() -> tuple[dict, list[str]]:
     sys.path.insert(0, str(Path(__file__).resolve().parent / "quiz"))
     sources = load_sources()
@@ -95,7 +117,8 @@ def build() -> tuple[dict, list[str]]:
         failures.append("two questions share an id")
     # Mixed, so that neighbours (which the daily quiz takes) differ in topic.
     questions.sort(key=lambda q: hashlib.sha1(f"order:{q['id']}".encode()).hexdigest())
-    return {"topics": topics, "questions": questions}, failures
+    taught = lessons(sources, failures)
+    return {"topics": topics, "questions": questions, "lessons": taught}, failures
 
 
 def main() -> None:
@@ -104,7 +127,7 @@ def main() -> None:
         print("\n".join(failures))
         sys.exit(f"{len(failures)} problems; nothing written")
     OUT.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(bank['questions'])} questions in {len(bank['topics'])} topics")
+    print(f"{len(bank['questions'])} questions and {len(bank['lessons'])} lessons in {len(bank['topics'])} topics")
 
 
 if __name__ == "__main__":

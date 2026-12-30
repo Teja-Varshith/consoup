@@ -16,9 +16,6 @@ const newsCategories = {
 
 typedef NewsSource = ({String name, Uri? url});
 
-/// Two things from a story that belong together, for the check after it.
-typedef NewsPair = ({String term, String meaning});
-
 /// One story: what happened, why it matters, and where it came from.
 @immutable
 class NewsCard {
@@ -29,9 +26,6 @@ class NewsCard {
   final String category;
   final List<String> articles;
   final List<NewsSource> sources;
-
-  /// Approved at the desk with the card. Empty where there is nothing to match.
-  final List<NewsPair> pairs;
   final DateTime day;
   final int publishedAt;
 
@@ -43,7 +37,6 @@ class NewsCard {
     required this.category,
     required this.articles,
     required this.sources,
-    required this.pairs,
     required this.day,
     required this.publishedAt,
   });
@@ -57,15 +50,6 @@ class NewsCard {
     final at = j['publishedAt'];
     if (text('headline').isEmpty || text('what').isEmpty) return null;
     if (day == null || at is! num) return null;
-    final pairs = <NewsPair>[
-      if (j['pairs'] case final List<dynamic> list)
-        for (final p in list.whereType<Map<dynamic, dynamic>>())
-          if ((p['term'], p['meaning']) case (
-            final String term,
-            final String meaning,
-          ) when term.isNotEmpty && meaning.isNotEmpty)
-            (term: term, meaning: meaning),
-    ];
     return NewsCard._(
       id: id,
       headline: text('headline'),
@@ -81,7 +65,6 @@ class NewsCard {
             if (s['name'] case final String name when name.isNotEmpty)
               (name: name, url: _web(s['url'])),
       ],
-      pairs: pairs.length < 2 ? const [] : pairs.take(4).toList(),
       day: day,
       publishedAt: at.toInt(),
     );

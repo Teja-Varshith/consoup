@@ -50,9 +50,3 @@ To publish to everyone, deploy the Firestore rules, add
 Photos are read by `qwen/qwen3.8-27b` on Groq; `AI_VISION_MODEL` changes that.
 
 Tests: `npm test`
-
-## Lessons
-
-A card can carry two to four match-up pairs. The desk drafts them with the card;
-check them like the rest of it, one `term = meaning` a line. In the app, a story
-with pairs offers a lesson: read, match, then the next story.

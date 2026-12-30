@@ -46,25 +46,6 @@ test('nothing reaches the app until it is approved, and the source text never do
   assert.equal(d.cards().length, 0);
 });
 
-test('match-up pairs are tidied, checked and published with the card', async () => {
-  const pairs = [
-    { term: 'Supreme Court', meaning: 'Set the six-month deadline.' },
-    { term: 'States', meaning: 'Must appoint the judges' },
-    { term: 'states', meaning: 'A second go at the same term' },
-    { term: 'No meaning', meaning: '' },
-  ];
-  const d = desk({ ...STORY, pairs });
-  await d.call(add);
-  const [item] = (await d.call({ action: 'list' })).items;
-  assert.deepEqual(item.card.pairs.map((p) => p.term), ['Supreme Court', 'States']);
-  const wrong = [...item.card.pairs, { term: 'Courts', meaning: '99 of them' }];
-  const saved = await d.call({ action: 'save', id: item.id, card: { ...item.card, pairs: wrong } });
-  assert.match(saved.item.look.join(' '), /figure: 99\./);
-  await d.call({ action: 'publish', id: item.id });
-  assert.equal(d.cards()[0].pairs.length, 3);
-  assert.deepEqual(shape({ pairs: [pairs[0]] }, () => true).pairs, []);
-});
-
 test('copied wording cannot be published, before or after going live', async () => {
   const copied = SOURCE.split('. ')[0];
   const d = desk({ ...STORY, what: copied });

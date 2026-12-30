@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:indian_constitution/quiz/model/quiz.dart';
 import 'package:indian_constitution/quiz/model/quiz_progress.dart';
 import 'package:indian_constitution/quiz/repository/quiz_repository.dart';
+import 'package:indian_constitution/quiz/view/lesson_screen.dart';
+import 'package:indian_constitution/quiz/view/lessons_screen.dart';
 import 'package:indian_constitution/quiz/view/mistakes_screen.dart';
 import 'package:indian_constitution/quiz/view/mock_screen.dart';
 import 'package:indian_constitution/quiz/view/question_view.dart';
@@ -250,5 +252,57 @@ void main() {
       );
       expect(tester.takeException(), isNull, reason: '$screen');
     }
+  });
+
+  testWidgets('a lesson reads a page, matches it and counts', (tester) async {
+    final pages = _bank.lesson('rights');
+    await pumpScreen(tester, const LessonScreen(topic: 'rights'));
+    await shot(tester, 'lesson_read');
+    for (final page in pages) {
+      await tester.tap(find.text('Next'));
+      await settle(tester);
+      for (final pair in page.pairs) {
+        await tester.tap(find.text(pair.term));
+        await tester.tap(find.text(pair.meaning));
+        await settle(tester);
+      }
+      await shot(tester, 'lesson_match');
+      await tester.tap(find.text('Confirm'));
+      await settle(tester);
+      expect(find.text('You matched 3 of 3.'), findsOneWidget);
+      await tester.tap(find.text('Next'));
+      await settle(tester);
+    }
+    expect(find.text('You matched 9 of 9.'), findsOneWidget);
+  });
+
+  testWidgets('every lesson page fits a small phone with large text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final topic in _bank.topics) {
+      expect(_bank.lesson(topic.id), hasLength(3), reason: topic.id);
+    }
+    await pumpScreen(
+      tester,
+      const LessonScreen(topic: 'rights'),
+      width: 320,
+      height: 600,
+    );
+    await tester.tap(find.text('Next'));
+    await settle(tester);
+    await tester.ensureVisible(find.text('I don’t know'));
+    await tester.tap(find.text('I don’t know'));
+    await settle(tester);
+    expect(find.text('You matched 0 of 3.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the lessons list opens a lesson', (tester) async {
+    await pumpScreen(tester, const LessonsScreen());
+    await tester.tap(find.text('Fundamental Rights'));
+    await settle(tester);
+    expect(find.text('route:/quiz/lesson/rights'), findsOneWidget);
   });
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:indian_constitution/quiz/model/quiz.dart';
-import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
 
@@ -145,13 +144,7 @@ class SourceNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final number = question.sourceNumber;
-    final path = switch (question.source[0]) {
-      'S' => AppRoute.schedulePath(int.parse(number)),
-      'M' => AppRoute.amendmentPath(int.parse(number)),
-      // The Preamble lives on the home screen, not on an article page.
-      _ => number == '0' ? null : AppRoute.articlePath(number),
-    };
+    final path = Source(question.source).path;
 
     return Container(
       margin: const EdgeInsets.only(top: 12),

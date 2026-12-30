@@ -184,9 +184,6 @@ function drawCard(item) {
   const cat = el('select', { onchange: (e) => { card.category = e.target.value; keep(); } },
     ...Object.entries(data.categories).map(([k, v]) => el('option', { value: k, textContent: v, selected: k === card.category })));
   const arts = el('input', { value: card.articles.join(', '), placeholder: '14, 21A', oninput: (e) => { card.articles = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); keep(); } });
-  const pairs = el('textarea', { rows: 4, placeholder: 'RBI = Sets the repo rate',
-    value: (card.pairs ?? []).map((p) => `${p.term} = ${p.meaning}`).join('\n'),
-    oninput: (e) => { card.pairs = e.target.value.split('\n').map((l) => { const [term, ...rest] = l.split('='); return { term: term.trim(), meaning: rest.join('=').trim() }; }).filter((p) => p.term || p.meaning); keep(); } });
   const sources = el('div');
   while (card.sources.length < 2) card.sources.push({ name: '', url: '' });
   card.sources.forEach((s, i) => sources.append(el('div', { className: 'src' },
@@ -210,7 +207,6 @@ function drawCard(item) {
   const titles = item.card.articles.map((a) => `Article ${a}: ${item.articleTitles[a]}`).join('. ');
   return el('article', { className: 'card' },
     field('Headline', area('headline', 'head', 2)), field('What happened', area('what', '', 4)), field('Why it matters', area('why', '', 3)),
-    field('Match-up check: two to four lines of “term = meaning”, or leave empty', pairs),
     el('div', { className: 'two' }, field('Category', cat), field('Linked articles', arts)),
     titles ? el('p', { className: 'small', textContent: titles }) : null,
     el('label', { textContent: 'Sources' }), sources,

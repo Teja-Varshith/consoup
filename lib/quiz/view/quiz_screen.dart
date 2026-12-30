@@ -32,6 +32,14 @@ class QuizScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
               children: [
                 _Today(progress: progress, today: today),
+                const ListHeading('Learn'),
+                SectionTile(
+                  badge: '${bank.value!.lessons.length}',
+                  title: 'Lessons',
+                  subtitle: 'Read a page, then match what was on it',
+                  accent: AppColors.chakra,
+                  onTap: () => context.push(AppRoute.quizLessons),
+                ),
                 const ListHeading('Practise by topic'),
                 for (final (i, topic) in bank.value!.topics.indexed)
                   _topic(context, i, topic, bank.value!, progress),

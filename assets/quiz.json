@@ -4764,5 +4764,755 @@
    "source": "A109",
    "quote": "shall not be introduced in the Council of States"
   }
+ ],
+ "lessons": [
+  {
+   "topic": "basics",
+   "pages": [
+    {
+     "title": "The Preamble",
+     "text": "The Preamble sets out what the Constitution is for. It names four aims. Justice is social, economic and political. Liberty covers thought, expression, belief, faith and worship. Equality is of status and of opportunity. Fraternity assures the dignity of the individual and the unity and integrity of the Nation.",
+     "pairs": [
+      {
+       "term": "Justice",
+       "meaning": "Social, economic and political",
+       "source": "A0"
+      },
+      {
+       "term": "Liberty",
+       "meaning": "Thought, expression, belief, faith and worship",
+       "source": "A0"
+      },
+      {
+       "term": "Equality",
+       "meaning": "Status and opportunity",
+       "source": "A0"
+      }
+     ]
+    },
+    {
+     "title": "Making and changing States",
+     "text": "Article 1 says that India, that is Bharat, is a Union of States. Parliament may by law admit or establish new States. It may also form a new State from existing territory, or change a State's area, boundaries or name.",
+     "pairs": [
+      {
+       "term": "Article 1",
+       "meaning": "India is a Union of States",
+       "source": "A1"
+      },
+      {
+       "term": "Article 2",
+       "meaning": "Admitting or establishing new States",
+       "source": "A2"
+      },
+      {
+       "term": "Article 3",
+       "meaning": "New States and changes to boundaries",
+       "source": "A3"
+      }
+     ]
+    },
+    {
+     "title": "Citizenship and amendment",
+     "text": "At the start of the Constitution, birth in India was one route to citizenship for a person domiciled here. Parliament has the power to make any further law about citizenship. The Constitution itself is amended under Article 368.",
+     "pairs": [
+      {
+       "term": "Article 5",
+       "meaning": "Citizenship at the commencement",
+       "source": "A5"
+      },
+      {
+       "term": "Article 11",
+       "meaning": "Parliament's power over citizenship law",
+       "source": "A11"
+      },
+      {
+       "term": "Article 368",
+       "meaning": "Amending the Constitution",
+       "source": "A368"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "rights",
+   "pages": [
+    {
+     "title": "Equality",
+     "text": "Article 14 promises every person equality before the law. Article 15 bars the State from discriminating on grounds such as religion, race, caste, sex or place of birth. Article 17 abolishes untouchability and forbids its practice in any form.",
+     "pairs": [
+      {
+       "term": "Article 14",
+       "meaning": "Equality before the law",
+       "source": "A14"
+      },
+      {
+       "term": "Article 15",
+       "meaning": "No discrimination on grounds like caste or sex",
+       "source": "A15"
+      },
+      {
+       "term": "Article 17",
+       "meaning": "Untouchability is abolished",
+       "source": "A17"
+      }
+     ]
+    },
+    {
+     "title": "Freedom and life",
+     "text": "Article 19 gives citizens freedoms such as speech, assembly and movement. Article 21 protects the life and personal liberty of every person. Article 21A requires the State to give free and compulsory education to children from six to fourteen.",
+     "pairs": [
+      {
+       "term": "Article 19",
+       "meaning": "Freedoms such as speech and assembly",
+       "source": "A19"
+      },
+      {
+       "term": "Article 21",
+       "meaning": "Life and personal liberty",
+       "source": "A21"
+      },
+      {
+       "term": "Article 21A",
+       "meaning": "Schooling from six to fourteen",
+       "source": "A21A"
+      }
+     ]
+    },
+    {
+     "title": "Remedies and limits",
+     "text": "Article 23 prohibits trafficking in human beings and forced labour. Article 24 keeps children below fourteen out of factories and mines. If a Fundamental Right is breached, Article 32 lets a person move the Supreme Court to enforce it.",
+     "pairs": [
+      {
+       "term": "Article 23",
+       "meaning": "No trafficking or forced labour",
+       "source": "A23"
+      },
+      {
+       "term": "Article 24",
+       "meaning": "No young children in factories or mines",
+       "source": "A24"
+      },
+      {
+       "term": "Article 32",
+       "meaning": "Going to the Supreme Court for your rights",
+       "source": "A32"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "principles",
+   "pages": [
+    {
+     "title": "What the principles are",
+     "text": "Part IV holds the Directive Principles of State Policy. No court can enforce them, but they are fundamental in the governance of the country. The State must try to secure a social order in which justice informs all institutions of national life.",
+     "pairs": [
+      {
+       "term": "Article 37",
+       "meaning": "Not enforceable by courts, yet fundamental",
+       "source": "A37"
+      },
+      {
+       "term": "Article 38",
+       "meaning": "A social order based on justice",
+       "source": "A38"
+      },
+      {
+       "term": "Article 39",
+       "meaning": "Includes equal pay for equal work",
+       "source": "A39"
+      }
+     ]
+    },
+    {
+     "title": "Village, code and aid",
+     "text": "Some principles point to particular institutions and laws. The State is to organise village panchayats, to try to secure a uniform civil code for citizens, and to provide free legal aid so that no one is denied justice by poverty.",
+     "pairs": [
+      {
+       "term": "Article 40",
+       "meaning": "Village panchayats",
+       "source": "A40"
+      },
+      {
+       "term": "Article 44",
+       "meaning": "A uniform civil code",
+       "source": "A44"
+      },
+      {
+       "term": "Article 39A",
+       "meaning": "Free legal aid",
+       "source": "A39A"
+      }
+     ]
+    },
+    {
+     "title": "Environment, judiciary and duties",
+     "text": "The State is to protect and improve the environment and to separate the judiciary from the executive in public services. Part IVA then lists Fundamental Duties, which rest on citizens and not on the State.",
+     "pairs": [
+      {
+       "term": "Article 48A",
+       "meaning": "Protecting the environment",
+       "source": "A48A"
+      },
+      {
+       "term": "Article 50",
+       "meaning": "Separating judges from the executive",
+       "source": "A50"
+      },
+      {
+       "term": "Article 51A",
+       "meaning": "Duties of citizens",
+       "source": "A51A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "executive",
+   "pages": [
+    {
+     "title": "The President",
+     "text": "There is a President of India, in whom the executive power of the Union is vested. The President is elected by an electoral college and holds office for five years. A President can be removed by impeachment for violating the Constitution.",
+     "pairs": [
+      {
+       "term": "Article 53",
+       "meaning": "Executive power of the Union",
+       "source": "A53"
+      },
+      {
+       "term": "Article 56",
+       "meaning": "The President's term",
+       "source": "A56"
+      },
+      {
+       "term": "Article 61",
+       "meaning": "Impeachment of the President",
+       "source": "A61"
+      }
+     ]
+    },
+    {
+     "title": "Vice-President and pardons",
+     "text": "The Vice-President is the ex officio Chairman of the Council of States. The President has power to grant pardons and to reduce or suspend sentences in certain cases.",
+     "pairs": [
+      {
+       "term": "Article 63",
+       "meaning": "There is a Vice-President",
+       "source": "A63"
+      },
+      {
+       "term": "Article 64",
+       "meaning": "Vice-President chairs the Council of States",
+       "source": "A64"
+      },
+      {
+       "term": "Article 72",
+       "meaning": "The President's power of pardon",
+       "source": "A72"
+      }
+     ]
+    },
+    {
+     "title": "Ministers and officers",
+     "text": "A Council of Ministers headed by the Prime Minister aids and advises the President. The President appoints an Attorney-General to advise the Government on legal matters. The Prime Minister must keep the President informed of the Council's decisions.",
+     "pairs": [
+      {
+       "term": "Article 74",
+       "meaning": "Ministers aid and advise the President",
+       "source": "A74"
+      },
+      {
+       "term": "Article 76",
+       "meaning": "The Attorney-General",
+       "source": "A76"
+      },
+      {
+       "term": "Article 78",
+       "meaning": "Keeping the President informed",
+       "source": "A78"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "parliament",
+   "pages": [
+    {
+     "title": "Two Houses",
+     "text": "Parliament is the President and two Houses: the Council of States and the House of the People. The Council of States is never dissolved; a third of its members retire every second year. The House of the People normally lasts five years.",
+     "pairs": [
+      {
+       "term": "Parliament",
+       "meaning": "The President and two Houses",
+       "source": "A79"
+      },
+      {
+       "term": "Council of States",
+       "meaning": "Never dissolved",
+       "source": "A83"
+      },
+      {
+       "term": "House of the People",
+       "meaning": "Normally lasts five years",
+       "source": "A83"
+      }
+     ]
+    },
+    {
+     "title": "How it works",
+     "text": "The President summons each House, and no more than six months may pass between sessions. Where the two Houses disagree on a Bill, the President may call a joint sitting. Money Bills follow a special procedure and cannot begin in the Council of States.",
+     "pairs": [
+      {
+       "term": "Article 85",
+       "meaning": "Sessions no more than six months apart",
+       "source": "A85"
+      },
+      {
+       "term": "Article 108",
+       "meaning": "Joint sitting of both Houses",
+       "source": "A108"
+      },
+      {
+       "term": "Article 109",
+       "meaning": "Special procedure for Money Bills",
+       "source": "A109"
+      }
+     ]
+    },
+    {
+     "title": "Bills, budget and ordinances",
+     "text": "A Bill passed by both Houses goes to the President for assent. Each year the government lays before Parliament its estimate of receipts and spending, called the annual financial statement. When Parliament is not in session, the President may issue an Ordinance.",
+     "pairs": [
+      {
+       "term": "Article 111",
+       "meaning": "Assent to Bills",
+       "source": "A111"
+      },
+      {
+       "term": "Article 112",
+       "meaning": "The annual financial statement",
+       "source": "A112"
+      },
+      {
+       "term": "Article 123",
+       "meaning": "The President's Ordinances",
+       "source": "A123"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "judiciary",
+   "pages": [
+    {
+     "title": "The Supreme Court",
+     "text": "There is a Supreme Court of India. It is a court of record, which includes the power to punish for contempt of itself. It alone hears disputes between the Government of India and one or more States.",
+     "pairs": [
+      {
+       "term": "Article 124",
+       "meaning": "Establishes the Supreme Court",
+       "source": "A124"
+      },
+      {
+       "term": "Article 129",
+       "meaning": "A court of record",
+       "source": "A129"
+      },
+      {
+       "term": "Article 131",
+       "meaning": "Disputes between governments",
+       "source": "A131"
+      }
+     ]
+    },
+    {
+     "title": "Reach of its judgments",
+     "text": "The Supreme Court may grant special leave to appeal from almost any court or tribunal. The law it declares binds all courts in India. The President may also ask it for its opinion on a question of law or fact.",
+     "pairs": [
+      {
+       "term": "Article 136",
+       "meaning": "Special leave to appeal",
+       "source": "A136"
+      },
+      {
+       "term": "Article 141",
+       "meaning": "Its law binds all courts",
+       "source": "A141"
+      },
+      {
+       "term": "Article 143",
+       "meaning": "The President asks its opinion",
+       "source": "A143"
+      }
+     ]
+    },
+    {
+     "title": "High Courts",
+     "text": "There is a High Court for each State. A High Court can issue writs to enforce Fundamental Rights and for any other purpose. It also has superintendence over the courts and tribunals in its territory.",
+     "pairs": [
+      {
+       "term": "Article 214",
+       "meaning": "A High Court for each State",
+       "source": "A214"
+      },
+      {
+       "term": "Article 226",
+       "meaning": "High Court writs",
+       "source": "A226"
+      },
+      {
+       "term": "Article 227",
+       "meaning": "Supervising lower courts and tribunals",
+       "source": "A227"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "states",
+   "pages": [
+    {
+     "title": "The Governor",
+     "text": "Each State has a Governor, appointed by the President. The executive power of the State is vested in the Governor. A Governor normally holds office for five years but serves during the pleasure of the President.",
+     "pairs": [
+      {
+       "term": "Article 153",
+       "meaning": "A Governor for each State",
+       "source": "A153"
+      },
+      {
+       "term": "Article 155",
+       "meaning": "How a Governor is appointed",
+       "source": "A155"
+      },
+      {
+       "term": "Article 156",
+       "meaning": "A Governor's term of office",
+       "source": "A156"
+      }
+     ]
+    },
+    {
+     "title": "Ministers",
+     "text": "A Council of Ministers headed by the Chief Minister aids and advises the Governor. The Governor appoints the Chief Minister. Each State also has an Advocate-General to advise its government on law.",
+     "pairs": [
+      {
+       "term": "Article 163",
+       "meaning": "Ministers aid and advise the Governor",
+       "source": "A163"
+      },
+      {
+       "term": "Article 164",
+       "meaning": "Appointing the Chief Minister",
+       "source": "A164"
+      },
+      {
+       "term": "Article 165",
+       "meaning": "The State's Advocate-General",
+       "source": "A165"
+      }
+     ]
+    },
+    {
+     "title": "The legislature",
+     "text": "Every State has a legislature; some have two Houses and others one. Parliament may create or abolish a Legislative Council if the State Assembly asks by a special majority. A Governor may issue Ordinances when the legislature is not in session.",
+     "pairs": [
+      {
+       "term": "Article 168",
+       "meaning": "What a State legislature consists of",
+       "source": "A168"
+      },
+      {
+       "term": "Article 169",
+       "meaning": "Creating or abolishing a Legislative Council",
+       "source": "A169"
+      },
+      {
+       "term": "Article 213",
+       "meaning": "The Governor's Ordinances",
+       "source": "A213"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "federal",
+   "pages": [
+    {
+     "title": "Who makes which law",
+     "text": "The Seventh Schedule has three lists. Parliament alone makes law on the Union List, and States on the State List. Both may legislate on the Concurrent List. Anything in none of the lists falls to Parliament.",
+     "pairs": [
+      {
+       "term": "Union List",
+       "meaning": "Parliament alone",
+       "source": "A246"
+      },
+      {
+       "term": "Concurrent List",
+       "meaning": "Parliament and State legislatures",
+       "source": "A246"
+      },
+      {
+       "term": "Residuary subjects",
+       "meaning": "Parliament, outside the lists",
+       "source": "A248"
+      }
+     ]
+    },
+    {
+     "title": "Conflict and money",
+     "text": "If a State law on a Concurrent subject clashes with a law of Parliament, Parliament's law generally prevails. A Finance Commission advises on sharing taxes. The GST Council makes recommendations on the goods and services tax.",
+     "pairs": [
+      {
+       "term": "Article 254",
+       "meaning": "When Union and State laws clash",
+       "source": "A254"
+      },
+      {
+       "term": "Article 280",
+       "meaning": "The Finance Commission",
+       "source": "A280"
+      },
+      {
+       "term": "Article 279A",
+       "meaning": "The GST Council",
+       "source": "A279A"
+      }
+     ]
+    },
+    {
+     "title": "Disputes and emergencies",
+     "text": "Parliament may provide for deciding disputes over inter-State river waters. A national Emergency may be proclaimed when security is threatened by war, external aggression or armed rebellion. A financial emergency has its own Article.",
+     "pairs": [
+      {
+       "term": "Article 262",
+       "meaning": "Inter-State river water disputes",
+       "source": "A262"
+      },
+      {
+       "term": "Article 352",
+       "meaning": "National Emergency",
+       "source": "A352"
+      },
+      {
+       "term": "Article 360",
+       "meaning": "Financial emergency",
+       "source": "A360"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "local",
+   "pages": [
+    {
+     "title": "Panchayats",
+     "text": "Part IX deals with Panchayats. The Gram Sabha is made up of the people on the electoral rolls of a village area. Panchayats are chosen by direct election and normally last five years.",
+     "pairs": [
+      {
+       "term": "Article 243A",
+       "meaning": "Powers of the Gram Sabha",
+       "source": "A243A"
+      },
+      {
+       "term": "Article 243B",
+       "meaning": "Setting up Panchayats",
+       "source": "A243B"
+      },
+      {
+       "term": "Article 243E",
+       "meaning": "How long a Panchayat lasts",
+       "source": "A243E"
+      }
+     ]
+    },
+    {
+     "title": "Seats, powers and elections",
+     "text": "Seats in Panchayats are reserved for Scheduled Castes, Scheduled Tribes and women. State law may give Panchayats powers to act as institutions of self-government. A State Election Commission runs their elections.",
+     "pairs": [
+      {
+       "term": "Article 243D",
+       "meaning": "Reservation of seats",
+       "source": "A243D"
+      },
+      {
+       "term": "Article 243G",
+       "meaning": "Powers of Panchayats",
+       "source": "A243G"
+      },
+      {
+       "term": "Article 243K",
+       "meaning": "Panchayat elections",
+       "source": "A243K"
+      }
+     ]
+    },
+    {
+     "title": "Municipalities",
+     "text": "Part IXA deals with towns. There are three kinds of Municipality: a Nagar Panchayat, a Municipal Council and a Municipal Corporation. A committee for each district is to combine the plans of Panchayats and Municipalities.",
+     "pairs": [
+      {
+       "term": "Nagar Panchayat",
+       "meaning": "An area moving from rural to urban",
+       "source": "A243Q"
+      },
+      {
+       "term": "Municipal Council",
+       "meaning": "A smaller urban area",
+       "source": "A243Q"
+      },
+      {
+       "term": "Municipal Corporation",
+       "meaning": "A larger urban area",
+       "source": "A243Q"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "institutions",
+   "pages": [
+    {
+     "title": "Audit and elections",
+     "text": "The Comptroller and Auditor-General audits public accounts. The Election Commission directs and controls elections to Parliament and State legislatures. Elections are on the basis of adult suffrage, with a voting age of eighteen.",
+     "pairs": [
+      {
+       "term": "Article 148",
+       "meaning": "The Comptroller and Auditor-General",
+       "source": "A148"
+      },
+      {
+       "term": "Article 324",
+       "meaning": "The Election Commission",
+       "source": "A324"
+      },
+      {
+       "term": "Article 326",
+       "meaning": "Voting from the age of eighteen",
+       "source": "A326"
+      }
+     ]
+    },
+    {
+     "title": "Services and commissions",
+     "text": "Public Service Commissions conduct examinations for appointment to the services of the Union and the States. There are also National Commissions for Scheduled Castes and for Scheduled Tribes.",
+     "pairs": [
+      {
+       "term": "Article 315",
+       "meaning": "Public Service Commissions",
+       "source": "A315"
+      },
+      {
+       "term": "Article 338",
+       "meaning": "Commission for Scheduled Castes",
+       "source": "A338"
+      },
+      {
+       "term": "Article 338A",
+       "meaning": "Commission for Scheduled Tribes",
+       "source": "A338A"
+      }
+     ]
+    },
+    {
+     "title": "Property, suits and language",
+     "text": "No person may be deprived of property except by authority of law. The Government of India may sue or be sued by the name of the Union of India. The official language of the Union is Hindi in Devanagari script.",
+     "pairs": [
+      {
+       "term": "Article 300A",
+       "meaning": "Property only by authority of law",
+       "source": "A300A"
+      },
+      {
+       "term": "Article 300",
+       "meaning": "Suits by and against governments",
+       "source": "A300"
+      },
+      {
+       "term": "Article 343",
+       "meaning": "Official language of the Union",
+       "source": "A343"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "topic": "schedules",
+   "pages": [
+    {
+     "title": "The first Schedules",
+     "text": "Schedules hold detail that the Articles refer to. The First lists the States and Union territories. The Third sets out the forms of oaths. The Fourth shares out seats in the Council of States.",
+     "pairs": [
+      {
+       "term": "First Schedule",
+       "meaning": "States and Union territories",
+       "source": "S1"
+      },
+      {
+       "term": "Third Schedule",
+       "meaning": "Forms of oaths",
+       "source": "S3"
+      },
+      {
+       "term": "Fourth Schedule",
+       "meaning": "Seats in the Council of States",
+       "source": "S4"
+      }
+     ]
+    },
+    {
+     "title": "Tribal areas and lists",
+     "text": "The Fifth Schedule deals with Scheduled Areas and Scheduled Tribes. The Sixth covers tribal areas in Assam, Meghalaya, Tripura and Mizoram. The Seventh holds the Union, State and Concurrent Lists.",
+     "pairs": [
+      {
+       "term": "Fifth Schedule",
+       "meaning": "Scheduled Areas and Tribes",
+       "source": "S5"
+      },
+      {
+       "term": "Sixth Schedule",
+       "meaning": "Tribal areas in four north-eastern States",
+       "source": "S6"
+      },
+      {
+       "term": "Seventh Schedule",
+       "meaning": "Union, State and Concurrent Lists",
+       "source": "S7"
+      }
+     ]
+    },
+    {
+     "title": "The later Schedules",
+     "text": "The Eighth Schedule lists languages. The Tenth is about disqualification for defection. The Eleventh lists matters for Panchayats.",
+     "pairs": [
+      {
+       "term": "Eighth Schedule",
+       "meaning": "Languages",
+       "source": "S8"
+      },
+      {
+       "term": "Tenth Schedule",
+       "meaning": "Disqualification for defection",
+       "source": "S10"
+      },
+      {
+       "term": "Eleventh Schedule",
+       "meaning": "Matters for Panchayats",
+       "source": "S11"
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

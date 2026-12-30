@@ -23,7 +23,8 @@ the existing app from the device and run the command above again.
 
 ## Quiz questions
 
-The questions are in `scripts/quiz/`, one file a topic, each with the right
+The read-and-match lessons are in `scripts/quiz/lessons.py`. The questions are
+in `scripts/quiz/`, one file a topic, each with the right
 answer first and the words from the source it rests on. After editing, run
 
 ```text

@@ -3,53 +3,37 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:indian_constitution/quiz/model/quiz.dart';
+import 'package:indian_constitution/quiz/repository/quiz_repository.dart';
 import 'package:indian_constitution/reading/reading_scale.dart';
 import 'package:indian_constitution/routes.dart';
 import 'package:indian_constitution/shared/app_colors.dart';
 import 'package:indian_constitution/shared/app_theme.dart';
-import 'package:indian_constitution/today/model/news_card.dart';
-import 'package:indian_constitution/today/repository/news_repository.dart';
-import 'package:indian_constitution/today/view/today_screen.dart';
 
-/// Stories in one lesson: short enough to finish standing up.
-const lessonSize = 3;
-
-/// Read a story, then match what was in it, a few times over.
+/// Read a page, then match what was on it, a few times over.
 class LessonScreen extends ConsumerStatefulWidget {
-  /// The card the reader started on.
-  final String from;
+  final String topic;
 
-  const LessonScreen({super.key, required this.from});
+  const LessonScreen({super.key, required this.topic});
 
   @override
   ConsumerState<LessonScreen> createState() => _LessonScreenState();
 }
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
-  /// Fixed once chosen, so a story published meanwhile cannot move the lesson.
-  List<NewsCard>? _cards;
-
   /// Even steps read, odd steps check.
   int _step = 0;
   int _right = 0;
   int _of = 0;
 
   void _close() =>
-      context.canPop() ? context.pop() : context.go(AppRoute.today);
+      context.canPop() ? context.pop() : context.go(AppRoute.quizLessons);
 
   @override
   Widget build(BuildContext context) {
-    final news = ref.watch(newsProvider);
-    if (_cards == null && news.hasValue) {
-      final usable = [
-        for (final card in news.requireValue)
-          if (card.pairs.isNotEmpty) card,
-      ];
-      final start = max(0, usable.indexWhere((c) => c.id == widget.from));
-      _cards = usable.skip(start).take(lessonSize).toList();
-    }
-    final cards = _cards ?? const <NewsCard>[];
-    final story = _step ~/ 2;
+    final bank = ref.watch(quizBankProvider);
+    final pages = bank.value?.lesson(widget.topic) ?? const <LessonPage>[];
+    final at = _step ~/ 2;
 
     return Scaffold(
       backgroundColor: AppColors.paper,
@@ -60,40 +44,37 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           onPressed: _close,
         ),
         titleSpacing: 0,
-        title: cards.isEmpty
+        title: pages.isEmpty
             ? null
-            : _Steps(count: cards.length * 2, at: _step),
+            : _Steps(count: pages.length * 2, at: _step),
         actions: const [TextSizeButton(), SizedBox(width: 4)],
       ),
       body: SafeArea(
-        child: cards.isEmpty
+        child: pages.isEmpty
             ? Center(
-                child: news.isLoading
+                child: bank.isLoading
                     ? const CircularProgressIndicator()
-                    : Padding(
-                        padding: const EdgeInsets.all(32),
-                        child: Text(
-                          'There is no lesson to show yet.',
-                          style: Theme.of(context).reading.articleBody,
-                        ),
+                    : Text(
+                        'There is no lesson here.',
+                        style: Theme.of(context).reading.articleBody,
                       ),
               )
-            : story >= cards.length
+            : at >= pages.length
             ? _Done(right: _right, of: _of, onClose: _close)
             : _step.isEven
             ? _Read(
                 key: ValueKey(_step),
-                card: cards[story],
-                page: '${story + 1} of ${cards.length}',
+                page: pages[at],
+                number: '${at + 1} of ${pages.length}',
                 onNext: () => setState(() => _step++),
               )
             : _Match(
                 key: ValueKey(_step),
-                card: cards[story],
+                page: pages[at],
                 onReadAgain: () => setState(() => _step--),
                 onDone: (right) => setState(() {
                   _right += right;
-                  _of += cards[story].pairs.length;
+                  _of += pages[at].pairs.length;
                   _step++;
                 }),
               ),
@@ -102,7 +83,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 }
 
-/// A dot for each story and a shield for each check, with where you are.
+/// A dot for each page and a shield for each check, with where you are.
 class _Steps extends StatelessWidget {
   final int count;
   final int at;
@@ -167,42 +148,79 @@ class _Sheet extends StatelessWidget {
 }
 
 class _Read extends StatelessWidget {
-  final NewsCard card;
-  final String page;
+  final LessonPage page;
+  final String number;
   final VoidCallback onNext;
 
   const _Read({
     super.key,
-    required this.card,
     required this.page,
+    required this.number,
     required this.onNext,
   });
 
   @override
-  Widget build(BuildContext context) => _Sheet(
-    color: AppColors.surface,
-    child: Column(
-      children: [
-        const SizedBox(height: 14),
-        Text('Story $page', style: Theme.of(context).reading.meta),
-        Expanded(child: StoryView(card)),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-          child: FilledButton(onPressed: onNext, child: const Text('Next')),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return _Sheet(
+      color: AppColors.surface,
+      child: Column(
+        children: [
+          Expanded(
+            child: Scaled(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(24, 18, 24, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Page $number',
+                      textAlign: TextAlign.center,
+                      style: theme.reading.meta,
+                    ),
+                    const SizedBox(height: 18),
+                    Text(page.title, style: theme.textTheme.headlineMedium),
+                    const SizedBox(height: 16),
+                    Text(page.text, style: theme.reading.articleBody),
+                    const SizedBox(height: 18),
+                    Wrap(
+                      spacing: 18,
+                      children: [
+                        for (final source in page.sources)
+                          if (source.path case final path?)
+                            TextButton(
+                              onPressed: () => context.push(path),
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: const Size(48, 48),
+                              ),
+                              child: Text('Read ${source.label}'),
+                            ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+            child: FilledButton(onPressed: onNext, child: const Text('Next')),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Match extends StatefulWidget {
-  final NewsCard card;
+  final LessonPage page;
   final VoidCallback onReadAgain;
   final ValueChanged<int> onDone;
 
   const _Match({
     super.key,
-    required this.card,
+    required this.page,
     required this.onReadAgain,
     required this.onDone,
   });
@@ -212,12 +230,12 @@ class _Match extends StatefulWidget {
 }
 
 class _MatchState extends State<_Match> {
-  late final _pairs = widget.card.pairs;
+  late final _pairs = widget.page.pairs;
 
   /// The order the meanings are shown in, never the order of the terms.
   late final List<int> _order = () {
     final order = List.generate(_pairs.length, (i) => i)
-      ..shuffle(Random(widget.card.headline.length));
+      ..shuffle(Random(widget.page.title.length));
     var same = true;
     for (var i = 0; i < order.length; i++) {
       same = same && order[i] == i;
@@ -280,7 +298,7 @@ class _MatchState extends State<_Match> {
                         Text(
                           _shown
                               ? 'You matched $_right of ${_pairs.length}.'
-                              : 'Match each one to what the story says '
+                              : 'Match each one to what the page says '
                                     'about it.',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineSmall?.copyWith(
@@ -336,10 +354,7 @@ class _MatchState extends State<_Match> {
                             ),
                             const SizedBox(width: 8),
                             Expanded(
-                              child: Text(
-                                widget.card.categoryLabel,
-                                style: light,
-                              ),
+                              child: Text(widget.page.title, style: light),
                             ),
                             TextButton(
                               onPressed: _shown ? null : widget.onReadAgain,
@@ -517,7 +532,7 @@ class _Done extends StatelessWidget {
           const SizedBox(height: 28),
           FilledButton(
             onPressed: onClose,
-            child: const Text('Back to the news'),
+            child: const Text('Back to the lessons'),
           ),
         ],
       ),

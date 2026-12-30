@@ -83,8 +83,8 @@ export function makeDesk({ store, article, key, hasAi = true, now = Date.now, re
     const { stop } = check(d.card, { source: d.source });
     if (stop.length) throw new Fixable(stop[0]);
     const publishedAt = d.publishedAt ?? now();
-    const { headline, what, why, category, articles, sources, pairs = [] } = d.card;
-    await store.publish(d.id, { headline, what, why, category, articles, sources, pairs, date: today(publishedAt), publishedAt });
+    const { headline, what, why, category, articles, sources } = d.card;
+    await store.publish(d.id, { headline, what, why, category, articles, sources, date: today(publishedAt), publishedAt });
     await store.put({ ...d, status: 'published', publishedAt });
   }
 
