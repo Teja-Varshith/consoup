@@ -268,6 +268,11 @@ def main() -> None:
         bad = [n for n, a in zip(numbers, articles) if key not in a]
         check(not bad, f"records missing {key!r}: {bad[:10]}")
 
+    # A struck-down amendment is still printed; apply_updates.py says so.
+    unnoted = [n for n, a in zip(numbers, articles)
+               if "National Judicial Appointments" in a["title"] + a["description"] and not a.get("note")]
+    check(not unnoted, f"articles naming the struck-down Commission without a note: {unnoted}")
+
     # --- the specific defects this rebuild existed to fix -------------------
     present = set(numbers)
     for required in ("320", "342A", "338B", "21A", "32A", "31D", "268A", "395"):

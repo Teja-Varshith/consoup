@@ -223,6 +223,16 @@ void main() {
     expect(find.text('Explained'), findsNothing);
   });
 
+  testWidgets('an article with struck-down words says so', (tester) async {
+    await pumpScreen(tester, const ArticleScreen(number: '124'));
+    expect(find.textContaining('are not in force'), findsOneWidget);
+    await shot(tester, 'article_note');
+
+    await tester.pumpWidget(const SizedBox());
+    await pumpScreen(tester, const ArticleScreen(number: '21'));
+    expect(find.textContaining('are not in force'), findsNothing);
+  });
+
   testWidgets('typing finds an article', (tester) async {
     await pumpScreen(tester, const SearchScreen());
     await tester.enterText(find.byType(TextField), 'habeas corpus');
